@@ -13,6 +13,7 @@
 \usepackage{url}
 \usepackage{xcolor}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage{nameref}
 \usepackage{enumitem}
 \usepackage{adjustbox}
@@ -23,7 +24,9 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{algcompatible}
-\usepackage[numbers,sort&compress]{natbib}
+\usepackage[numbers,round,sort&compress]{natbib}
+\renewcommand{\bibnumfmt}[1]{#1.}
+\providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \usepackage{textcomp}
@@ -34,7 +37,6 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{lscape}
-%% \usepackage{svg} % unused; requires shell-escape, incompatible with arxiv autotex
 \usepackage[none]{hyphenat}
 
 \graphicspath{{figures/}}
@@ -147,6 +149,7 @@
     H. Oliver Gao \href{https://orcid.org/0000-0002-7861-9634}{\includegraphics[scale=0.09]{orcid.pdf}}\\
     {\small\textit{Corresponding Author}$^{\textbf{*}}$}\\~\\
     Systems Engineering, Cornell University\\
+    Ithaca, NY 14853
 }
 \date{\today}
 \maketitle
@@ -155,13 +158,13 @@
 %% abstract
 \begin{abstract}
 \noindent
-    From metabolism to messaging, traffic to trade, complex networks typically operate well below their empirical limit. Estimating an operating rate traditionally requires domain-specific knowledge. We demonstrate that a wide range of complex networks share a regular separation between capacity and typical activity. We formalize this regularity by proposing Structural Capacity Theory Frontier Anchored Rates (SCT-FAR), an estimator built on Structural Capacity Theory (SCT). The capacity frontier, an empirical upper bound on the maximum rate, is lowered log-additively by Extreme Value Theory (EVT) calibration and learned utilization. Across operating rates that span nearly 6 orders of magnitude, overdispersed estimators trained on one set of domains place every expected operating rate in entirely different domains within a factor of 3. Frontier anchoring removes most of the variation that an estimator must explain before it is trained. Prediction quality is equivalent across resampling regimes, yet degrades when the frontier is removed, replaced, or reassigned across systems. These findings support the capacity frontier as a generalizable reference point that describes how network capacity informs typical activity across otherwise unrelated systems.
+    From metabolism to messaging, traffic to trade, complex networks typically operate well below their empirical limit. Estimating operating rates traditionally requires domain-specific knowledge. We demonstrate that a wide range of complex networks share generally consistent separation between capacity and typical activity. We formalize this regularity by proposing Structural Capacity Theory Frontier Anchored Rates (SCT-FAR), a base rate estimator built on Structural Capacity Theory (SCT). The capacity frontier, an empirical upper bound on the maximum rate, is lowered log-additively by Extreme Value Theory (EVT) calibration and learned utilization. Across operating rates that spanned nearly 6 orders of magnitude (${\sim}$730,000$\times$), overdispersed estimators trained on one set of domains estimate every expected operating rate in entirely different domains within a factor of 3. Frontier anchoring removes most of the variation that an estimator must explain before it is trained. Prediction quality is equivalent across resampling regimes, yet degrades when the frontier is removed, replaced, or reassigned across systems. These findings support the capacity frontier as a generalizable reference point that describes how network capacity informs typical activity across otherwise unrelated systems.
 \end{abstract}
 
 %% classifications and keywords
 \begin{quotation}
 \noindent\small
-\textbf{Keywords:} universality, network science, capacity utilization, operating rates
+\textbf{Keywords:} universality, network science, capacity saturation, base rates, average load
 \end{quotation}
 \vspace{8pt}
 
@@ -170,7 +173,7 @@
 \renewcommand{\abstractname}{Significance}
 \begin{abstract}
 \noindent
-    Networked systems rarely operate at their limits. Seismic detection systems, pollination networks, and online platforms all exhibit typical activity well below their peaks. That distance is usually measured one field at a time. Consequently, activity from one system often reveals little about another. Here, we demonstrate that when a network's capacity is estimated from its structure and dynamics, typical activity across a wide range of disciplines sits at a regular distance beneath it. This regularity allows researchers and practitioners to use cross-disciplinary evidence to estimate expected operating rates of complex networks.
+    Networked systems rarely operate near their limits. Seismic detection systems, pollination networks, and online marketplaces all exhibit typical activity well below their peaks. That distance is traditionally measured one field at a time. Consequently, activity from one system usually reveals little about another. Here, we demonstrate that when a network's capacity is estimated from its structure and dynamics, typical activity across a wide range of disciplines sits at a regular distance beneath it. This regularity allows researchers and practitioners to use cross-disciplinary evidence to estimate expected operating rates in complex networks.
 \end{abstract}
 \endgroup
 \clearpage
@@ -179,15 +182,15 @@
 \vspace{1em}
 \phantomsection
 \label{sec:intro}
-Expected operating rates are fundamental features of complex networks. Understanding them is important because how close a network typically operates to its limit governs its throughput, delay, and exposure to cascading failure \citep{ref35,ref183,ref152,ref150,ref158,ref161}. For example, a biological network sustains metabolic or firing rates far below the peaks it can briefly reach \citep{ref155,ref156,ref157,ref163,ref175,ref164}. A communication or infrastructure network carries only a small share of the traffic it can bear as bursty demand fluctuates over time \citep{ref153,ref154,ref113,ref110,ref165,ref10,ref160,ref159}. Although it is known that typical activity sits below capacity, understanding \textit{how far} traditionally requires domain-specific knowledge \citep{ref151,ref135,ref162,ref79}. Whether or not the separation between capacity and typical activity has a common regularity across domains is still an open question \citep{ref13,ref14,ref15,ref122}. Addressing it requires a shared reference point.
+Expected operating rates are defining features of complex networks. Understanding them is important because how close a network typically operates to its limit influences throughput, delay, and exposure to cascading failure \citep{ref35,ref183,ref152,ref150,ref158,ref161}. For example, a biological network sustains metabolic rates far below the peaks it can briefly reach \citep{ref155,ref156,ref157,ref163,ref175,ref164}. A communications network carries only a small share of the traffic it can bear as demand fluctuates \citep{ref153,ref154,ref113,ref110,ref165,ref10,ref160,ref159}. Although it is known that typical network activity sits below capacity, understanding \textit{how far} traditionally requires domain-specific knowledge \citep{ref151,ref135,ref162,ref79}. Whether or not the separation between network capacity and typical activity has a common regularity across domains is still an open question \citep{ref13,ref14,ref15,ref122}. Addressing it requires a shared reference point.
 
-In the previous examples, network capacity formed the ceiling beneath which a dynamical process operated \citep{ref06,ref15,ref35,ref122}. Network organization and temporal fluctuations shape metabolic scaling \citep{ref124,ref17,ref126,ref125}, urban activity \citep{ref18,ref121}, fluctuation scaling \citep{ref13,ref14,ref127}, traffic and mobility \citep{ref01,ref133,ref171,ref128,ref24,ref166,ref35}, and system response and resilience \citep{ref15,ref16,ref129,ref130}. Scaling and dynamical laws model typical activity directly, but only hold within a narrow class of systems or when the governing dynamics are specified \citep{ref06,ref134,ref132,ref131}. Conversely, frontier analysis separates an attainable limit from realized activity without modeling mechanism \citep{ref103,ref19,ref20,ref21,ref169}, yet compares producers that share a technology \citep{ref170,ref23}. Across unrelated systems, expected operating rates reflect an attainable limit and the structural and dynamical characteristics by which it is utilized.
+In the previous examples, network capacity formed a ceiling that a dynamical process operated within \citep{ref06,ref15,ref35,ref122}. Network structure and dynamical processes shape metabolic scaling \citep{ref124,ref17,ref126,ref125}, urban activity \citep{ref18,ref121}, fluctuation scaling \citep{ref13,ref14,ref127}, traffic and mobility \citep{ref01,ref133,ref171,ref128,ref24,ref166,ref35}, and resilience \citep{ref15,ref16,ref129,ref130}. Scaling and dynamical laws model typical activity directly, but only hold within a narrow class of systems or when its dynamical process is specified \citep{ref06,ref134,ref132,ref131}. Additionally, frontier analysis separates an attainable limit from realized activity without a mechanism \citep{ref103,ref19,ref20,ref21,ref169}, yet compares producers that share inputs and outputs \citep{ref170,ref23,ref185}. Across unrelated systems, understanding typical activity begins with the capacity of each network and how fully it is utilized.
 
-We propose Structural Capacity Theory Frontier Anchored Rates (SCT-FAR) as a rate estimator with which this relationship can be evaluated. SCT-FAR builds on Structural Capacity Theory (SCT), where a Network Substrate Structured System (N3S) couples a fixed network substrate, an observable dynamical process, and a measurable maximum rate constrained by a common capacity frontier \citep{ref122}. We extend the estimation task from the maximum rate to the expected operating rate $\bar{r} = M/L$, where $M$ is the total event count across $L$ observed intervals (Eq.~\eqref{eq:expected}). SCT-FAR proposes that expected operating rates from any N3S are comparable when measured from the capacity frontier. From there, variation in the remaining distance is small relative to the scale of the rates.
+We propose Structural Capacity Theory Frontier Anchored Rates (SCT-FAR) to estimate expected rates from this relationship. SCT-FAR builds on Structural Capacity Theory (SCT), where a Network Substrate Structured System (N3S) couples a fixed network substrate, an observable dynamical process, and a measurable maximum rate constrained by a common capacity frontier \citep{ref122}. We extend the estimation task from the maximum rate to the expected rate $\bar{r} = M/L$, where $M$ is the total event count across $L$ observed intervals (Eq.~\eqref{eq:expected}). SCT-FAR proposes that expected operating rates from any N3S are comparable when measured from the capacity frontier. The task then becomes estimating how far below the frontier a system operates on average.
 
-We estimate the expected operating rate as a log-additive distance beneath the capacity frontier \citep{ref19,ref21,ref23}. Extreme Value Theory (EVT) relates a maximum to the dispersion and number of observations beneath it \citep{ref136,ref137,ref58,ref179,ref123}, while Generalized Linear Models (GLMs) for count data learn the remaining utilization \citep{ref138,ref177,ref178}. The system's network substrate $G$ and dynamical process $S$ supply the frontier estimate $\widehat{y}^*$, the EVT statistic $e$, and 6 standardized utilization coordinates $u'$. The estimator $\ln \widehat{r} = \min\{\widehat{y}^* - e + g(u'),\, \widehat{y}^*\}$ (Eq.~\eqref{eq:far}) adjusts the frontier by the learned utilization beneath capacity to estimate the log-transformed expected operating rate $y = \ln(1 + \bar{r})$ (Eq.~\eqref{eq:expected}). The formulation is strictly empirical. It shifts the task from estimating the full scale of a rate to estimating a correction relative to capacity and carries no claim of measuring inefficiency.
+We estimate the expected operating rate as a log-additive distance beneath the capacity frontier \citep{ref19,ref21,ref23}. Extreme Value Theory (EVT) relates a maximum to the dispersion and number of observations beneath it \citep{ref136,ref137,ref58,ref179,ref123}, while Generalized Linear Models (GLMs) for count data learn the remaining utilization \citep{ref138,ref177,ref178}. The system's network substrate $G$ and dynamical process $S$ supply the frontier estimate $\widehat{y}^*$, the EVT statistic $e$, and 6 standardized utilization coordinates $u'$. The estimator $\ln \widehat{r} = \min\{\widehat{y}^* - e + g(u'),\, \widehat{y}^*\}$ (Eq.~\eqref{eq:far}) adjusts the frontier by the learned utilization beneath capacity to estimate the log-transformed expected operating rate $y = \ln(1 + \bar{r})$ (Eq.~\eqref{eq:expected}). The formulation is strictly empirical. It shifts the task from estimating the full scale of an operating rate to estimating how much of its capacity is utilized.
 
-We evaluate whether this formulation supports an accurate, transferable, contracting, decomposable, system-specific, and persistent estimate of expected operating rates. We found that frontier anchoring outperformed unanchored estimation, and overdispersed estimators placed all 25 systems from withheld domains within a factor of 3 of their observed rates, with equivalent performance across Leave-One-Group-Out Cross-Validation (LOGO-CV) and repeated $k$-Fold Cross-Validation ($k$-Fold-CV). Anchoring to the frontier removed most of the variation in the estimation target before any estimator was trained. Component ablations showed that the frontier supplied the scale of typical activity, while EVT calibration and learned utilization refined the estimate. By contrast, 3 substitution procedures that deliberately replaced the decomposition, the frontier, or the correspondence between systems and their frontiers degraded prediction quality. Finally, the advantage over unanchored estimation persisted when process measurements preceded the rates they estimated, although carrying each system's own earlier rate forward was more accurate.
+We evaluate whether this formulation supports an accurate, transferable, contracting, decomposable, system-specific, and persistent estimate of expected operating rates. We found that frontier anchoring outperformed unanchored estimators. Frontier anchoring with overdispersed estimators placed all 25 systems from withheld domains within a factor of 3 of their observed rates with equivalent performance across Leave-One-Group-Out Cross-Validation (LOGO-CV) and repeated $k$-Fold Cross-Validation ($k$-Fold-CV). Anchoring to the frontier removed most of the variation in the target before any operating rate estimator was trained. Component ablations showed that the frontier supplied the scale of typical activity, while EVT calibration and learned utilization refined the estimate. By contrast, 3 substitution procedures that deliberately replaced the decomposition, the frontier, or the correspondence between systems and their frontiers degraded prediction quality. Finally, the advantage over unanchored estimation persisted when process measurements preceded the rates they estimated, although carrying each system's own prior rate forward was more accurate.
 \clearpage
 
 %% results
@@ -197,16 +200,16 @@ We evaluate whether this formulation supports an accurate, transferable, contrac
 
 \subsection*{Accuracy Across Scales}
 \label{sub-sec:accuracy}
-When entire domains were withheld from training, Negative Binomial and Poisson--Tweedie fits of SCT-FAR each estimated all 25 operating rates within a factor of 3 (Fig.~\ref{fig:agreement}). The 5 broad domains were Earth \& Physical Sciences, Life Sciences \& Medicine, Technology \& Information, Trade \& Institutions, and Transportation \& Infrastructure. Each contained 5 individual disciplines. Expected operating rates ranged from 0.89 to 649,636.89 observations per day, spanning nearly 6 orders of magnitude, and equaled 6\% to 83\% of their corresponding maximum rates (\textit{SI Appendix}, Table~\ref{tab:si-rates}). Under domain-level LOGO-CV, SCT-FAR was trained on 4 domains and evaluated on the 5 disciplines in the withheld domain (\nameref{sec:resampling}). Unanchored estimation used the same GLM and the same 6 utilization coordinates without the frontier (\nameref{sec:far}). Error was measured using the Mean Absolute Error (MAE) of log-transformed rates and the Geometric Mean Multiplicative Error (GMME) on the original rate scale, where a factor of 1 indicated exact agreement (\nameref{sec:performance-metrics},~Eq.~\eqref{eq:gmme}). Under Negative Binomial estimation, anchoring reduced MAE from 1.45 to 0.32 and GMME from 4.71 to 1.47. The number of systems within a factor of 2 increased from 11 to 19 of 25, and within a factor of 3 from 14 to 25 of 25 (Fig.~\ref{fig:agreement}b). Three unanchored estimates erred by more than a factor of 32, including a 33.64-fold underestimate of activity on Wikipedia mathematics pages, the highest rate in the corpus. The largest unanchored error was a 337.19-fold overestimate of the adverse event reporting rate. With SCT-FAR, the corresponding errors were factors of 1.48 and 1.72, and the largest error across all 25 systems was a factor of 2.70 (\textit{SI Appendix}, Table~\ref{tab:si-estimates}). Frontier anchoring therefore bounded multiplicative error across widely separated scales.
+When entire domains were withheld from training, Negative Binomial and Poisson--Tweedie fits of SCT-FAR each estimated all 25 operating rates within a factor of 3 (Fig.~\ref{fig:agreement}). The 5 broad domains were Earth \& Physical Sciences, Life Sciences \& Medicine, Technology \& Information, Trade \& Institutions, and Transportation \& Infrastructure. Each contained 5 individual disciplines. Expected operating rates ranged from 0.89 to 649,636.89 observations per day that spanned nearly 6 orders of magnitude (${\sim}$730,000$\times$) and equaled 6\% to 83\% of their corresponding maximum rates (\textit{SI Appendix}, Table~\ref{tab:si-rates}). Under domain-level LOGO-CV, SCT-FAR was trained on 4 domains and evaluated on the 5 disciplines in the withheld domain (\nameref{sec:resampling}). Unanchored estimation used the same GLM and the same 6 utilization coordinates without the frontier (\nameref{sec:far}). Error was measured using the Mean Absolute Error (MAE) of log-transformed rates and the Geometric Mean Multiplicative Error (GMME) on the original rate scale, where a factor of 1 indicated exact agreement (\nameref{sec:performance-metrics},~Eq.~\eqref{eq:gmme}). Under Negative Binomial estimation, anchoring reduced MAE from 1.45 to 0.32 and GMME from 4.71 to 1.47. The number of systems within a factor of 2 increased from 11 to 19 of 25, and within a factor of 3 from 14 to 25 of 25 (Fig.~\ref{fig:agreement}b). Three unanchored estimates erred by more than a factor of 32, including a 33.64$\times$ underestimate of activity on Wikipedia mathematics pages, the highest rate in the corpus. The largest unanchored error was a 337.19$\times$ overestimate of the adverse event reporting rate. With SCT-FAR, the corresponding errors were factors of 1.48 and 1.72, and the largest error across all 25 systems was a factor of 2.70 (\textit{SI Appendix}, Table~\ref{tab:si-estimates}). Frontier anchoring therefore bounded multiplicative error across widely separated scales.
 
-Frontier anchoring improved accuracy and consensus across all 3 GLM families (\textit{SI Appendix}, Table~\ref{tab:si-quality}). Under Poisson--Tweedie estimation, MAE decreased from 1.46 to 0.32. Both overdispersed families yielded Root Mean Squared Error (RMSE) of 0.38 and GMME of 1.47. Poisson estimation was less accurate, with MAE decreasing from 3.26 to 0.80 and 20 of 25 systems within a factor of 3 (Fig.~\ref{fig:quality}c). Estimation-observation consensus was measured using the Consensus Index (CI) --- the bounded $[0, 1]$ geometric mean of global rank agreement, high-capacity overlap, and non-linear dependence (\nameref{sec:performance-metrics},~Eq.~\eqref{eq:ci}). CI increased from 0.85 to 0.98, from 0.82 to 0.98, and from 0.60 to 0.97 for Negative Binomial, Poisson--Tweedie, and Poisson estimation, respectively (Fig.~\ref{fig:quality}a, Fig.~\ref{fig:quality}b). Each withheld discipline supplied its own graph invariants, process signatures, and series length. Its expected and maximum rates were withheld from training. Under these conditions, frontier anchoring reduced MAE by 75\% to 78\% across the 3 GLM families. The benefit therefore did not depend on the GLM family.
+Frontier anchoring improved accuracy and consensus across all 3 GLM families (\textit{SI Appendix}, Table~\ref{tab:si-quality}). Under Poisson--Tweedie estimation, MAE decreased from 1.46 to 0.32. Both overdispersed families yielded Root Mean Squared Error (RMSE) of 0.38 and GMME of 1.47. Poisson estimation was less accurate, with MAE decreasing from 3.26 to 0.80 and 20 of 25 systems within a factor of 3 (Fig.~\ref{fig:quality}c). Estimation-observation consensus was measured using the Consensus Index (CI) --- the bounded $[0, 1]$ geometric mean of global rank agreement, high-capacity overlap, and non-linear dependence (\nameref{sec:performance-metrics},~Eq.~\eqref{eq:ci}). CI increased from 0.85 to 0.98, from 0.82 to 0.98, and from 0.60 to 0.97 for Negative Binomial, Poisson--Tweedie, and Poisson estimation, respectively (Fig.~\ref{fig:quality}a, Fig.~\ref{fig:quality}b). Each withheld discipline supplied its own graph invariants, process signatures, and series length. Its expected and maximum rates were withheld from training. Under these conditions, frontier anchoring reduced MAE by 75\% to 78\% across the 3 GLM families. The benefit therefore did not depend on any single GLM family.
 
 %% fig 1
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{fig1.pdf}
 \caption{
-    \textbf{Estimation-observation agreement and multiplicative error.} Out-of-sample Negative Binomial estimation under domain-level LOGO-CV across 25 systems. \textbf{a}. Estimated versus observed log-rates using SCT-FAR (SCT Frontier Anchor, green circles) and unanchored estimation (SCT Frontier Exclusion, red crosses) relative to parity (diagonal gray dashed line). Green and yellow shading mark twofold and threefold multiplicative error, defined on the original rate scale. \textbf{b}. Empirical cumulative distributions of multiplicative error using SCT-FAR (green solid trace) and unanchored estimation (red dashed trace). Vertical dashed lines and shading mark twofold (green) and threefold (yellow) error, and annotations report the number of systems within each threshold.
+    \textbf{Estimation-observation agreement and multiplicative error.} Out-of-sample Negative Binomial estimation under domain-level LOGO-CV across 25 systems. \textbf{a}. Estimated versus observed log-rates using SCT-FAR (SCT Frontier Anchor, green circles) and unanchored estimation (SCT Frontier Exclusion, red crosses) relative to parity (diagonal gray dashed line). Green and yellow shading mark 2$\times$ and 3$\times$ multiplicative error, defined on the original rate scale. \textbf{b}. Empirical cumulative distributions of multiplicative error using SCT-FAR (green solid trace) and unanchored estimation (red dashed trace). Vertical dashed lines and shading mark 2$\times$ (green) and 3$\times$ (yellow) error, and annotations report the number of systems within each threshold.
 }
 \label{fig:agreement}
 \end{figure}
@@ -229,7 +232,7 @@ SCT-FAR achieved equivalent prediction quality across resampling regimes (\texti
 
 \subsection*{Contraction Under Anchoring}
 \label{sub-sec:contraction}
-Frontier anchoring contracted the target before utilization was learned (Fig.~\ref{fig:decomposition}, Fig.~\ref{fig:attribution}a). Unanchored estimation targeted the observed log-rate $y = \ln(1 + \bar{r})$ (Eq.~\eqref{eq:expected}). SCT-FAR targeted the utilization slack $y_U = \widehat{y}^* - e - y$, the distance from the observed log-rate to the frontier after EVT calibration (Eq.~\eqref{eq:slack}). The frontier estimates were out-of-sample, and the target comparison was common to all 3 GLM families. Under domain-level LOGO-CV, the Interquartile Range (IQR) decreased from 4.46 log units for the observed rates to 0.92 for the utilization slack, a contraction of 79\%. Variance decreased from 11.11 to 1.67, a contraction of 85\%. Across the 4 resampling regimes, IQR contraction ranged from 75\% to 91\% and variance contraction from 81\% to 90\% (\textit{SI Appendix}, Table~\ref{tab:si-contraction}). The median utilization slack was 8.11 log units, with a range of 4.01 to 9.11 (\textit{SI Appendix}, Table~\ref{tab:si-estimates}). Although the calibrated frontier lay far above typical activity, its distance from the observed rates varied much less than the log-rates themselves.
+Frontier anchoring contracted the target before the utilization slack was learned (Fig.~\ref{fig:decomposition}, Fig.~\ref{fig:attribution}a). Unanchored estimation targeted the observed log-rate $y = \ln(1 + \bar{r})$ (Eq.~\eqref{eq:expected}). SCT-FAR targeted the utilization slack $y_U = \widehat{y}^* - e - y$, the distance from the observed log-rate to the frontier after EVT calibration (Eq.~\eqref{eq:slack}). The frontier estimates were out-of-sample, and the target comparison was common to all 3 GLM families. Under domain-level LOGO-CV, the Interquartile Range (IQR) decreased from 4.46 log units for the observed rates to 0.92 for the utilization slack, a contraction of 79\%. Variance decreased from 11.11 to 1.67, a contraction of 85\%. Across the 4 resampling regimes, IQR contraction ranged from 75\% to 91\% and variance contraction from 81\% to 90\% (\textit{SI Appendix}, Table~\ref{tab:si-contraction}). The median utilization slack was 8.11 log units, with a range of 4.01 to 9.11 (\textit{SI Appendix}, Table~\ref{tab:si-estimates}). Although the capacity frontier lay far above typical activity, its distance from the expected operating rates varied much less than the rates themselves.
 
 Anchoring also reduced the fitted association with edge count (Fig.~\ref{fig:attribution}b). Under Negative Binomial domain-level LOGO-CV, the mean signed coefficient for the number of edges fell from 1.37 to 0.04. Its mean absolute value fell from 1.37 to 0.08, a reduction of 94\% (\textit{SI Appendix}, Table~\ref{tab:si-coefficients}). Mean absolute coefficients decreased by 74\% to 94\% for the 3 graph invariants and by 58\% to 81\% for the 3 process signatures. They decreased in 71 of the 72 combinations of coordinate, GLM family, and resampling regime. Under domain-level LOGO-CV, the coefficient of variation and normalized successive difference had mean coefficients of $-0.37$ and $-0.22$ for Negative Binomial estimation and $-0.38$ and $-0.22$ for Poisson--Tweedie estimation. These 2 measures of temporal variability had the largest remaining coefficients by magnitude in both overdispersed families. Dispersion and coefficient changes were evaluated descriptively. Nevertheless, the frontier absorbed most of the fitted association with network size, leaving mainly temporal variability among the utilization coordinates.
 
@@ -246,26 +249,26 @@ Anchoring also reduced the fitted association with edge count (Fig.~\ref{fig:att
 \centering
 \includegraphics[width=\linewidth]{fig4.pdf}
 \caption{
-    \textbf{Target dispersion and feature attribution.} Out-of-sample Negative Binomial estimation under domain-level LOGO-CV across 25 systems. \textbf{a}. Median-centered dispersion of the observed log-rate $y$ targeted by unanchored estimation (SCT Frontier Exclusion, red, bottom) and the utilization slack $y_U$ targeted by SCT-FAR (SCT Frontier Anchor, green, top), where slack is the out-of-sample SCT frontier estimate minus the EVT statistic and observed log-rate. Shaded curves exhibit Gaussian kernel densities (bandwidth factor 0.38) scaled independently to unit peak. Boxes exhibit medians and IQRs, whiskers span the 10th to 90th percentiles, and points exhibit systems beyond the whiskers. Dashed gray lines connect corresponding quartiles, and the annotation reports IQR contraction. \textbf{b}. Standardized log-rate coefficients for 3 process signatures (Dynamical, pink region) and 3 graph invariants (Structural, blue region) using SCT-FAR (green bars) and unanchored estimation (red bars). Coefficients are equally weighted outer-fold means and describe fitted associations. Random Walk Triangle Weight denotes the random walk 3rd moment, and parenthetical labels index coordinates in the order of the source code repository.
+    \textbf{Target dispersion and feature attribution.} Out-of-sample Negative Binomial estimation under domain-level LOGO-CV across 25 systems. \textbf{a}. Median-centered dispersion of the observed log-rate $y$ targeted by unanchored estimation (SCT Frontier Exclusion, red, bottom) and the utilization slack $y_U$ targeted by SCT-FAR (SCT Frontier Anchor, green, top), where utilization slack is the out-of-sample SCT frontier estimate minus the EVT statistic and observed log-rate. Shaded curves exhibit Gaussian kernel densities (bandwidth factor 0.38) scaled independently to unit peak. Boxes exhibit medians and IQRs, whiskers span the 10th to 90th percentiles, and points exhibit systems beyond the whiskers. Dashed gray lines connect corresponding quartiles, and the annotation reports IQR contraction. \textbf{b}. Standardized log-rate coefficients for 3 process signatures (Dynamical, pink region) and 3 graph invariants (Structural, blue region) using SCT-FAR (green bars) and unanchored estimation (red bars). Coefficients are equally weighted outer-fold means and describe fitted associations. Parenthetical labels index coordinates as numbered in \textit{SI Appendix}, Tables~\ref{tab:si-features}--\ref{tab:si-signatures}.
 }
 \label{fig:attribution}
 \end{figure}
 
 \subsection*{Decomposition Under Ablation}
 \label{sub-sec:conversion}
-A single fitted shift of the capacity frontier outperformed unanchored estimation (Fig.~\ref{fig:ablation}a). The 3 component ablations removed the EVT statistic, replaced the 6 utilization coordinates with a constant fit on the training set, or both (\nameref{sec:ablation}). Under Negative Binomial domain-level LOGO-CV, the shifted frontier yielded MAE of 1.07 and consensus of 0.94, compared with 1.45 and 0.85 for unanchored estimation using all 6 coordinates. Restoring the EVT statistic alone reduced MAE to 0.60 and placed 21 of 25 systems within a factor of 3. Restoring the utilization coordinates alone reduced MAE to 0.39. With both components restored, MAE was 0.32 and consensus was 0.98. In all 12 combinations of GLM family and resampling regime, the shifted frontier had lower MAE than unanchored estimation, and SCT-FAR had the lowest MAE of the tested formulations (\textit{SI Appendix}, Tables~\ref{tab:si-ablation}--\ref{tab:si-ablation-complete}). Under Negative Binomial domain-level LOGO-CV, removing the EVT statistic, the utilization coordinates, or both increased MAE by 0.08, 0.28, and 0.76, respectively, with all paired bootstrap 95\% intervals above 0. Paired One-Sided Wilcoxon Signed-Rank Tests across 15 family-by-domain comparisons supported higher MAE, RMSE, and GMME for all 3 ablations (all Holm-adjusted $p < 0.001$; \textit{SI Appendix}, Table~\ref{tab:si-superiority}). For consensus, the tests supported a decline only after removal of the EVT statistic alone (Holm-adjusted $p < 0.001$ for EVT exclusion and $p = 0.330$ for the shifted frontier). Under Negative Binomial $5$-Fold-CV, removing the EVT statistic reduced RMSE from 0.44 to 0.41 and increased MAE by less than 0.01. Thus, a common shift of each system's frontier retained much of the agreement across disciplines, while EVT calibration and learned utilization reduced operating-rate error.
+A single fitted shift of the capacity frontier outperformed unanchored estimation (Fig.~\ref{fig:ablation}a). The 3 component ablations removed the EVT statistic, replaced the 6 utilization coordinates with a constant fit on the training set, or both (\nameref{sec:ablation}). Under Negative Binomial domain-level LOGO-CV, the shifted frontier yielded MAE of 1.07 and consensus of 0.94, compared with 1.45 and 0.85 for unanchored estimation using all 6 coordinates. Restoring the EVT statistic alone reduced MAE to 0.60 and placed 21 of 25 systems within a factor of 3. Restoring the utilization coordinates alone reduced MAE to 0.39. With both components restored, MAE was 0.32 and consensus was 0.98. In all 12 combinations of GLM family and resampling regime, the shifted frontier had lower MAE than unanchored estimation, and SCT-FAR had the lowest MAE of the tested formulations (\textit{SI Appendix}, Tables~\ref{tab:si-ablation}--\ref{tab:si-ablation-complete}). Under Negative Binomial domain-level LOGO-CV, removing the EVT statistic, the utilization coordinates, or both increased MAE by 0.08, 0.28, and 0.76, respectively, with all paired bootstrap 95\% intervals above 0. Paired One-Sided Wilcoxon Signed-Rank Tests across 15 family-by-domain comparisons supported higher MAE, RMSE, and GMME for all 3 ablations (all Holm-adjusted $p < 0.001$; \textit{SI Appendix}, Table~\ref{tab:si-superiority}). For consensus, the tests supported a decline only after removal of the EVT statistic alone (Holm-adjusted $p < 0.001$ for EVT exclusion, $p = 0.738$ for utilization features exclusion, and $p = 0.330$ for the shifted frontier). Under Negative Binomial $5$-Fold-CV, removing the EVT statistic reduced RMSE from 0.44 to 0.41 and increased MAE by less than 0.01. Thus, a common shift of each system's frontier retained much of the agreement across disciplines, while EVT calibration and learned utilization reduced operating-rate error.
 
 \subsection*{Degradation Under Substitution}
 \label{sub-sec:substitution}
-SCT-FAR outperformed direct estimation from the same graph and process measurements (Fig.~\ref{fig:ablation}a). Feature match offset used the same 21 graph invariants and 7 process signatures to estimate the expected operating rate directly (\nameref{sec:ablation}). Both stages of the offset were fit at the median. The EVT statistic entered as a utilization coordinate, and the resulting estimates were uncapped. Under Negative Binomial domain-level LOGO-CV, MAE was 0.32 using SCT-FAR, 1.42 using feature match offset, and 1.45 under unanchored estimation (\textit{SI Appendix}, Table~\ref{tab:si-ablation}). The corresponding GMME values were 1.47, 4.61, and 4.71, and estimation-observation consensus was 0.98, 0.83, and 0.85, respectively. SCT-FAR had lower MAE, RMSE, and GMME and higher consensus than feature match offset in all 12 combinations of family and resampling regime (\textit{SI Appendix}, Table~\ref{tab:si-ablation-complete}). The comparison held the input measurements fixed while testing the complete frontier-anchored formulation. SCT-FAR's advantage over feature match offset therefore came from anchoring to the frontier rather than from the inputs.
+SCT-FAR outperformed direct estimation from the same graph and process measurements (Fig.~\ref{fig:ablation}a). Feature match offset used the same 21 graph invariants and 7 process signatures to estimate the expected operating rate directly (\nameref{sec:ablation}). Both stages of the offset were fit at the median. The EVT statistic entered as a utilization coordinate, and the resulting estimates were uncapped. Under Negative Binomial domain-level LOGO-CV, MAE was 0.32 using SCT-FAR, 1.42 using feature match offset, and 1.45 under unanchored estimation (\textit{SI Appendix}, Table~\ref{tab:si-ablation}). The corresponding GMME values were 1.47, 4.61, and 4.71, and estimation-observation consensus was 0.98, 0.83, and 0.85, respectively. SCT-FAR had higher CI and lower MAE, RMSE, and GMME than feature match offset in all 12 combinations of GLM families and resampling regimes (\textit{SI Appendix}, Table~\ref{tab:si-ablation-complete}). The comparison held the input measurements fixed while testing the complete frontier-anchored formulation. SCT-FAR's advantage over feature match offset was therefore from anchoring to the frontier and not just the information gain given by the inputs.
 
 Prediction quality also depended on which frontier was assigned to each system (Fig.~\ref{fig:ablation}a). Arbitrary ceiling replaced the system-specific frontiers with a common constant above all training maxima. Under frontier remap, SCT-FAR was refit for 30 reassignments in which each system received another system's frontier. Under Negative Binomial domain-level LOGO-CV, MAE was 1.38 for arbitrary ceiling and 2.95 for frontier remap. Consensus fell to 0.88 and 0.61, respectively, and GMME rose to 4.38 and 26.92. Reassigning the frontiers produced higher MAE than omitting them in 11 of the 12 combinations of GLM family and resampling regime (\textit{SI Appendix}, Table~\ref{tab:si-ablation-complete}). The exception was Poisson domain-level LOGO-CV, where MAE was 3.18 with reassignment and 3.26 with the frontier omitted. Under domain-level LOGO-CV, paired superiority tests favored SCT-FAR over all 3 substitutions in all 4 metrics (all Holm-adjusted $p < 0.001$; \textit{SI Appendix}, Table~\ref{tab:si-superiority}). Using the systems' own frontiers yielded lower error and higher consensus than either substitute across all 3 families and 4 resampling regimes (\textit{SI Appendix}, Table~\ref{tab:si-ablation-complete}). Arbitrary ceiling and frontier remap therefore served as negative controls that indicated the estimates depended on each system's own frontier.
 
 \subsection*{Persistence Under Temporal Separation}
 \label{sub-sec:temporal}
-Frontier anchoring retained its advantage when process measurements preceded the target window (Fig.~\ref{fig:ablation}b). Each rate series was divided chronologically at 25\%, 50\%, or 75\% of its intervals. The earlier window supplied the process signatures, EVT statistic, and frontier training maxima, while the later window supplied the expected operating rate (\nameref{sec:temporal}). Graph invariants spanned both windows. At the 50\% division under domain-level LOGO-CV, Negative Binomial MAE was 0.58 using SCT-FAR, compared with 0.32 in the full series and 1.51 under unanchored estimation in the divided series. Anchoring reduced GMME from 5.01 to 1.89, increased consensus from 0.81 to 0.95, and raised the number of systems within a factor of 3 from 11 to 21 of 25. At this division and resampling regime, paired bootstrap 95\% intervals excluded 0 for the differences in all 4 metrics in all 3 families. Paired superiority tests favored SCT-FAR over unanchored estimation (unadjusted $p < 0.001$ for MAE, RMSE, and GMME and $p = 0.009$ for consensus; \textit{SI Appendix}, Table~\ref{tab:si-temporal-tests}). SCT-FAR outperformed unanchored estimation in all 4 metrics across all 36 combinations of temporal division, GLM family, and resampling regime. After adjustment across the 12 division-by-regime comparisons, superiority was supported in all 12 for MAE, RMSE, and GMME (all Holm-adjusted $p \leq 0.002$) and in none for consensus (\textit{SI Appendix}, Table~\ref{tab:si-support}). Refitting SCT-FAR without the frontier cap changed 0 of the 25 estimates in each of the 36 settings (\textit{SI Appendix}, Table~\ref{tab:si-temporal}). The advantage over unanchored estimation therefore persisted when process inputs and target rates came from disjoint windows.
+Frontier anchoring retained its advantage when process measurements preceded the target window (Fig.~\ref{fig:ablation}b). Each rate series was divided chronologically at 25\%, 50\%, or 75\% of its intervals. The prior window supplied the process signatures, EVT statistic, and frontier training maxima, while the later window supplied the expected operating rate (\nameref{sec:temporal}). Graph invariants spanned both windows. At the 50\% division under domain-level LOGO-CV, Negative Binomial MAE was 0.58 using SCT-FAR, compared with 0.32 in the full series and 1.51 under unanchored estimation in the divided series. Anchoring reduced GMME from 5.01 to 1.89, increased consensus from 0.81 to 0.95, and raised the number of systems within a factor of 3 from 11 to 21 of 25. At this division and resampling regime, paired bootstrap 95\% intervals excluded 0 for the differences in all 4 metrics in all 3 families. Paired superiority tests favored SCT-FAR over unanchored estimation (unadjusted $p < 0.001$ for MAE, RMSE, and GMME and $p = 0.009$ for consensus; \textit{SI Appendix}, Table~\ref{tab:si-temporal-tests}). SCT-FAR outperformed unanchored estimation in all 4 metrics across all 36 combinations of temporal division, GLM family, and resampling regime. After adjustment across the 12 division-by-regime comparisons, superiority was supported in all 12 for MAE, RMSE, and GMME (all Holm-adjusted $p \leq 0.002$) and in none for consensus (\textit{SI Appendix}, Table~\ref{tab:si-support}). Refitting SCT-FAR without the frontier cap changed 0 of the 25 estimates in each of the 36 settings (\textit{SI Appendix}, Table~\ref{tab:si-temporal}). The advantage over unanchored estimation therefore persisted when process inputs and target rates came from disjoint windows.
 
-Under domain-level LOGO-CV, the overdispersed estimators approached the accuracy of each system's earlier mean. At the 50\% division, carrying that mean forward yielded MAE of 0.47, RMSE of 0.78, GMME of 1.69, and consensus of 0.96 (\textit{SI Appendix}, Table~\ref{tab:si-temporal-tests}). Negative Binomial and Poisson--Tweedie MAE fell from 1.51 and 1.52 under unanchored estimation to 0.58 and 0.55 using SCT-FAR, respectively. SCT-FAR closed approximately 90\% of the MAE difference between unanchored estimation and the earlier mean in both overdispersed families. The estimators used each withheld system's earlier process signatures and EVT statistic, while the reference used its earlier mean rate directly. Carrying that mean forward yielded the lowest error in this descriptive comparison. Nevertheless, frontier anchoring recovered most of the accuracy otherwise available from a system's own earlier rate.
+Under domain-level LOGO-CV, the overdispersed estimators approached the accuracy of each system's prior mean. At the 50\% division, carrying that mean forward yielded MAE of 0.47, RMSE of 0.78, GMME of 1.69, and consensus of 0.96 (\textit{SI Appendix}, Table~\ref{tab:si-temporal-tests}). Negative Binomial and Poisson--Tweedie MAE fell from 1.51 and 1.52 under unanchored estimation to 0.58 and 0.55 using SCT-FAR, respectively. SCT-FAR closed approximately 90\% of the MAE difference between unanchored estimation and the prior mean in both overdispersed families. The estimators used each withheld system's prior process signatures and EVT statistic, while the reference used its prior mean rate directly. Carrying that mean forward yielded the lowest error in this descriptive comparison. Nevertheless, frontier anchoring recovered most of the accuracy otherwise available from a system's own prior rate.
 
 %% fig 5
 \begin{figure}[H]
@@ -283,9 +286,9 @@ Under domain-level LOGO-CV, the overdispersed estimators approached the accuracy
 
 Estimating operating rates with capacity frontier anchoring outperforms modeling them directly. SCT-FAR improved prediction quality relative to unanchored estimation while also outperforming a direct feature-matched estimator. The feature-matched estimator used the same graph invariant and process signature inputs, but treated the EVT statistic as a utilization coordinate and omitted the frontier. Estimating operating rates beneath the frontier was far more accurate than modeling them directly given identical inputs at inference time. The distance between capacity and typical activity is more uniform across heterogeneous networks than the typical activity itself.
 
-The capacity frontier anchors operating rates across disciplinary boundaries. When domains were withheld from training, overdispersed estimators placed all 25 systems within a factor of 3 of the observed rates across nearly 6 orders of magnitude. Prediction quality under domain-level LOGO-CV was equivalent to discipline-level LOGO-CV and repeated $k$-Fold-CV within the empirically derived margins. Relationships learned in unrelated domains were useful despite wide differences in substance, scale, and dynamics. Operating-rate estimation can therefore use empirical evidence beyond a system's own substantive boundary without a domain-specific model of the underlying dynamics.
+The capacity frontier anchors operating rates across disciplinary boundaries. When domains were withheld from training, overdispersed estimators estimated all 25 systems within a factor of 3 from observed operating rates that spanned nearly 6 orders of magnitude (${\sim}$730,000$\times$). Prediction quality under domain-level LOGO-CV was equivalent to discipline-level LOGO-CV and repeated $k$-Fold-CV within the empirically derived margins. Relationships learned in unrelated domains were useful despite wide differences in substance, scale, and dynamics. Operating-rate estimation can therefore use empirical evidence beyond a system's own substantive boundary without a domain-specific model of the underlying dynamics.
 
-Operating rates are tethered to the capacity frontier. Although the frontier lay far above the observed operating rates, it absorbed the majority of the target variability before utilization was learned, which indicates that the frontier does not need to be tight to be informative. Even without the utilization component or the EVT statistic, shifting each system's frontier by a shared constant outperformed unanchored estimation. By contrast, reassigning frontiers across systems was broadly less accurate than omitting the frontier altogether, even after retraining. The frontier sets the scale of typical activity, while EVT calibration and utilization absorb the remaining slack.
+Operating rates are tethered to the capacity frontier. Although the frontier lay far above the observed operating rates, it absorbed the majority of the target variability before utilization was learned, which indicates that the frontier does not need to be tight to be informative. Even without the utilization component or the EVT statistic, shifting each system's frontier by a shared constant outperformed unanchored estimation. By contrast, reassigning frontiers across systems was broadly less accurate than omitting the frontier altogether, even after retraining. The frontier sets the scale of typical activity, while EVT calibration and learned utilization absorb the remaining slack.
 
 Capacity frontier anchoring is informative across time. SCT-FAR consistently outperformed unanchored estimation when prior process measurements were used to predict later operating rates across all 3 temporal divisions, all 3 GLM families, and all 4 resampling regimes. SCT-FAR is not yet a forecasting technique. However, estimates learned from other domains approached the accuracy of carrying each system's prior operating rate forward. The frontier captures much of the scale otherwise absorbed from a system's own history. All findings were conditioned on the 25 tested systems, their representations, the slack decomposition, and the daily temporal aggregation. Broader corpora, different system representations, more diverse GLM families, different time horizons, and alternative temporal scales all provide direct tests of SCT-FAR.
 
@@ -355,14 +358,13 @@ Each dynamical process was encoded using 7 process signatures across 5 categorie
     z \;=\; \psi(S) \;=\; (z_1, z_2, \ldots, z_7) \;\in\; \mathbb{R}^{7}
 \label{eq:signatures}
 \end{equation}
-6 process signatures were scale-free. The Fano factor retained count scale, equaling the series mean $\bar{r}$ multiplied by the squared coefficient of variation, reflecting process dispersion.
 
 The utilization vector contained 6 coordinates drawn from $x$ and $z$. The mapping $(x, z) \to u$ is formally defined as:
 \begin{equation}
-    u \;=\; (u_1, u_2, \ldots, u_6) \;\in\; \mathbb{R}^{6}
+    u \;=\; (x_{u,1}, x_{u,2}, x_{u,3}, z_{u,1}, z_{u,2}, z_{u,3}) \;\in\; \mathbb{R}^{6}
 \label{eq:utilization}
 \end{equation}
-where $u_1$, $u_2$, and $u_3$ are the number of edges, degree entropy, and random walk 3rd moment, and $u_4$, $u_5$, and $u_6$ are the normalized successive difference, coefficient of variation, and trend coefficient (\textit{SI Appendix}, Tables~\ref{tab:si-features}--\ref{tab:si-signatures}). The Fano factor was excluded, such that no utilization coordinate retained count scale. The utilization coordinates were fixed across all reported evaluations.
+where $x_{u,1}$, $x_{u,2}$, and $x_{u,3}$ are the number of edges, degree entropy, and random walk 3rd moment drawn from $x$, and $z_{u,1}$, $z_{u,2}$, and $z_{u,3}$ are the normalized successive difference, coefficient of variation, and trend coefficient drawn from $z$ (\textit{SI Appendix}, Tables~\ref{tab:si-features}--\ref{tab:si-signatures}). The Fano factor was excluded, such that no utilization coordinate retained count scale. The utilization coordinates were fixed across all reported evaluations.
 
 Coordinates of $x$, $z$, and $u$ were compressed by the signed logarithm $\operatorname{sl}(v) = \operatorname{sgn}(v)\ln(1 + \lvert v \rvert)$, centered by in-sample means, and scaled by in-sample population standard deviations, with 0 standard deviations replaced by 1. For either vector $v \in \{x, z, u\}$, the standardized vectors are formally defined as:
 \begin{equation}
@@ -382,7 +384,7 @@ The capacity frontier was estimated through the two-stage log-additive formulati
 
 where log-transformed maximum rates are bounded by this envelope ($y^* \leq \widehat{y}^*$), subject to slack and potential violations.
 
-Both stages used linear quantile regression \citep{ref22}, 1 of the 9 frontier estimators evaluated in the companion study. Stage 1 trained the structural component $f_C(x'; \tau_C)$ to target $y^{*}$ at $\tau_C = 0.99$. It placed the learned function near the upper-envelope given the graph invariants \citep{ref29}. Stage 2 trained the process component $f_R(z'; \tau_R)$ to the signed slack $y^{*} - f_C(x'; \tau_C)$ at $\tau_R = 0.50$. Subtracting the process stage's training mean $\mu_R$ fixed its additive offset \citep{ref67}, resulting in the centered contribution $f_R(z'; \tau_R)$ while leaving $f_C(x'; \tau_C)$ unchanged. Each stage minimized mean pinball loss with $\ell_1$-penalized slopes ($\alpha = 0.1$), an unpenalized intercept, and the \texttt{HiGHS 1.8.0} solver. The estimator was deterministic given its training set. Every frontier value that entered SCT-FAR was estimated out-of-sample, such that a system's own maximum rate never trained its own frontier estimate.
+Both stages used linear quantile regression \citep{ref22}, 1 of the 9 frontier estimators evaluated in the companion study. Stage 1 trained the structural component $f_C(x'; \tau_C)$ to target $y^{*}$ at $\tau_C = 0.99$. It placed the learned function near the upper envelope given the graph invariants \citep{ref29}. Stage 2 trained the process component $f_R(z'; \tau_R)$ to the signed slack $y^{*} - f_C(x'; \tau_C)$ at $\tau_R = 0.50$. Subtracting the process stage's training mean $\mu_R$ fixed its additive offset \citep{ref67}, resulting in the centered contribution $f_R(z'; \tau_R)$ while leaving $f_C(x'; \tau_C)$ unchanged. Each stage minimized mean pinball loss with $\ell_1$-penalized slopes ($\alpha = 0.1$), an unpenalized intercept, and the \texttt{HiGHS 1.8.0} solver. The estimator was deterministic given its training set. Frontier values for withheld and inner validation systems were estimated out-of-sample, such that a system's own maximum rate never trained the frontier beneath which its operating rate was estimated. Training systems received in-sample frontier estimates as offsets.
 
 \subsection*{Extreme-Value Calibration}
 \phantomsection
@@ -440,7 +442,7 @@ Estimation-observation consensus was measured using CI, as defined in the compan
 \Big]^{1/3} \in [0, 1]
 \label{eq:ci}
 \end{equation}
-$\rho_s$ used average ranks for ties and was set to 0 when either vector was constant, yielding $\rho_s^{+} = 0.5$. RBO evaluated descending rankings with persistence $p_{\mathrm{RBO}} = 0.9$. Ties were resolved by ascending input index. RBO used tail extrapolation from agreement at the last evaluated depth. $\mathrm{dCor}$ used the biased V-statistic sample estimator with Euclidean-distance exponent 1 and 0 for a constant vector. All CI components were clipped $[0, 1]$ against floating point imprecision. CI measured estimation-observation consensus between estimated log-rates $\widehat{y}$ and observed log-rates $y$. Note that CI = 1 under perfect consensus, which requires that all three components be in perfect agreement ($\rho_s^{+} = \mathrm{RBO} = \mathrm{dCor} = 1$).
+$\rho_s$ used average ranks for ties and was set to 0 when either vector was constant, yielding $\rho_s^{+} = 0.5$. RBO evaluated descending rankings with persistence $p_{\mathrm{RBO}} = 0.9$. Ties were resolved by ascending input index. RBO used tail extrapolation from agreement at the last evaluated depth. $\mathrm{dCor}$ used the biased V-statistic sample estimator with Euclidean-distance exponent 1 and 0 for a constant vector. All CI components were clipped $[0, 1]$ against floating point imprecision. CI measured estimation-observation consensus between estimated log-rates $\widehat{y}$ and observed log-rates $y$. Note that CI = 1 under perfect consensus, which requires that all 3 components be in perfect agreement ($\rho_s^{+} = \mathrm{RBO} = \mathrm{dCor} = 1$).
 
 Error and consensus serve as paired metrics designed to measure complementary aspects of prediction quality. MAE, RMSE, and GMME measure the distance between estimated and observed rates on the logarithmic and original scales. CI measures system-specific fidelity by measuring monotonic ordering, top-rate overlap, and statistical dependence, independently of scale. Critically, neither is sufficient in isolation. A constant shift applied to every estimate degrades error while preserving consensus. Conversely, estimates that are accurate on average can still misorder systems. A valid estimate of expected operating rates must simultaneously demonstrate accuracy and fidelity.
 
@@ -449,7 +451,7 @@ Error and consensus serve as paired metrics designed to measure complementary as
 \label{sec:resampling}
 Generalization was evaluated using 4 resampling regimes: domain-level LOGO-CV, discipline-level LOGO-CV, $5$-Fold-CV, and $10$-Fold-CV \citep{ref146,ref73}. Domain-level LOGO-CV withheld 1 of the 5 broad domains for each domain. Discipline-level LOGO-CV withheld 1 of the 25 disciplines for each discipline \citep{ref68,ref69,ref70,ref74,ref107,ref172}. LOGO-CV folds were deterministic. $k$-Fold-CV used random reshuffling with seed 42 for reported estimates, and seeds $42 + b$ for $b = 0, \ldots, 29$ across 30 repetitions for resampling equivalence. Penalty selection was nested within each training set \citep{ref147}, using inner $4$-Fold-CV with random reshuffling and seed 42.
 
-Within each outer and inner fold, the standardizers for $x$, $z$, and $u$ (Eq.~\eqref{eq:standardize}), both frontier stages $f_C(.)$ and $f_R(.)$, the process centering mean $\mu_R$ (Eq.~\eqref{eq:frontier}), the dispersion parameters, and the coefficients of the learned utilization (Eq.~\eqref{eq:far}) were fit \textit{exclusively} on the training set. Frontier estimates for inner validation systems were produced by frontiers trained on the inner training systems. At inference time, a withheld system supplied its graph invariants $x$, process signatures $z$, and series length $L$. Its expected rate $\bar{r}$, total count $M$, and maximum rate $r_{\max}$ did not enter standardization, frontier estimation, penalty selection, or coefficient estimation. Recall that $y$ and $y^*$ were log-transformed, which did not require parameter fitting. Therefore, information from out-of-sample targets did not enter model training during cross-validation.
+Within each outer and inner fold, the standardizers for $x$, $z$, and $u$ (Eq.~\eqref{eq:standardize}), both frontier stages $f_C(\cdot)$ and $f_R(\cdot)$, the process centering mean $\mu_R$ (Eq.~\eqref{eq:frontier}), the dispersion parameters, and the coefficients of the learned utilization (Eq.~\eqref{eq:far}) were fit \textit{exclusively} on the training set. Frontier estimates for inner validation systems were produced by frontiers trained on the inner training systems. At inference time, a withheld system supplied its graph invariants $x$, process signatures $z$, and series length $L$. Its expected rate $\bar{r}$, total count $M$, and maximum rate $r_{\max}$ did not enter standardization, frontier estimation, penalty selection, or coefficient estimation. Recall that $y$ and $y^*$ were log-transformed, which did not require parameter fitting. Therefore, information from out-of-sample targets did not enter model training during cross-validation.
 
 Process signatures of a withheld system were computed from the same rate series as its expected rate. The frontier's process stage received all 7 process signatures, including the Fano factor, which retained count scale. The utilization vector and the EVT statistic received only coordinates without count scale. Feature match offset (\nameref{sec:ablation}) and temporal separation (\nameref{sec:temporal}) evaluated this dependence.
 
@@ -458,23 +460,23 @@ Process signatures of a withheld system were computed from the same rate series 
 \label{sec:ablation}
 There were 7 alternative formulations compared with SCT-FAR using the original training folds, nested penalty selection, and standard estimator protocols (\textit{SI Appendix}, Table~\ref{tab:si-protocol}). The 3 component ablations removed elements of SCT-FAR (Eq.~\eqref{eq:far}). EVT statistic exclusion used the uncalibrated offset $\widehat{y}^*$, such that $\ln \widehat{r} = \min\{\widehat{y}^* + g(u'), \widehat{y}^*\}$. Utilization features exclusion replaced the learned utilization with its intercept, such that $\ln \widehat{r} = \min\{\widehat{y}^* - e + \beta_0, \widehat{y}^*\}$. Frontier anchor only removed both, such that $\ln \widehat{r} = \min\{\widehat{y}^* + \beta_0, \widehat{y}^*\}$. Frontier exclusion was unanchored estimation.
 
-The 3 substitutions replaced elements of SCT-FAR while retaining its remaining structure. Arbitrary ceiling replaced $\widehat{y}^*$ in the offset and the cap with the constant $3\max_{j} y_j^{*}$ across training systems $j$, computed separately within each outer and inner training set. Feature match offset replaced the frontier estimate with a direct estimate of the expected rate. The two-stage formulation (Eq.~\eqref{eq:frontier}) was trained on the same $x'$ and $z'$ to target $y$ at $\tau_C = \tau_R = 0.50$, and its out-of-sample estimate entered as the offset. The EVT statistic was not subtracted. It was appended to $u$ as a 7th coordinate, and estimates were not capped. This formulation received the same 28 inputs as SCT-FAR without an upper-envelope. Frontier remap reassigned out-of-sample frontier estimates across systems as $\widetilde{y}_i^{*} = \widehat{y}_{\pi(i)}^{*}$, where $\pi$ was a uniformly sampled permutation satisfying $\pi(i) \ne i$ for all 25 systems. Each system retained its own $e$ and $u'$. SCT-FAR was refit under 30 independent reassignments, and metrics were averaged across reassignments after scoring.
+The 3 substitutions replaced elements of SCT-FAR while retaining its remaining structure. Arbitrary ceiling replaced $\widehat{y}^*$ in the offset and the cap with the constant $3\max_{j} y_j^{*}$ across training systems $j$, computed separately within each outer and inner training set. Feature match offset replaced the frontier estimate with a direct estimate of the expected rate. The two-stage formulation (Eq.~\eqref{eq:frontier}) was trained on the same $x'$ and $z'$ to target $y$ at $\tau_C = \tau_R = 0.50$, and its estimates replaced the frontier offset under the same fold protocol. The EVT statistic was not subtracted. It was appended to $u$ as a 7th coordinate, and estimates were not capped. This formulation received the same 28 inputs as SCT-FAR without an upper envelope. Frontier remap reassigned out-of-sample frontier estimates across systems, such that system $i$ received $\widehat{y}_{\pi(i)}^{*}$, where $\pi$ was a uniformly sampled permutation satisfying $\pi(i) \ne i$ for all 25 systems. Each system retained its own $e$ and $u'$. SCT-FAR was refit under 30 independent reassignments, and metrics were averaged across reassignments after scoring.
 
 \subsection*{Temporal Separation}
 \phantomsection
 \label{sec:temporal}
-Temporal separation divided each chronologically ordered rate series at proportion $\rho \in \{0.25, 0.50, 0.75\}$. The earlier window contained the first $L_A = \lfloor \rho L \rfloor$ intervals and the later window the remaining $L_B = L - L_A$ intervals, with at least 3 intervals in each. The earlier window supplied the process signatures $z$, the coefficient of variation and series length $L_A$ of the EVT statistic (Eq.~\eqref{eq:evt}), and the frontier training target $y_A^{*}$, the log-transformed maximum rate of the earlier window (Eq.~\eqref{eq:maximum}). The later window supplied the estimation target $y_B = \ln(1 + \bar{r}_B)$, the log-transformed expected rate of the later window (Eq.~\eqref{eq:expected}). Graph invariants were static and spanned both windows.
+Temporal separation divided each chronologically ordered rate series at proportion $\zeta \in \{0.25, 0.50, 0.75\}$. The prior window contained the first $L_A = \lfloor \zeta L \rfloor$ intervals and the later window the remaining $L_B = L - L_A$ intervals, with at least 3 intervals in each. The prior window supplied the process signatures $z$, the coefficient of variation and series length $L_A$ of the EVT statistic (Eq.~\eqref{eq:evt}), and the frontier training target $y_A^{*}$, the log-transformed maximum rate of the prior window (Eq.~\eqref{eq:maximum}). The later window supplied the estimation target $y_B = \ln(1 + \bar{r}_B)$, the log-transformed expected rate of the later window (Eq.~\eqref{eq:expected}). Graph invariants were static and spanned both windows.
 
-SCT-FAR and unanchored estimation were refit for each proportion under all 4 resampling regimes and all 3 GLM families. The 50\% division under domain-level LOGO-CV was the primary setting. A carry-forward reference estimated the later rate from the earlier rate as $\widehat{y}_B = \ln(1 + \bar{r}_A)$ without training \citep{ref148}. SCT-FAR was also refit without the cap (Eq.~\eqref{eq:far}), including penalty selection. Removing the cap changed 0 of 25 estimates in each of the 36 combinations of proportion, resampling regime, and GLM family.
+SCT-FAR and unanchored estimation were refit for each proportion under all 4 resampling regimes and all 3 GLM families. The 50\% division under domain-level LOGO-CV was the primary setting. A carry-forward reference estimated the later rate from the prior rate as $\widehat{y}_B = \ln(1 + \bar{r}_A)$ without training \citep{ref148}. SCT-FAR was also refit without the cap (Eq.~\eqref{eq:far}), including penalty selection. Removing the cap changed 0 of 25 estimates in each of the 36 combinations of proportion, resampling regime, and GLM family.
 
 \subsection*{Evaluation and Statistical Inference}
 \phantomsection
 \label{sec:inference}
 Inference used 15 family-by-domain comparisons. Within each of the 5 broad domains, MAE, RMSE, CI, and GMME were computed from the out-of-sample estimates of its 5 systems for each of the 3 GLM families. Metrics under repeated $k$-Fold-CV and frontier remap were averaged across their 30 repetitions after scoring.
 
-Paired differences were computed as test comparison minus baseline and summarized by their median. All comparisons used One-Sided Wilcoxon Signed-Rank tests \citep{ref45}, assuming symmetric paired-difference distributions with location parameter $\theta$. Inference was conditional on the given panel whose shared systems, GLM families, and cross-validation folds induced dependence that may affect $p$-value calibration.
+Paired differences were computed as test comparison minus baseline and summarized by their median. All comparisons used One-Sided Wilcoxon Signed-Rank Tests \citep{ref45}, assuming symmetric paired-difference distributions with location parameter $\theta$. Inference was conditional on the given panel whose shared systems, GLM families, and cross-validation folds induced dependence that may affect $p$-value calibration.
 
-For a margin $\delta > 0$, resampling equivalence used TOST~\citep{ref47} of $H_{01}: \theta \le -\delta$ and $H_{02}: \theta \ge \delta$, with domain-level LOGO-CV as the baseline. Equivalence required rejection of both nulls with the TOST $p$-value taken as the larger of the 2 one-sided values \citep{ref78}. Margins were empirically derived as the IQR across the 3 family-level means under domain-level LOGO-CV, rounded up 2 decimal places ($\delta_{\mathrm{MAE}} = 0.25$, $\delta_{\mathrm{RMSE}} = 0.26$, $\delta_{\mathrm{CI}} = 0.01$, and $\delta_{\mathrm{GMME}} = 0.57$). Margins therefore reflected the dispersion between GLM families.
+For a margin $\delta > 0$, resampling equivalence used TOST~\citep{ref47} of $H_{01}: \theta \le -\delta$ and $H_{02}: \theta \ge \delta$, with domain-level LOGO-CV as the baseline. Equivalence required rejection of both nulls with the TOST $p$-value taken as the larger of the 2 one-sided values \citep{ref78}. Margins were empirically derived as the IQR across the 3 family-level means under domain-level LOGO-CV, rounded up to 2 decimal places to keep every margin positive ($\delta_{\mathrm{MAE}} = 0.25$, $\delta_{\mathrm{RMSE}} = 0.26$, $\delta_{\mathrm{CI}} = 0.01$, and $\delta_{\mathrm{GMME}} = 0.57$). Margins therefore reflected the dispersion between GLM families.
 
 Component ablation, substitution, and temporal separation tested superiority of SCT-FAR over each alternative. Paired differences were oriented such that positive values favored SCT-FAR: alternative minus SCT-FAR for MAE, RMSE, and GMME, and SCT-FAR minus alternative for CI. Each test assessed $H_0: \theta \le 0$ versus $H_1: \theta > 0$. Superiority required rejection of the null and a positive median paired difference.
 
@@ -494,7 +496,7 @@ All analyses were implemented in \texttt{Python 3.11.9} \citep{ref86,ref102}. Al
 
 Public dataset retrieval was conducted using \texttt{requests 2.32.5} \citep{ref120}. Temporal graph datasets were loaded using \texttt{torch-geometric 2.7.0} \citep{ref89,ref99} and \texttt{torch\_geometric\_temporal 0.56.2} \citep{ref90,ref100}. Observational records for gravitational wave and meteorological systems were retrieved using \texttt{gwosc 0.8.1} and \texttt{meteostat 1.7.6}, respectively \citep{ref116,ref117}.
 
-Frontier and operating-rate estimators used \texttt{scikit-learn 1.8.0} \citep{ref72,ref94} and \texttt{SciPy 1.16.3} \citep{ref82,ref97}. Multiplicity adjustments used \texttt{statsmodels 0.14.5} \citep{ref167,ref168}. Distance correlation was computed using \texttt{dcor 0.7} \citep{ref88}, and scientific figures were generated with \texttt{matplotlib 3.9.2} \citep{ref92,ref101}. Unspecified settings followed library defaults.
+Estimators used \texttt{scikit-learn 1.8.0} \citep{ref72,ref94} and \texttt{SciPy 1.16.3} \citep{ref82,ref97}. Distance correlation was computed using \texttt{dcor 0.7} \citep{ref88}, and scientific figures were generated with \texttt{matplotlib 3.9.2} \citep{ref92,ref101}. Unspecified settings followed library defaults.
 
 All stochastic procedures started from random seed 42 with repeat indices applied as fixed numerical offsets. Random permutations, cross-validation folds, frontier reassignments, and bootstrap realizations originated from seeded generators. 
 
@@ -504,33 +506,23 @@ All estimators were deterministic given their training sets and seeds. Results r
 \section*{Data, Materials, and Software Availability}
 \label{sec:data}
 \label{sec:code}
-The corpus was collated from publicly available data sources (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). The processed records, scripts for data processing, frontier estimation, operating-rate estimation, evaluation, ablation, and temporal separation, along with the notebooks that reproduce every figure and table, are distributed with the source code repository at \url{https://github.com/nickkunz/network-capacity}.
+The corpus was collated from publicly available data sources (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). The records, scripts, along with the notebooks that reproduce every figure and table are distributed with the source code repository at: \url{https://github.com/nickkunz/network-capacity}.
 
 \section*{Acknowledgments}
 \label{sec:acknowledge}
-We would like to thank F. Parise and W. Xu for their early feedback and encouragement.
+We would like to thank F. Parise and W. Xu for their early feedback and encouragement. This work was supported by Cornell Systems Engineering and Gao Labs.
 
 \section*{Author Contributions}
 \label{sec:authors}
 N. Kunz initiated and developed the concept, methods, implementation, testing, documentation, and manuscript. H. O. Gao initiated and supervised the development of the investigation and manuscript. The authors have agreed to the submitted version of this manuscript.
 
-\section*{Funding}
-\label{sec:funding}
-This work was supported by Cornell Systems Engineering and Gao Labs.
-
-\section*{Competing Interests}
+\section*{Competing Interest Statement}
 \label{sec:competing}
-The authors declare no competing interests.
-
-\section*{Additional Information}
-\label{sec:additional}
-\textbf{Supporting information} is in \textit{SI Appendix}, Tables~\ref{tab:si-corpus}--\ref{tab:si-protocol} and \hyperref[sec:si-note-processing]{Notes~S1}--\hyperref[sec:si-note-estimation]{S2}.
-
-\textbf{Correspondence and requests for materials} should be addressed to N. Kunz.
+The authors declare no competing interest.
 
 %% references
 \newpage
-\bibliographystyle{unsrtnat}
+\bibliographystyle{ref}
 \bibliography{ref}
 
 \clearpage
@@ -573,32 +565,32 @@ The authors declare no competing interests.
 \textbf{\textit{gwosc}} & Earth \& Physical Sciences & Cosmology &
 Gravitational-\allowbreak wave detectors (H1, L1, V1, K1, G1). & Complete graph among detectors. &
 GWTC event records from any GWTC catalog attributed to at least one corpus detector, including the marginal and auxiliary catalogs. & Maximum daily records $r_{\max} = 3$, $y^* = 1.386$. & 2015-09-14 to 2024-01-09 ($n = 3{,}040$). &
-GWOSC event API (\ref{src:S1}, \ref{src:S24}, \ref{src:S25}, \ref{src:S26}, \ref{src:S27}, \ref{src:S30}). & Catalog articles published in 2019, 2021, 2023, and 2024. GWTC-4.0 first released 26 August 2025 and its results article was published in 2026. Fixed event cutoff 2024-01-09. \\
+GWOSC event API (\ref{src:S1}--\ref{src:S6}). & Catalog articles published in 2019, 2021, 2023, and 2024. GWTC-4.0 first released 26 August 2025 and its results article was published in 2026. Fixed event cutoff 2024-01-09. \\
 \addlinespace[3.5pt]
 \textbf{\textit{river}} & Earth \& Physical Sciences & Hydrology &
 USGS stream gauges on the Colorado River (HUC 15010001, 15010002, 15010005). & Non-crossing path among gauges. &
 Peaks of discharge (parameter 00060) above the site-wise 99th percentile. & Maximum daily discharge-peak exceedances $r_{\max} = 9$, $y^* = 2.303$. & 2014-11-12 to 2023-08-01 ($n = 3{,}185$). &
-USGS NWIS site and instantaneous-\allowbreak values services (\ref{src:S2}). & NWIS dataset record published 1994. API query cutoff 2024-12-31. \\
+USGS NWIS site and instantaneous-\allowbreak values services (\ref{src:S7}). & NWIS dataset record published 1994. API query cutoff 2024-12-31. \\
 \addlinespace[3.5pt]
 \textbf{\textit{auger}} & Earth \& Physical Sciences & Physics &
-Pierre Auger Observatory surface-\allowbreak detector stations. & Reciprocal 6-nearest neighbours within $1.1\times$ array spacing (1,500 m and 750 m arrays). &
+Pierre Auger Observatory surface-\allowbreak detector stations. & Reciprocal 6-nearest neighbors within $1.1\times$ array spacing (1,500 m and 750 m arrays). &
 Surface-\allowbreak detector air-shower events. & Maximum daily air-shower events $r_{\max} = 66$, $y^* = 4.205$. & 2004-01-03 to 2018-09-01 ($n = 5{,}356$). &
-Auger Open Data station map and Zenodo record 10488964 (\ref{src:S3}). & Open Data version 3 released 2024. Observations span 2004--2018. \\
+Auger Open Data station map and Zenodo record 10488964 (\ref{src:S8}). & Open Data version 3 released 2024. Observations span 2004--2018. \\
 \addlinespace[3.5pt]
 \textbf{\textit{seismic}} & Earth \& Physical Sciences & Geology &
 IRIS IU network stations. & Complete graph among stations. &
 Reviewed USGS events, 2023. & Maximum daily reviewed events $r_{\max} = 1{,}129$, $y^* = 7.030$. & 2023-01-01 to 2023-12-30 ($n = 364$). &
-IRIS FDSN station service (\ref{src:S4}) and USGS FDSN event service (\ref{src:S5}). & GSN dataset record published 1988. ComCat record published 2017. Event-query cutoff 2023-12-31. \\
+IRIS FDSN station service (\ref{src:S9}) and USGS FDSN event service (\ref{src:S10}). & GSN dataset record published 1988. ComCat record published 2017. Event-query cutoff 2023-12-31. \\
 \addlinespace[3.5pt]
 \textbf{\textit{rain}} & Earth \& Physical Sciences & Meteorology &
 Meteostat hourly stations in Laos. & Delaunay triangulation of station coordinates. &
 Station-hours with precipitation $>1$ mm. & Maximum daily wet station-hours $r_{\max} = 46$, $y^* = 3.850$. & 2024-01-12 to 2024-03-30 ($n = 79$). &
-Meteostat (\ref{src:S6}). & Mutable service accessed 1 September 2026. Query cutoff 2024-03-31. \\
+Meteostat (\ref{src:S11}). & Mutable service accessed 1 September 2026. Query cutoff 2024-03-31. \\
 \addlinespace[3.5pt]
 \textbf{\textit{celegans}} & Life Sciences \& Medicine & Biology &
 \textit{C. elegans} developmental stages. & Known stage-to-stage transitions (normal, dauer, and recovery pathways), entered undirected. &
 Developmental transitions at published mean times. & Maximum daily developmental transitions $r_{\max} = 8$, $y^* = 2.197$. & Days 0--33 ($n = 34$). &
-Cassada \& Russell, \textit{Dev. Biol.} \textbf{46}, 326--342 (1975) (\ref{src:S7}), and Golden \& Riddle, \textit{Dev. Biol.} \textbf{102}, 368--378 (1984) (\ref{src:S8}). & Timing studies published 1975 and 1984. Days are developmental-age indices, not calendar dates. \\
+Cassada \& Russell (\ref{src:S12}) and Golden \& Riddle (\ref{src:S13}). & Timing studies published 1975 and 1984. Days are developmental-age indices, not calendar dates. \\
 \midrule
 \multicolumn{10}{r@{}}{\textit{Continued on next page}}\\
 \end{tabular}
@@ -640,102 +632,102 @@ Cassada \& Russell, \textit{Dev. Biol.} \textbf{46}, 326--342 (1975) (\ref{src:S
 \textbf{\textit{crop}} & Life Sciences \& Medicine & Ecology &
 Crops and pollinator taxa. & Observed crop--pollinator interactions. &
 Daily flower-visitor census visits from primary study records. & Maximum daily census visits $r_{\max} = 1{,}266$, $y^* = 7.144$. & 2004-05-07 to 2012-05-29 ($n = 2{,}945$). &
-CropPol repository (Rader et al. primary census records) (\ref{src:S9}, \ref{src:S31}). & Database article published 2022. Observations span 2004--2012. \\
+CropPol repository (Rader et al. primary census records) (\ref{src:S14}, \ref{src:S15}). & Database article published 2022. Observations span 2004--2012. \\
 \addlinespace[5pt]
 \textbf{\textit{chickenpox}} & Life Sciences \& Medicine & Epidemiology &
 Hungarian counties. & County adjacency from the Chickenpox dataset. &
 Weekly county case counts summed across counties, divided by 7 to a daily average. & Maximum daily-average cases $r_{\max} = 378$, $y^* = 5.938$. & 2005-01-03 to 2014-12-29 ($n = 3{,}648$). &
-Rozemberczki et al. Chickenpox dataset and UCI Hungarian chickenpox cases (\ref{src:S10}). & UCI dataset released 2021. Observations span 2005--2014. Source reports weekly totals, converted to daily averages. \\
+Rozemberczki et al. Chickenpox dataset (\ref{src:S16}) and UCI Hungarian chickenpox cases (\ref{src:S17}). & UCI dataset released 2021. Observations span 2005--2014. Source reports weekly totals, converted to daily averages. \\
 \addlinespace[5pt]
 \textbf{\textit{faers}} & Life Sciences \& Medicine & Pharmacology &
 Medicinal products and MedDRA reaction terms co-reported with imatinib. & Drug--reaction co-occurrence. &
 Unique FAERS case receipts. & Maximum daily case receipts $r_{\max} = 45$, $y^* = 3.829$. & 2004-01-23 to 2025-12-31 ($n = 8{,}014$). &
-openFDA drug-event API, query IMATINIB (\ref{src:S11}). & Mutable API retrieved 13 March 2026. Case-receipt cutoff 2025-12-31. \\
+openFDA drug-event API, query IMATINIB (\ref{src:S18}). & Mutable API retrieved 13 March 2026. Case-receipt cutoff 2025-12-31. \\
 \addlinespace[5pt]
 \textbf{\textit{epilepsy}} & Life Sciences \& Medicine & Neurology &
-19 scalp electrodes (10--20 system). & Anatomical neighbours on the 10--20 montage. &
+19 scalp electrodes (10--20 system). & Anatomical neighbors on the 10--20 montage. &
 Annotated seizures in CHB-MIT (chb01--chb24). & Maximum daily annotated seizures $r_{\max} = 27$, $y^* = 3.332$. & Relative recording days 0--76 ($n = 77$). &
-PhysioNet CHB-MIT (\ref{src:S12}). & PhysioNet version 1.0.0 released 2010. Calendar dates are unavailable, so recording order is expressed as relative days. \\
-\addlinespace[5pt]
-\textbf{\textit{federal}} & Trade \& Institutions & Government &
-Awarding agencies and recipients. & Agency--\allowbreak recipient contract pairs. &
-Waterfowl-\allowbreak related contract start dates. & Maximum daily contract starts $r_{\max} = 17$, $y^* = 2.890$. & 2011-01-19 to 2024-12-30 ($n = 5{,}095$). &
-USAspending API, keyword waterfowl (\ref{src:S13}). & Mutable API retrieved 25 August 2026. Award-start cutoff 2024-12-31. \\
-\addlinespace[5pt]
-\textbf{\textit{mooc}} & Trade \& Institutions & Education &
-Students and course actions. & Complete bipartite graph between students and actions. &
-Student--action timestamps. & Maximum daily student actions $r_{\max} = 18{,}213$, $y^* = 9.810$. & Days 0--29 ($n = 30$). &
-SNAP act-mooc (\ref{src:S14}). & Dataset article published 2019. Timestamps reindexed to relative days. \\
-\addlinespace[5pt]
-\textbf{\textit{amazon}} & Trade \& Institutions & Commerce &
-Reviewers and book products. & Reviewer--\allowbreak product review pairs. &
-Review timestamps. & Maximum daily reviews $r_{\max} = 37{,}293$, $y^* = 10.527$. & 1996-05-20 to 2014-07-23 ($n = 6{,}639$). &
-SNAP Amazon product graph, Books ratings (\ref{src:S15}). & Dataset article published 2015. Reviews span 1996--2014. \\
-\addlinespace[5pt]
-\textbf{\textit{bitcoin}} & Trade \& Institutions & Cryptocurrency &
-OTC users and integer rating values. & User--\allowbreak rating--\allowbreak user incidences over the complete Bitcoin OTC history. &
-Rating timestamps. & Maximum daily ratings $r_{\max} = 319$, $y^* = 5.768$. & 2010-11-08 to 2016-01-25 ($n = 1{,}905$). &
-PyTorch Geometric BitcoinOTC (\ref{src:S16}). & Dataset article published 2016. Ratings span 2010--2016. \\
-\addlinespace[5pt]
-\textbf{\textit{world}} & Trade \& Institutions & International Development &
-World Bank lending instruments and countries. & Instrument--\allowbreak country eligibility. &
-Project board-approval dates. & Maximum daily project approvals $r_{\max} = 12$, $y^* = 2.565$. & 2014-01-14 to 2024-12-20 ($n = 3{,}994$). &
-World Bank projects and country APIs (\ref{src:S17}). & Mutable APIs retrieved 29 September 2026. Approval-year cutoff 2024. \\
+PhysioNet CHB-MIT (\ref{src:S19}). & PhysioNet version 1.0.0 released 2010. Calendar dates are unavailable, so recording order is expressed as relative days. \\
 \addlinespace[5pt]
 \textbf{\textit{wiki}} & Technology \& Information & Knowledge Graphs &
 Wikipedia mathematics pages. & Page--page relations from WikiMaths snapshots. &
 Daily summed page activity. & Maximum daily summed page activity $r_{\max} = 1{,}323{,}743$, $y^* = 14.096$. & 2019-03-16 to 2021-03-15 ($n = 731$). &
-UCI Wikipedia Math Essentials and PyTorch Geometric Temporal WikiMaths (\ref{src:S18}). & UCI dataset released 2021. Activity spans 2019--2021. \\
+UCI Wikipedia Math Essentials (\ref{src:S20}) and PyTorch Geometric Temporal WikiMaths (\ref{src:S16}). & UCI dataset released 2021. Activity spans 2019--2021. \\
 \addlinespace[5pt]
 \textbf{\textit{jodie}} & Technology \& Information & Interaction Networks &
 Wikipedia users and pages. & User--page interactions. &
 Interaction timestamps. & Maximum daily interactions $r_{\max} = 6{,}087$, $y^* = 8.714$. & Days 0--30 ($n = 31$). &
-PyTorch Geometric JODIE, Wikipedia (\ref{src:S14}). & Dataset article published 2019. Timestamps reindexed to relative days. \\
+PyTorch Geometric JODIE, Wikipedia (\ref{src:S21}). & Dataset article published 2019. Timestamps reindexed to relative days. \\
 \addlinespace[5pt]
 \textbf{\textit{overflow}} & Technology \& Information & Online Forums &
 Stack Overflow users and calendar days. & Complete bipartite graph between users and days. &
 Comment, answer, and other timed interactions. & Maximum daily timed interactions $r_{\max} = 52{,}446$, $y^* = 10.868$. & 2008-08-01 to 2016-03-06 ($n = 2{,}775$). &
-SNAP sx-stackoverflow (\ref{src:S19}). & Dataset article published 2017. Interactions span 2008--2016. \\
+SNAP sx-stackoverflow (\ref{src:S22}). & Dataset article published 2017. Interactions span 2008--2016. \\
 \addlinespace[5pt]
 \textbf{\textit{email}} & Technology \& Information & Email Exchanges &
 European research-\allowbreak institution email accounts and days. & Complete bipartite graph between accounts and days. &
 Email timestamps. & Maximum daily emails $r_{\max} = 2{,}270$, $y^* = 7.728$. & Days 0--803 ($n = 804$). &
-SNAP email-\allowbreak Eu-\allowbreak core-\allowbreak temporal (\ref{src:S19}). & Dataset article published 2017. Timestamps reindexed to relative days. \\
+SNAP email-\allowbreak Eu-\allowbreak core-\allowbreak temporal (\ref{src:S22}). & Dataset article published 2017. Timestamps reindexed to relative days. \\
 \addlinespace[5pt]
 \textbf{\textit{college}} & Technology \& Information & Social Networks &
 UC Irvine college-message users and days. & Complete bipartite graph between users and days. &
 Private-message timestamps. & Maximum daily private messages $r_{\max} = 2{,}678$, $y^* = 7.893$. & 2004-04-15 to 2004-10-26 ($n = 195$). &
-SNAP CollegeMsg (\ref{src:S20}). & Dataset article published 2009. Messages were recorded in 2004. \\
+SNAP CollegeMsg (\ref{src:S23}). & Dataset article published 2009. Messages were recorded in 2004. \\
+\addlinespace[5pt]
+\textbf{\textit{federal}} & Trade \& Institutions & Government &
+Awarding agencies and recipients. & Agency--\allowbreak recipient contract pairs. &
+Waterfowl-\allowbreak related contract start dates. & Maximum daily contract starts $r_{\max} = 17$, $y^* = 2.890$. & 2011-01-19 to 2024-12-30 ($n = 5{,}095$). &
+USAspending API, keyword waterfowl (\ref{src:S24}). & Mutable API retrieved 25 August 2026. Award-start cutoff 2024-12-31. \\
+\addlinespace[5pt]
+\textbf{\textit{mooc}} & Trade \& Institutions & Education &
+Students and course actions. & Complete bipartite graph between students and actions. &
+Student--action timestamps. & Maximum daily student actions $r_{\max} = 18{,}213$, $y^* = 9.810$. & Days 0--29 ($n = 30$). &
+SNAP act-mooc (\ref{src:S21}). & Dataset article published 2019. Timestamps reindexed to relative days. \\
+\addlinespace[5pt]
+\textbf{\textit{amazon}} & Trade \& Institutions & Commerce &
+Reviewers and book products. & Reviewer--\allowbreak product review pairs. &
+Review timestamps. & Maximum daily reviews $r_{\max} = 37{,}293$, $y^* = 10.527$. & 1996-05-20 to 2014-07-23 ($n = 6{,}639$). &
+SNAP Amazon product graph, Books ratings (\ref{src:S25}). & Dataset article published 2015. Reviews span 1996--2014. \\
+\addlinespace[5pt]
+\textbf{\textit{bitcoin}} & Trade \& Institutions & Cryptocurrency &
+OTC users and integer rating values. & User--\allowbreak rating--\allowbreak user incidences over the complete Bitcoin OTC history. &
+Rating timestamps. & Maximum daily ratings $r_{\max} = 319$, $y^* = 5.768$. & 2010-11-08 to 2016-01-25 ($n = 1{,}905$). &
+PyTorch Geometric BitcoinOTC (\ref{src:S26}). & Dataset article published 2016. Ratings span 2010--2016. \\
+\addlinespace[5pt]
+\textbf{\textit{world}} & Trade \& Institutions & International Development &
+World Bank lending instruments and countries. & Instrument--\allowbreak country eligibility. &
+Project board-approval dates. & Maximum daily project approvals $r_{\max} = 12$, $y^* = 2.565$. & 2014-01-14 to 2024-12-20 ($n = 3{,}994$). &
+World Bank projects and country APIs (\ref{src:S27}). & Mutable APIs retrieved 29 September 2026. Approval-year cutoff 2024. \\
 \addlinespace[5pt]
 \textbf{\textit{idling}} & Transportation \& Infrastructure & Mobility &
 Halifax drive-network nodes from the unsimplified OSM graph. & Street segments (OSM drive graph, undirected). &
 Vehicle-idling records. & Maximum daily idling records $r_{\max} = 732$, $y^* = 6.597$. & 2025-06-02 to 2025-09-02 ($n = 93$). &
-OpenStreetMap via OSMnx, query Halifax, Canada (\ref{src:S21}, \ref{src:S22}), and local idling CSVs (\ref{src:S29}). & Data preprint first posted 2024 and revised 2025. Observations are from 2025. OSMnx article published 2025. \\
+OpenStreetMap via OSMnx, query Halifax, Canada (\ref{src:S28}, \ref{src:S29}), and local idling CSVs (\ref{src:S30}). & Data preprint first posted 2024 and revised 2025. Observations are from 2025. OSMnx article published 2025. \\
 \addlinespace[5pt]
 \textbf{\textit{windmill}} & Transportation \& Infrastructure & Energy &
 Wind turbines. & Complete graph among turbines. &
 Raw-production on/off transitions (threshold $10^{-6}$). & Maximum daily turbine transitions $r_{\max} = 7$, $y^* = 2.079$. & Days 0--727 ($n = 728$). &
-PyTorch Geometric Temporal Windmill\allowbreak Output\allowbreak Large \citep{ref90}. & Loader article published 2021. Source supplies snapshot order rather than calendar dates. \\
+PyTorch Geometric Temporal Windmill\allowbreak Output\allowbreak Large (\ref{src:S16}). & Loader article published 2021. Source supplies snapshot order rather than calendar dates. \\
 \addlinespace[5pt]
 \textbf{\textit{metrla}} & Transportation \& Infrastructure & Traffic &
 METR-LA loop detectors. & Detector adjacency from METR-LA snapshots. &
 Onset of congestion (raw speed at or below the detector-wise 1st percentile). & Maximum daily congestion onsets $r_{\max} = 675$, $y^* = 6.516$. & 2012-03-01 to 2012-06-27 ($n = 119$). &
-PyTorch Geometric Temporal METRLA \citep{ref90} (\ref{src:S23}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2012. \\
+PyTorch Geometric Temporal METRLA (\ref{src:S16}) (\ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2012. \\
 \addlinespace[5pt]
 \textbf{\textit{pemsbay}} & Transportation \& Infrastructure & Traffic II &
 PEMS-BAY loop detectors. & Detector adjacency from PEMS-BAY snapshots. &
 Onset of congestion (raw speed at or below the detector-wise 1st percentile). & Maximum daily congestion onsets $r_{\max} = 634$, $y^* = 6.454$. & 2017-01-01 to 2017-06-29 ($n = 180$). &
-PyTorch Geometric Temporal PEMS-BAY \citep{ref90} (\ref{src:S23}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2017. \\
+PyTorch Geometric Temporal PEMS-BAY (\ref{src:S16}) (\ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2017. \\
 \addlinespace[5pt]
 \textbf{\textit{montevideo}} & Transportation \& Infrastructure & Ridership &
 Montevideo bus stops. & Stop adjacency from MontevideoBus snapshots. &
 Stop-hours with standardized inflow above the global 99th percentile. & Maximum daily exceedance stop-hours $r_{\max} = 256$, $y^* = 5.549$. & Days 0--29 ($n = 30$). &
-PyTorch Geometric Temporal MontevideoBus \citep{ref90} (\ref{src:S28}). & Data recorded in October 2020. Loader article published 2021. Dates represented as relative days. \\
+PyTorch Geometric Temporal MontevideoBus (\ref{src:S16}) (\ref{src:S32}). & Data recorded in October 2020. Loader article published 2021. Dates represented as relative days. \\
 \end{longtable}
 \par\smallskip
 \begin{minipage}{\linewidth}
 \footnotesize
-Each row represents one N3S, with observations aggregated to $r_t$ (Eq.~\eqref{eq:series}) and targets $r_{\max}$ and $y^* = \ln(1 + r_{\max})$ (Eq.~\eqref{eq:maximum}). Metrla, pemsbay, montevideo, windmill, and wiki provide complete daily series, including zero-event days. Chickenpox provides weekly county totals, summed and divided by 7, with one daily-average value per report date; the other 24 systems use daily event counts. The remaining 19 series include only days with recorded events. Windows follow native recording periods, expressed as dates or relative day indices; $n$ is the inclusive span in days, not necessarily the series length $L$. The 7 API systems (gwosc, river, seismic, rain, faers, federal, and world) also use fixed script query dates, with end cutoffs in the source notes. Durations were not standardized, and maxima remain conditional on their windows. Observation dates differ from source release or publication dates; source notes specify versions and relative-date conventions. Additional processing conventions are provided in the supplement (\hyperref[sec:si-note-processing]{Note~S1}). Citations S1--S31 refer to the SI sources (\nameref{sec:si-sources}).
+Each row represents one N3S, with observations aggregated to $r_t$ (Eq.~\eqref{eq:series}) and targets $r_{\max}$ and $y^* = \ln(1 + r_{\max})$ (Eq.~\eqref{eq:maximum}). Metrla, pemsbay, montevideo, windmill, and wiki provide complete daily series, including zero-event days. Chickenpox provides weekly county totals, summed and divided by 7, with one daily-average value per report date; the other 24 systems use daily event counts. The remaining 19 series include only days with recorded events. Windows follow native recording periods, expressed as dates or relative day indices; $n$ is the inclusive span in days, not necessarily the series length $L$. The 7 API systems (gwosc, river, seismic, rain, faers, federal, and world) also use fixed script query dates, with end cutoffs in the source notes. Durations were not standardized, and maxima remain conditional on their windows. Observation dates differ from source release or publication dates; source notes specify versions and relative-date conventions. Additional processing conventions are provided in the supplement (\hyperref[sec:si-note-processing]{Note~S1}). Citations S1--S32 refer to the SI sources (\nameref{sec:si-sources}).
 \end{minipage}
 \endgroup
 \end{landscape}
@@ -933,7 +925,7 @@ Random ($10$-Fold-CV) & -0.08 & -0.53 & $<0.001$ & $<0.001$ & *** & Yes \\
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Paired comparisons of each resampling regime with domain-level LOGO-CV for SCT-FAR estimation. Each contrast uses 15 paired family-by-domain cells (3 GLM families $\times$ 5 broad domains), with metrics scored within each domain. Random-split metrics were averaged over 30 outer seeds (42--71) before pairing, with the inner 4-fold seed fixed at 42; LOGO-CV regimes are deterministic. MAE, RMSE, GMME, and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\eqref{eq:mae}--\eqref{eq:ci}). Shifts are medians of paired differences (comparison regime $-$ domain-level LOGO-CV), not differences of marginal medians. Rank-biserial $r$ uses nonzero, unshifted differences with average ranks for ties; positive values indicate larger metric values under the comparison regime. TOST uses paired one-sided Wilcoxon signed-rank tests on $\Delta+\delta$ and $\Delta-\delta$, assuming a symmetric paired-difference distribution with location $\theta$. The nulls are $\theta\leq-\delta$ and $\theta\geq\delta$; unadjusted $p$ is the larger of the two one-sided values. Margins $\delta_{\mathrm{CI}} = 0.01$, $\delta_{\mathrm{MAE}} = 0.25$, $\delta_{\mathrm{RMSE}} = 0.26$, and $\delta_{\mathrm{GMME}} = 0.57$ are IQRs across the 3 family-level means under domain-level LOGO-CV after equal averaging across domains (with 3 values, half their range), rounded up to 2 decimals. Raw differences with magnitude $<10^{-10}$ were zeroed before shifting. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zeros after shifting. $p_{\mathrm H}$ is Holm-adjusted across the 3 regime comparisons separately for each metric. Eq. requires rejection of both nulls at $p_{\mathrm H}<0.05$. Shared GLM families, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:inference}).
+Paired comparisons of each resampling regime with domain-level LOGO-CV for SCT-FAR estimation. Each contrast uses 15 paired family-by-domain cells (3 GLM families $\times$ 5 broad domains), with metrics scored within each domain. Random-split metrics were averaged over 30 outer seeds (42--71) before pairing, with the inner 4-fold seed fixed at 42; LOGO-CV regimes are deterministic. MAE, RMSE, GMME, and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\eqref{eq:mae}--\eqref{eq:ci}). Shifts are medians of paired differences (comparison regime $-$ domain-level LOGO-CV), not differences of marginal medians. Rank-biserial $r$ uses nonzero, unshifted differences with average ranks for ties; positive values indicate larger metric values under the comparison regime. TOST uses paired One-Sided Wilcoxon Signed-Rank Tests on $\Delta+\delta$ and $\Delta-\delta$, assuming a symmetric paired-difference distribution with location $\theta$. The nulls are $\theta\leq-\delta$ and $\theta\geq\delta$; unadjusted $p$ is the larger of the two one-sided values. Margins $\delta_{\mathrm{CI}} = 0.01$, $\delta_{\mathrm{MAE}} = 0.25$, $\delta_{\mathrm{RMSE}} = 0.26$, and $\delta_{\mathrm{GMME}} = 0.57$ are IQRs across the 3 family-level means under domain-level LOGO-CV after equal averaging across domains (with 3 values, half their range), rounded up to 2 decimals. Raw differences with magnitude $<10^{-10}$ were zeroed before shifting. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zeros after shifting. $p_{\mathrm H}$ is Holm-adjusted across the 3 regime comparisons separately for each metric. Eq. requires rejection of both nulls at $p_{\mathrm H}<0.05$. Shared GLM families, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:inference}).
 \end{minipage}
 \end{table}
 
@@ -1090,14 +1082,14 @@ Substitution & Arbitrary Ceiling & 1.90 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes
 \cmidrule(lr){1-8}
 Category & Formulation & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Sp. \\
 \midrule
-Component & EVT Statistic Exclusion & 0.00 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Utilization Features Exclusion & 0.00 & -0.18 & 0.738 & 0.738 &  & No \\
- & Frontier Anchor Only & 0.05 & 0.30 & 0.165 & 0.330 &  & No \\
- & Frontier Exclusion & 0.08 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes \\
+Component & EVT Statistic Exclusion & 0.005 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Utilization Features Exclusion & 0.001 & -0.18 & 0.738 & 0.738 &  & No \\
+ & Frontier Anchor Only & 0.054 & 0.30 & 0.165 & 0.330 &  & No \\
+ & Frontier Exclusion & 0.078 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes \\
 \addlinespace
-Substitution & Arbitrary Ceiling & 0.08 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Feature Match Offset & 0.10 & 0.98 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Frontier Remap & 0.22 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes \\
+Substitution & Arbitrary Ceiling & 0.075 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Feature Match Offset & 0.103 & 0.98 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Frontier Remap & 0.223 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes \\
 \midrule
 \multicolumn{8}{c}{\textbf{Geometric Mean Multiplicative Error}} \\
 \cmidrule(lr){1-8}
@@ -1116,7 +1108,7 @@ Substitution & Arbitrary Ceiling & 6.17 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-One-sided Wilcoxon signed-rank tests of SCT-FAR superiority over 7 alternative formulations under domain-level LOGO-CV (\nameref{sec:ablation}). Each contrast uses 15 paired family-by-domain cells (3 GLM families $\times$ 5 broad domains), with metrics scored within each domain from out-of-sample estimates. Frontier Remap cells average metrics across 30 reassignments after scoring. Shifts are medians of paired differences oriented such that positive values favor SCT-FAR: alternative $-$ SCT-FAR for MAE, RMSE, and GMME, and SCT-FAR $-$ alternative for CI. Rank-biserial $r$ uses nonzero differences with average ranks for ties. Tests assess $H_0:\theta\leq0$ versus $H_1:\theta>0$, assuming a symmetric paired-difference distribution with location $\theta$. Raw differences with magnitude $<10^{-10}$ were zeroed. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zero differences. $p$ is unadjusted; $p_{\mathrm H}$ is Holm-adjusted across the 7 alternative formulations separately for each metric. Sp. requires $p_{\mathrm H}<0.05$ and a positive median shift, supporting superiority of SCT-FAR. Adjustment across all 4 resampling regimes is summarized separately (Table~\ref{tab:si-support}). Shared GLM families, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:inference}).
+One-Sided Wilcoxon Signed-Rank Tests of SCT-FAR superiority over 7 alternative formulations under domain-level LOGO-CV (\nameref{sec:ablation}). Each contrast uses 15 paired family-by-domain cells (3 GLM families $\times$ 5 broad domains), with metrics scored within each domain from out-of-sample estimates. Frontier Remap cells average metrics across 30 reassignments after scoring. Shifts are medians of paired differences oriented such that positive values favor SCT-FAR: alternative $-$ SCT-FAR for MAE, RMSE, and GMME, and SCT-FAR $-$ alternative for CI. CI shifts are reported to 3 decimals. Rank-biserial $r$ uses nonzero differences with average ranks for ties. Tests assess $H_0:\theta\leq0$ versus $H_1:\theta>0$, assuming a symmetric paired-difference distribution with location $\theta$. Raw differences with magnitude $<10^{-10}$ were zeroed. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zero differences. $p$ is unadjusted; $p_{\mathrm H}$ is Holm-adjusted across the 7 alternative formulations separately for each metric. Sp. requires $p_{\mathrm H}<0.05$ and a positive median shift, supporting superiority of SCT-FAR. Adjustment across all 4 resampling regimes is summarized separately (Table~\ref{tab:si-support}). Shared GLM families, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:inference}).
 \end{minipage}
 \end{table}
 
@@ -1196,7 +1188,7 @@ Out-of-sample point estimates for SCT-FAR and 7 alternative formulations across 
 \cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
 Evaluation & Estimation & MAE & RMSE & CI & GMME & MAE & RMSE & CI & GMME & MAE & RMSE & CI & GMME \\
 \midrule
-\multicolumn{14}{@{}l}{\textbf{Earlier Window 25\%}} \\
+\multicolumn{14}{@{}l}{\textbf{Prior Window 25\%}} \\
 Domain (LOGO-CV) & SCT-FAR & 1.13 & 1.36 & 0.94 & 3.46 & 0.55 & 0.88 & 0.95 & 1.83 & 0.58 & 0.90 & 0.95 & 1.86 \\
  & Unanchored & 3.82 & 4.51 & 0.53 & 52.52 & 1.76 & 2.12 & 0.79 & 6.50 & 1.69 & 2.05 & 0.82 & 6.08 \\
 Discipline (LOGO-CV) & SCT-FAR & 1.00 & 1.28 & 0.94 & 3.02 & 0.60 & 0.89 & 0.94 & 1.94 & 0.63 & 0.94 & 0.94 & 2.00 \\
@@ -1206,7 +1198,7 @@ Random ($5$-Fold-CV) & SCT-FAR & 0.99 & 1.26 & 0.94 & 2.98 & 0.60 & 0.89 & 0.95 
 Random ($10$-Fold-CV) & SCT-FAR & 0.99 & 1.27 & 0.93 & 2.96 & 0.56 & 0.87 & 0.94 & 1.88 & 0.63 & 0.94 & 0.94 & 2.02 \\
  & Unanchored & 3.78 & 4.34 & 0.55 & 50.29 & 1.74 & 2.23 & 0.77 & 6.33 & 1.86 & 2.37 & 0.75 & 7.23 \\
 \addlinespace
-\multicolumn{14}{@{}l}{\textbf{Earlier Window 50\%}} \\
+\multicolumn{14}{@{}l}{\textbf{Prior Window 50\%}} \\
 Domain (LOGO-CV) & SCT-FAR & 0.70 & 0.94 & 0.95 & 2.16 & 0.55 & 0.79 & 0.96 & 1.83 & 0.58 & 0.81 & 0.95 & 1.89 \\
  & Unanchored & 4.05 & 4.61 & 0.57 & 65.94 & 1.52 & 1.95 & 0.82 & 5.02 & 1.51 & 1.98 & 0.81 & 5.01 \\
 Discipline (LOGO-CV) & SCT-FAR & 0.74 & 0.94 & 0.95 & 2.20 & 0.57 & 0.82 & 0.95 & 1.86 & 0.60 & 0.87 & 0.95 & 1.93 \\
@@ -1216,7 +1208,7 @@ Random ($5$-Fold-CV) & SCT-FAR & 0.90 & 1.14 & 0.95 & 2.67 & 0.60 & 0.88 & 0.95 
 Random ($10$-Fold-CV) & SCT-FAR & 0.76 & 0.94 & 0.95 & 2.28 & 0.60 & 0.82 & 0.95 & 1.94 & 0.63 & 0.88 & 0.95 & 2.00 \\
  & Unanchored & 4.04 & 4.38 & 0.60 & 65.28 & 1.48 & 1.94 & 0.84 & 4.83 & 1.45 & 1.92 & 0.82 & 4.71 \\
 \addlinespace
-\multicolumn{14}{@{}l}{\textbf{Earlier Window 75\%}} \\
+\multicolumn{14}{@{}l}{\textbf{Prior Window 75\%}} \\
 Domain (LOGO-CV) & SCT-FAR & 1.02 & 1.24 & 0.95 & 3.06 & 0.66 & 0.90 & 0.96 & 2.12 & 0.65 & 0.89 & 0.96 & 2.09 \\
  & Unanchored & 3.44 & 4.08 & 0.66 & 36.20 & 1.57 & 1.99 & 0.83 & 5.46 & 1.45 & 1.98 & 0.83 & 4.77 \\
 Discipline (LOGO-CV) & SCT-FAR & 1.20 & 1.37 & 0.94 & 3.67 & 0.61 & 0.84 & 0.96 & 2.00 & 0.66 & 0.97 & 0.95 & 2.11 \\
@@ -1230,7 +1222,7 @@ Random ($10$-Fold-CV) & SCT-FAR & 1.07 & 1.27 & 0.95 & 3.17 & 0.62 & 0.85 & 0.96
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Out-of-sample point estimates using SCT-FAR and unanchored estimation across 3 temporal divisions, 4 resampling regimes, and 3 GLM families (\nameref{sec:temporal}). For each division, the first $\lfloor \rho L \rfloor$ chronologically ordered intervals supply the process signatures, EVT statistic, and frontier training maxima, and the remaining intervals supply the expected operating rate, with at least 3 intervals in each window. Graph invariants are static and span both windows. $k$-Fold-CV uses a single random reshuffling with seed 42. SCT-FAR is more accurate than unanchored estimation in all 4 metrics in all 36 combinations of division, resampling regime, and GLM family. Removing the cap (Eq.~\eqref{eq:far}) and reselecting penalties changes 0 of 25 estimates in each of the 36 combinations. MAE, RMSE, GMME, and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\eqref{eq:mae}--\eqref{eq:ci}). Descriptive summaries only.
+Out-of-sample point estimates using SCT-FAR and unanchored estimation across 3 temporal divisions, 4 resampling regimes, and 3 GLM families (\nameref{sec:temporal}). For each division, the first $\lfloor \zeta L \rfloor$ chronologically ordered intervals supply the process signatures, EVT statistic, and frontier training maxima, and the remaining intervals supply the expected operating rate, with at least 3 intervals in each window. Graph invariants are static and span both windows. $k$-Fold-CV uses a single random reshuffling with seed 42. SCT-FAR is more accurate than unanchored estimation in all 4 metrics in all 36 combinations of division, resampling regime, and GLM family. Removing the cap (Eq.~\eqref{eq:far}) and reselecting penalties changes 0 of 25 estimates in each of the 36 combinations. MAE, RMSE, GMME, and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\eqref{eq:mae}--\eqref{eq:ci}). Descriptive summaries only.
 \end{minipage}
 \end{table}
 
@@ -1272,7 +1264,7 @@ GMME & & 7.89 & 0.95 & $<0.001$ & 0.001 & *** & Yes \\
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-The primary temporal setting is the 50\% division under domain-level LOGO-CV, where the first half of each chronologically ordered series supplies the process signatures, EVT statistic, and frontier training maxima, and the second half supplies the expected operating rate (\nameref{sec:temporal}). The upper panel reports out-of-sample point estimates with paired system-bootstrap intervals, the 2.5th to 97.5th percentiles across 10,000 realizations that resample the 25 systems with replacement (seed 42) with estimates held fixed. Intervals for CI use the first 1,000 realizations. Paired intervals for the difference between unanchored estimation and SCT-FAR exclude 0 in all 4 metrics for all 3 GLM families. Carry-Forward estimates each later rate as $\ln(1 + \bar{r}_A)$ from the expected rate of the earlier window without training, and its proportions within a factor of 2 or 3 were not computed. The lower panel reports one-sided Wilcoxon signed-rank tests across 15 paired family-by-domain cells (3 GLM families $\times$ 5 broad domains), with paired differences oriented such that positive values favor SCT-FAR: unanchored $-$ SCT-FAR for MAE, RMSE, and GMME, and SCT-FAR $-$ unanchored for CI. With 1 comparison per metric, $p$ is unadjusted, and Sig. and Sp. refer to it. Sp. requires $p<0.05$ and a positive median shift. The complete Holm-adjusted $p$ is adjusted across all 12 combinations of division and resampling regime separately for each metric (Table~\ref{tab:si-support}). Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}. Shared GLM families, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:inference}).
+The primary temporal setting is the 50\% division under domain-level LOGO-CV, where the first half of each chronologically ordered series supplies the process signatures, EVT statistic, and frontier training maxima, and the second half supplies the expected operating rate (\nameref{sec:temporal}). The upper panel reports out-of-sample point estimates with paired system-bootstrap intervals, the 2.5th to 97.5th percentiles across 10,000 realizations that resample the 25 systems with replacement (seed 42) with estimates held fixed. Intervals for CI use the first 1,000 realizations. Paired intervals for the difference between unanchored estimation and SCT-FAR exclude 0 in all 4 metrics for all 3 GLM families. Carry-Forward estimates each later rate as $\ln(1 + \bar{r}_A)$ from the expected rate of the prior window without training, and its proportions within a factor of 2 or 3 were not computed. The lower panel reports One-Sided Wilcoxon Signed-Rank Tests across 15 paired family-by-domain cells (3 GLM families $\times$ 5 broad domains), with paired differences oriented such that positive values favor SCT-FAR: unanchored $-$ SCT-FAR for MAE, RMSE, and GMME, and SCT-FAR $-$ unanchored for CI. With 1 comparison per metric, $p$ is unadjusted, and Sig. and Sp. refer to it. Sp. requires $p<0.05$ and a positive median shift. The complete Holm-adjusted $p$ is adjusted across all 12 combinations of division and resampling regime separately for each metric (Table~\ref{tab:si-support}). Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}. Shared GLM families, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:inference}).
 \end{minipage}
 \end{table}
 
@@ -1290,49 +1282,49 @@ Analysis & Comparison & Metric & Settings & \shortstack{Min. Median\\$\Delta$} &
 \midrule
 Component & EVT Statistic Exclusion & MAE & 4 & 0.05 & 0.11 & 4 & 4 & 0.011 \\
  & & RMSE & 4 & 0.04 & 0.08 & 4 & 4 & 0.042 \\
- & & CI & 4 & 0.00 & 0.00 & 4 & 2 & 0.606 \\
+ & & CI & 4 & 0.001 & 0.005 & 4 & 2 & 0.606 \\
  & & GMME & 4 & 0.10 & 0.18 & 4 & 4 & 0.008 \\
 \addlinespace
  & Utilization Features Exclusion & MAE & 4 & 0.29 & 0.45 & 4 & 4 & $<0.001$ \\
  & & RMSE & 4 & 0.28 & 0.42 & 4 & 4 & $<0.001$ \\
- & & CI & 4 & 0.00 & 0.00 & 4 & 0 & 1.000 \\
+ & & CI & 4 & $<0.001$ & 0.001 & 4 & 0 & 1.000 \\
  & & GMME & 4 & 0.65 & 0.98 & 4 & 4 & $<0.001$ \\
 \addlinespace
  & Frontier Anchor Only & MAE & 4 & 0.75 & 0.99 & 4 & 4 & $<0.001$ \\
  & & RMSE & 4 & 0.80 & 0.96 & 4 & 4 & $<0.001$ \\
- & & CI & 4 & 0.05 & 0.05 & 4 & 0 & 0.826 \\
+ & & CI & 4 & 0.054 & 0.054 & 4 & 0 & 0.826 \\
  & & GMME & 4 & 2.12 & 2.97 & 4 & 4 & $<0.001$ \\
 \addlinespace
  & Frontier Exclusion & MAE & 4 & 1.56 & 2.02 & 4 & 4 & $<0.001$ \\
  & & RMSE & 4 & 2.03 & 2.11 & 4 & 4 & $<0.001$ \\
- & & CI & 4 & 0.05 & 0.09 & 4 & 4 & 0.011 \\
+ & & CI & 4 & 0.047 & 0.090 & 4 & 4 & 0.011 \\
  & & GMME & 4 & 6.60 & 10.00 & 4 & 4 & $<0.001$ \\
 \addlinespace
 Substitution & Arbitrary Ceiling & MAE & 4 & 1.50 & 1.84 & 4 & 4 & $<0.001$ \\
  & & RMSE & 4 & 1.83 & 1.97 & 4 & 4 & $<0.001$ \\
- & & CI & 4 & 0.05 & 0.08 & 4 & 4 & 0.007 \\
+ & & CI & 4 & 0.053 & 0.075 & 4 & 4 & 0.007 \\
  & & GMME & 4 & 6.17 & 8.33 & 4 & 4 & $<0.001$ \\
 \addlinespace
  & Feature Match Offset & MAE & 4 & 0.76 & 1.09 & 4 & 4 & 0.002 \\
  & & RMSE & 4 & 1.14 & 1.44 & 4 & 4 & $<0.001$ \\
- & & CI & 4 & 0.08 & 0.12 & 4 & 4 & 0.003 \\
+ & & CI & 4 & 0.082 & 0.120 & 4 & 4 & 0.003 \\
  & & GMME & 4 & 1.80 & 3.17 & 4 & 4 & 0.002 \\
 \addlinespace
  & Frontier Remap & MAE & 4 & 2.43 & 2.64 & 4 & 4 & $<0.001$ \\
  & & RMSE & 4 & 2.97 & 3.42 & 4 & 4 & $<0.001$ \\
- & & CI & 4 & 0.22 & 0.25 & 4 & 4 & $<0.001$ \\
+ & & CI & 4 & 0.223 & 0.250 & 4 & 4 & $<0.001$ \\
  & & GMME & 4 & 38.14 & 56.09 & 4 & 4 & $<0.001$ \\
 \addlinespace
 Temporal & Frontier Exclusion & MAE & 12 & 1.35 & 1.97 & 12 & 12 & 0.002 \\
  & & RMSE & 12 & 1.42 & 2.15 & 12 & 12 & 0.001 \\
- & & CI & 12 & 0.04 & 0.13 & 12 & 0 & 0.253 \\
+ & & CI & 12 & 0.045 & 0.129 & 12 & 0 & 0.253 \\
  & & GMME & 12 & 7.20 & 12.70 & 12 & 12 & 0.002 \\
 \bottomrule
 \end{tabularx}
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Superiority tests summarized by comparison and metric across all settings. Component and substitution rows span the 4 resampling regimes (4 settings per row), and temporal rows span 3 divisions $\times$ 4 resampling regimes (12 settings per row). Each setting tests SCT-FAR superiority across 15 paired family-by-domain cells (3 GLM families $\times$ 5 broad domains) with one-sided Wilcoxon signed-rank tests, with paired differences oriented such that positive values favor SCT-FAR. Min. and Max. Median $\Delta$ bound the setting-level medians of paired differences. Favoring counts settings with a positive median shift, and Superior counts those that also satisfy $p_{\mathrm H}<0.05$. $p_{\mathrm H}$ is Holm-adjusted across all settings and comparisons within each analysis separately for each metric, covering 28 ablation and substitution comparisons or 12 temporal comparisons, and the maximum across a row's settings is reported. Frontier Exclusion is unanchored estimation. All settings reuse the same 25 systems and are not independent replications (\nameref{sec:inference}).
+Superiority tests summarized by comparison and metric across all settings. Component and substitution rows span the 4 resampling regimes (4 settings per row), and temporal rows span 3 divisions $\times$ 4 resampling regimes (12 settings per row). Each setting tests SCT-FAR superiority across 15 paired family-by-domain cells (3 GLM families $\times$ 5 broad domains) with One-Sided Wilcoxon Signed-Rank Tests, with paired differences oriented such that positive values favor SCT-FAR. Min. and Max. Median $\Delta$ bound the setting-level medians of paired differences. CI rows are reported to 3 decimals, where $<0.001$ denotes a positive median below 0.001. Favoring counts settings with a positive median shift, and Superior counts those that also satisfy $p_{\mathrm H}<0.05$. $p_{\mathrm H}$ is Holm-adjusted across all settings and comparisons within each analysis separately for each metric, covering 28 ablation and substitution comparisons or 12 temporal comparisons, and the maximum across a row's settings is reported. Frontier Exclusion is unanchored estimation. All settings reuse the same 25 systems and are not independent replications (\nameref{sec:inference}).
 \end{minipage}
 \end{table}
 
@@ -1350,12 +1342,12 @@ Superiority tests summarized by comparison and metric across all settings. Compo
 Simple & 1. Number of Nodes & Number of nodes\newline & $n = |V|$ & $O(1)$ \\
  & 2. Number of Edges \ddag & Number of edges\newline & $m = |E|$ & $O(1)$ \\
  & 3. Articulation Points & Vertices whose removal splits $G$ & $\lvert \{ v : \omega(G - v) > \omega(G) \} \rvert$ & $O(n+m)$ \\
- & 4. Bridges & Edges whose removal splits $G$ & $\lvert \{ e : \omega(G - e) > \omega(G) \} \rvert$ & $O(n+m)$ \\
+ & 4. Bridges & Edges whose removal splits $G$ & $\lvert \{ uv : \omega(G - uv) > \omega(G) \} \rvert$ & $O(n+m)$ \\
 \addlinespace
-Cohesion & 5. Diameter & Longest shortest-path length \dag & $\max_v \epsilon(v)$ & $O(nm)$ \\
- & 6. Radius & Smallest vertex eccentricity \dag & $\min_v \epsilon(v)$ & $O(nm)$ \\
- & 7. Degeneracy & Largest $k$ with\newline a $k$-core & $k^{*} = \max_v c(v)$ & $O(n+m)$ \\
- & 8. $k$-Core Size & Vertices in the\newline core at $k^{*}$ & $\lvert \{ v : c(v) = k^{*} \} \rvert$ & $O(n+m)$ \\
+Cohesion & 5. Diameter & Longest shortest-path length \dag & $\max_v \operatorname{ecc}(v)$ & $O(nm)$ \\
+ & 6. Radius & Smallest vertex eccentricity \dag & $\min_v \operatorname{ecc}(v)$ & $O(nm)$ \\
+ & 7. Degeneracy & Largest $k$ with\newline a $k$-core & $k^{*} = \max_v k_s(v)$ & $O(n+m)$ \\
+ & 8. $k$-Core Size & Vertices in the\newline core at $k^{*}$ & $\lvert \{ v : k_s(v) = k^{*} \} \rvert$ & $O(n+m)$ \\
 \addlinespace
 Extremal & 9. Maximum Degree & Highest vertex degree & $\max_v d_v$ & $O(n)$ \\
 \addlinespace
@@ -1367,8 +1359,8 @@ Statistical & 10. Degree Variance & Spread of vertex\newline degrees & $n^{-1} \
  & 15. Global Clustering Coefficient & Fraction of\newline closed triples & $3 N_{\triangle} / N_{\wedge}$ & $O(n d_{\max}^2)$ \\
  & 16. Assortativity & Correlation of endpoint degrees & $\mathrm{corr}_{\{u,v\} \in E}(d_u, d_v)$ & $O(m)$ \\
 \addlinespace
-Spectral & 17. Normalized Laplacian 2nd Moment & Diffusion intensity & $\mathrm{tr}(L^2)/n$ & $O(m)$ \\
- & 18. Normalized Laplacian 3rd Moment & Diffusion asymmetry & $\mathrm{tr}(L^3)/n$ & $O(m^2)$ \\
+Spectral & 17. Normalized Laplacian 2nd Moment & Diffusion intensity & $\mathrm{tr}(\mathcal{L}^2)/n$ & $O(m)$ \\
+ & 18. Normalized Laplacian 3rd Moment & Diffusion asymmetry & $\mathrm{tr}(\mathcal{L}^3)/n$ & $O(m^2)$ \\
  & 19. Random Walk 3rd Moment \ddag & Three-step recurrence & $\mathrm{tr}(P^3)/n$ & $O(m^2)$ \\
  & 20. Random Walk 4th Moment & Four-step recurrence & $\mathrm{tr}(P^4)/n$ & $O(m^2)$ \\
  & 21. Adjacency 4th Moment & Four-length walk density & $\mathrm{tr}(A^4)/n$ & $O(m^2)$ \\
@@ -1377,7 +1369,7 @@ Spectral & 17. Normalized Laplacian 2nd Moment & Diffusion intensity & $\mathrm{
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Admission required global graph descriptors defined solely by topology, independent of embeddings, weights, external parameters, and arbitrary thresholds, exactly and deterministically computable at corpus scale, and non-trivially variable across systems. All returned values were finite. \dag~Diameter and radius use the largest connected component; degeneracy and $k$-core size use the full graph. \ddag~Coordinates of the utilization vector $u$ (Eq.~\eqref{eq:utilization}). Spectral moments use exact trace identities without eigendecomposition; the 4 complete bipartite substrates use closed-form invariants. Here $n = |V|$, $m = |E|$, $d_v$ is vertex degree, $\bar{d}$ its mean, $\mu_j = n^{-1} \sum_v (d_v - \bar{d})^j$, $g_1 = \mu_3 / \mu_2^{3/2}$, and $g_2 = \mu_4 / \mu_2^{2} - 3$. $\omega$ counts connected components, $\epsilon(v)$ is eccentricity in hops, $c(v)$ is core number, $p_k$ is the fraction of nodes of degree $k$, $q_{kl}$ is the fraction of edges with unordered endpoint degrees $\{k, l\}$, and $N_{\triangle}$ and $N_{\wedge}$ count triangles and connected triples. $A$ is the adjacency matrix, $\hat{A} = D^{-1/2} A D^{-1/2}$ over non-isolated nodes, $L = I - \hat{A}$, and $P = D^{-1} A$. Isolated nodes count toward $n$ but contribute 0 to $\mathrm{tr}(L^k)$. Logarithms are natural; assortativity counts both edge orientations. Undefined assortativity and clustering are 0. Degree skewness and kurtosis are 0 for equal degrees or $n < 3$ and $n < 4$, respectively. References: \citep{ref49,ref50,ref51,ref52,ref61,ref62,ref63,ref64,ref79,ref112,ref114}.
+Admission required global graph descriptors defined solely by topology, independent of embeddings, weights, external parameters, and arbitrary thresholds, exactly and deterministically computable at corpus scale, and non-trivially variable across systems. All returned values were finite. \dag~Diameter and radius use the largest connected component; degeneracy and $k$-core size use the full graph. \ddag~Coordinates of the utilization vector $u$ (Eq.~\eqref{eq:utilization}). Spectral moments use exact trace identities without eigendecomposition; the 4 complete bipartite substrates use closed-form invariants. Here $n = |V|$, $m = |E|$, $d_v$ is vertex degree, $\bar{d}$ its mean, $\mu_j = n^{-1} \sum_v (d_v - \bar{d})^j$, $g_1 = \mu_3 / \mu_2^{3/2}$, and $g_2 = \mu_4 / \mu_2^{2} - 3$. $\omega$ counts connected components, $\operatorname{ecc}(v)$ is eccentricity in hops, $k_s(v)$ is core number, $p_k$ is the fraction of nodes of degree $k$, $q_{kl}$ is the fraction of edges with unordered endpoint degrees $\{k, l\}$, and $N_{\triangle}$ and $N_{\wedge}$ count triangles and connected triples. $A$ is the adjacency matrix, $\hat{A} = D^{-1/2} A D^{-1/2}$ over non-isolated nodes, $\mathcal{L} = I - \hat{A}$, and $P = D^{-1} A$. Isolated nodes count toward $n$ but contribute 0 to $\mathrm{tr}(\mathcal{L}^k)$. Logarithms are natural; assortativity counts both edge orientations. Undefined assortativity and clustering are 0. Degree skewness and kurtosis are 0 for equal degrees or $n < 3$ and $n < 4$, respectively. References: (\ref{src:S33}--\ref{src:S43}).
 \end{minipage}
 \end{table}
 
@@ -1390,7 +1382,7 @@ Admission required global graph descriptors defined solely by topology, independ
 \label{tab:si-signatures}
 \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}Xll@{}}
 \toprule
-\textbf{Property} & \textbf{Signature} & \textbf{Definition} & \textbf{Expression} & \textbf{Complexity} \\
+\textbf{Category} & \textbf{Signature} & \textbf{Definition} & \textbf{Expression} & \textbf{Complexity} \\
 \midrule
 Dependence & 1. Lag-1 Autocorrelation & Short-term sequential dependence & $\frac{\sum_{i=1}^{L-1} \tilde{r}_i \tilde{r}_{i+1}}{\sum_{i=1}^{L} \tilde{r}_i^{2}}$ & $O(L)$ \\
  & 2. Hurst Exponent & Long-range\newline dependence & $\ln(R/s) / \ln L$ & $O(L)$ \\
@@ -1408,7 +1400,7 @@ Asymmetry & 7. Count Skewness & Distributional asymmetry & $\frac{1}{L} \sum_{i=
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Admission required global series descriptors defined solely by the rate series, without external parameters or arbitrary thresholds, exactly and deterministically computable, and non-trivially variable across systems. All returned values were finite. \ddag~Coordinates of the utilization vector $u$ (Eq.~\eqref{eq:utilization}), where the coefficient of variation also enters the EVT statistic (Eq.~\eqref{eq:evt}). For the chronologically ordered rate series $r_1, \ldots, r_L$ (Eq.~\eqref{eq:series}), $L = \lvert T \rvert$, $\bar{r}$ is the mean, $\tilde{r}_i = r_i - \bar{r}$, and $s$ is the sample standard deviation with denominator $L - 1$. Interval inclusion follows corpus definitions (Table~\ref{tab:si-corpus}); lag-1 dependence and trend index consecutive included observations, not calendar gaps. The Hurst exponent is a full-series, single-window rescaled-range estimate clipped to $[0, 1]$, with $R = \max_i Y_i - \min_i Y_i$ and cumulative sums $Y_i = \sum_{j \le i} \tilde{r}_j$. Trend is Pearson correlation with position $i$. CV, Fano factor, and normalized successive difference use denominator $\bar{r} + 10^{-10}$ and are 0 when $\bar{r} \le 0$. Lag-1 autocorrelation and trend are 0 for denominators $\le 10^{-10}$. Skewness is 0 when $L < 3$ or $s \le 10^{-10}$; Hurst is 0.5 when $L < 8$ or $R$ or $s$ is $\le 10^{-10}$. References: \citep{ref53,ref54,ref55,ref65,ref66,ref108,ref109,ref110,ref113}.
+Admission required global series descriptors defined solely by the rate series, without external parameters or arbitrary thresholds, exactly and deterministically computable, and non-trivially variable across systems. All returned values were finite. \ddag~Coordinates of the utilization vector $u$ (Eq.~\eqref{eq:utilization}), where the coefficient of variation also enters the EVT statistic (Eq.~\eqref{eq:evt}). For the chronologically ordered rate series $r_1, \ldots, r_L$ (Eq.~\eqref{eq:series}), $L = \lvert T \rvert$, $\bar{r}$ is the mean, $\tilde{r}_i = r_i - \bar{r}$, and $s$ is the sample standard deviation with denominator $L - 1$. Interval inclusion follows corpus definitions (Table~\ref{tab:si-corpus}); lag-1 dependence and trend index consecutive included observations, not calendar gaps. The Hurst exponent is a full-series, single-window rescaled-range estimate clipped to $[0, 1]$, with $R = \max_i Y_i - \min_i Y_i$ and cumulative sums $Y_i = \sum_{j \le i} \tilde{r}_j$. Trend is Pearson correlation with position $i$. CV, Fano factor, and normalized successive difference use denominator $\bar{r} + 10^{-10}$ and are 0 when $\bar{r} \le 0$. Lag-1 autocorrelation and trend are 0 for denominators $\le 10^{-10}$. Skewness is 0 when $L < 3$ or $s \le 10^{-10}$; Hurst is 0.5 when $L < 8$ or $R$ or $s$ is $\le 10^{-10}$. References: (\ref{src:S44}--\ref{src:S52}).
 \end{minipage}
 \end{table}
 
@@ -1434,15 +1426,15 @@ Component & EVT Statistic Exclusion & $\widehat{y}^{*}$ & Learned utilization on
  & Frontier Anchor Only & $\widehat{y}^{*}$ & Fitted intercept without $u'$ or the EVT statistic & $\widehat{y}^{*}$ \\
  & Frontier Exclusion & None & Unanchored estimation on $u'$ & None \\
 \addlinespace
-Substitution & Arbitrary Ceiling & $c - e$ & Constant $c = 3\max_j y_j^{*}$ across training systems replaces $\widehat{y}^{*}$ & $c$ \\
+Substitution & Arbitrary Ceiling & $F_{\mathrm{ceil}} - e$ & Constant $F_{\mathrm{ceil}} = 3\max_j y_j^{*}$ across training systems replaces $\widehat{y}^{*}$ & $F_{\mathrm{ceil}}$ \\
  & Feature Match Offset & $\widehat{y}_{D}$ & Direct estimate $\widehat{y}_{D}$ of $y$ from $x'$ and $z'$ at $\tau_C = \tau_R = 0.50$, with $e$ appended to $u$ & None \\
  & Frontier Remap & $\widehat{y}_{\pi(i)}^{*} - e$ & Frontier estimates reassigned across systems by $\pi$ over 30 reassignments & $\widehat{y}_{\pi(i)}^{*}$ \\
 \midrule
 \multicolumn{5}{@{}l}{\textbf{Temporal Separation} (one-sided superiority of SCT-FAR over unanchored estimation, Holm-adjusted)} \\
 \midrule
-Division & Earlier Window 25\% & $\widehat{y}_A^{*} - e_A$ & First 25\% of intervals supply $z$, $e$, and frontier training maxima & $\widehat{y}_A^{*}$ \\
- & Earlier Window 50\% & $\widehat{y}_A^{*} - e_A$ & First 50\% of intervals supply $z$, $e$, and frontier training maxima & $\widehat{y}_A^{*}$ \\
- & Earlier Window 75\% & $\widehat{y}_A^{*} - e_A$ & First 75\% of intervals supply $z$, $e$, and frontier training maxima & $\widehat{y}_A^{*}$ \\
+Division & Prior Window 25\% & $\widehat{y}_A^{*} - e_A$ & First 25\% of intervals supply $z$, $e$, and frontier training maxima & $\widehat{y}_A^{*}$ \\
+ & Prior Window 50\% & $\widehat{y}_A^{*} - e_A$ & First 50\% of intervals supply $z$, $e$, and frontier training maxima & $\widehat{y}_A^{*}$ \\
+ & Prior Window 75\% & $\widehat{y}_A^{*} - e_A$ & First 75\% of intervals supply $z$, $e$, and frontier training maxima & $\widehat{y}_A^{*}$ \\
 \addlinespace
 Reference & Carry-Forward & None & Later rate estimated as $\ln(1 + \bar{r}_A)$ without training & None \\
 \bottomrule
@@ -1450,7 +1442,7 @@ Reference & Carry-Forward & None & Later rate estimated as $\ln(1 + \bar{r}_A)$ 
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-All formulations use the original training folds, 3 GLM families, 4 resampling regimes, and nested penalty selection from $\lambda \in \{1, 2, 5, 10\}$ by inner $4$-Fold-CV (\nameref{sec:far}). Offsets enter the logarithmic link with unit coefficient, and the cap is the upper limit placed on $\ln \widehat{r}$. $\widehat{y}^{*}$ is the out-of-sample frontier estimate (Eq.~\eqref{eq:frontier}) and $e$ the EVT statistic (Eq.~\eqref{eq:evt}). Frontier Exclusion is unanchored estimation, which is also evaluated in every temporal division. The arbitrary ceiling is computed separately within each outer and inner training set. Feature Match Offset trains the two-stage formulation on the same 21 graph invariants and 7 process signatures to target $y$, and appends the EVT statistic to $u$ as a 7th coordinate prior to standardization. Frontier Remap samples permutations uniformly subject to $\pi(i) \ne i$ for all 25 systems from a generator with seed 42, and each system retains its own $e$ and $u'$. Temporal divisions require at least 3 intervals in each window and hold graph invariants static, where subscript $A$ denotes quantities computed from the earlier window. The 50\% division under domain-level LOGO-CV is the primary temporal setting. Inference uses the 15 paired family-by-domain cells (3 GLM families $\times$ 5 broad domains); metric aggregation, margins, and Holm-adjustment families are specified across test summaries (Tables~\ref{tab:si-transfer-equivalence}, \ref{tab:si-superiority}, \ref{tab:si-temporal-tests}, and \ref{tab:si-support}).
+All formulations use the original training folds, 3 GLM families, 4 resampling regimes, and nested penalty selection from $\lambda \in \{1, 2, 5, 10\}$ by inner $4$-Fold-CV (\nameref{sec:far}). Offsets enter the logarithmic link with unit coefficient, and the cap is the upper limit placed on $\ln \widehat{r}$. $\widehat{y}^{*}$ is the frontier estimate (Eq.~\eqref{eq:frontier}), out-of-sample for withheld and inner validation systems and in-sample for training systems, and $e$ the EVT statistic (Eq.~\eqref{eq:evt}). Frontier Exclusion is unanchored estimation, which is also evaluated in every temporal division. The arbitrary ceiling is computed separately within each outer and inner training set. Feature Match Offset trains the two-stage formulation on the same 21 graph invariants and 7 process signatures to target $y$, and appends the EVT statistic to $u$ as a 7th coordinate prior to standardization. Frontier Remap samples permutations uniformly subject to $\pi(i) \ne i$ for all 25 systems from a generator with seed 42, and each system retains its own $e$ and $u'$. Temporal divisions require at least 3 intervals in each window and hold graph invariants static, where subscript $A$ denotes quantities computed from the prior window. The 50\% division under domain-level LOGO-CV is the primary temporal setting. Inference uses the 15 paired family-by-domain cells (3 GLM families $\times$ 5 broad domains); metric aggregation, margins, and Holm-adjustment families are specified across test summaries (Tables~\ref{tab:si-transfer-equivalence}, \ref{tab:si-superiority}, \ref{tab:si-temporal-tests}, and \ref{tab:si-support}).
 \end{minipage}
 \end{table}
 
@@ -1466,21 +1458,21 @@ GPS timestamps in \textbf{gwosc} and \textbf{auger} were converted to UTC withou
 \subsection*{Note S2: Count-Family Estimation}
 \phantomsection
 \label{sec:si-note-estimation}
-Let $o$ denote the offset, $\eta = o + \beta_0 + \beta^{\top}u'$ the linear predictor, and $\mu = e^{\eta}$ the fitted mean across $n$ training systems (Eq.~\eqref{eq:far}). All 3 GLM families minimized a scaled loss with the penalty $(\lambda/2n)\lVert\beta\rVert_2^2$ and an unpenalized intercept. Linear predictors were clipped to $[-15, 25]$ during training, and estimated log-rates were clipped to $[-12, 20]$ before exponentiation. Expected rates were floored at $10^{-8}$. The intercept and coefficients were initialized by ridge regression of $\ln \bar{r} - o$ on $u'$ with penalty $\max(\lambda, 1)$. L-BFGS-B used analytical gradients and default tolerances \citep{ref145}.
+Let $o$ denote the offset, $\eta = o + \beta_0 + \beta^{\top}u'$ the linear predictor, and $\mu = \exp(\eta)$ the fitted mean across $n$ training systems (Eq.~\eqref{eq:far}). All 3 GLM families minimized a scaled loss with the penalty $(\lambda/2n)\lVert\beta\rVert_2^2$ and an unpenalized intercept. Linear predictors were clipped to $[-15, 25]$ during training, and estimated log-rates were clipped to $[-12, 20]$ before exponentiation. Expected rates were floored at $10^{-8}$. The intercept and coefficients were initialized by ridge regression of $\ln \bar{r} - o$ on $u'$ with penalty $\max(\lambda, 1)$. L-BFGS-B used analytical gradients and default tolerances (\ref{src:S53}).
 
-\textbf{Poisson} estimation used $\eta + \ln L$ as the linear predictor of the total count $M$. The loss was the mean of $e^{\eta + \ln L} - M(\eta + \ln L)$ across training systems, divided by the mean training count, which was floored at 1.
+\textbf{Poisson} estimation used $\eta + \ln L$ as the linear predictor of the total count $M$. The loss was the mean of $\exp(\eta + \ln L) - M(\eta + \ln L)$ across training systems, divided by the mean training count, which was floored at 1.
 
 \textbf{Negative Binomial} estimation used the log-likelihood of the expected rate $\bar{r}$ with mean $\mu$ and dispersion $\alpha$:
 \begin{equation*}
 \ell(\bar{r};\, \mu, \alpha) \;=\; \ln\Gamma(\bar{r} + \alpha^{-1}) - \ln\Gamma(\alpha^{-1}) - \ln\Gamma(\bar{r} + 1) - \alpha^{-1}\ln(1 + \alpha\mu) + \bar{r}\,\ln\frac{\alpha\mu}{1 + \alpha\mu}
 \end{equation*}
-The loss was the mean negative log-likelihood multiplied by $\alpha$. The dispersion minimized the mean negative log-likelihood at the current fitted means by bounded scalar minimization on $[10^{-3}, 10]$ \citep{ref184}.
+The loss was the mean negative log-likelihood multiplied by $\alpha$. The dispersion minimized the mean negative log-likelihood at the current fitted means by bounded scalar minimization on $[10^{-3}, 10]$ (\ref{src:S54}).
 
 \textbf{Poisson--Tweedie} estimation used the variance function $V(\mu) = \mu + \phi\mu^{p}$ with $p = 1.75$ and the unit deviance:
 \begin{equation*}
-d(\bar{r}, \mu) \;=\; 2\int_{\ln \mu}^{\ln \bar{r}} \frac{\bar{r} - e^{v}}{1 + \phi\, e^{(p - 1)v}}\, dv
+d(\bar{r}, \mu) \;=\; 2\int_{\ln \mu}^{\ln \bar{r}} \frac{\bar{r} - \exp(v)}{1 + \phi\, \exp[(p - 1)v]}\, dv
 \end{equation*}
-evaluated by 16-node Gauss-Legendre quadrature \citep{ref174}. The loss was the mean of $d/2$ divided by the mean working weight $\bar{r}/(1 + \phi\bar{r}^{\,p-1})$. The dispersion maximized the mean saddlepoint log-density $-\tfrac{1}{2}\ln[2\pi V(\bar{r})] - \tfrac{1}{2}d(\bar{r}, \mu)$ at the current fitted means by bounded scalar minimization on $[10^{-3}, 10]$ \citep{ref173,ref144}.
+evaluated by 16-node Gauss-Legendre quadrature (\ref{src:S55}). The loss was the mean of $d/2$ divided by the mean working weight $\bar{r}/(1 + \phi\bar{r}^{\,p-1})$. The dispersion maximized the mean saddlepoint log-density $-\tfrac{1}{2}\ln[2\pi V(\bar{r})] - \tfrac{1}{2}d(\bar{r}, \mu)$ at the current fitted means by bounded scalar minimization on $[10^{-3}, 10]$ (\ref{src:S56}, \ref{src:S57}).
 
 For the 2 overdispersed families, dispersion and coefficient updates alternated for 3 iterations from the ridge initialization. Penalty selection scored each $\lambda$ by the mean absolute difference between $\ln \bar{r}$ and $\ln \widehat{r}$ across inner validation systems, averaged across the 4 inner folds. Formulations with a cap applied it before scoring. Ties were resolved in favor of the smaller penalty.
 
@@ -1489,38 +1481,64 @@ For the 2 overdispersed families, dispersion and coefficient updates alternated 
 \phantomsection
 \label{sec:si-sources}
 \footnotesize
-\begin{enumerate}[label=S\arabic*.,ref=S\arabic*,leftmargin=2.8em,itemsep=0.6em]
-\item \label{src:S1} Vallisneri, M., Kanner, J., Williams, R., Weinstein, A. \& Stephens, B. The LIGO Open Science Center. \textit{J. Phys. Conf. Ser.} \textbf{610}, 012021 (2015). \url{https://doi.org/10.1088/1742-6596/610/1/012021}
-\item \label{src:S2} U.S. Geological Survey. USGS Water Data for the Nation (1994). \url{https://doi.org/10.5066/F7P55KJN}
-\item \label{src:S3} Pierre Auger Collaboration. Pierre Auger Observatory Open Data, version 3 [Dataset]. Zenodo (2024). \url{https://doi.org/10.5281/zenodo.10488964}
-\item \label{src:S4} Albuquerque Seismological Laboratory/USGS. Global Seismograph Network (GSN - IRIS/USGS) [Dataset]. International Federation of Digital Seismograph Networks (1988). \url{https://doi.org/10.7914/SN/IU}
-\item \label{src:S5} U.S. Geological Survey. Advanced National Seismic System (ANSS) Comprehensive Catalog (2017). \url{https://doi.org/10.5066/F7MS3QZH}
-\item \label{src:S6} Meteostat. Meteostat weather and climate database. \url{https://meteostat.net} (accessed 1 September 2026).
-\item \label{src:S7} Cassada, R. C. \& Russell, R. L. The dauerlarva, a post-embryonic developmental variant of the nematode \textit{Caenorhabditis elegans}. \textit{Dev. Biol.} \textbf{46}, 326--342 (1975). \url{https://doi.org/10.1016/0012-1606(75)90109-8}
-\item \label{src:S8} Golden, J. W. \& Riddle, D. L. The \textit{Caenorhabditis elegans} dauer larva: developmental effects of pheromone, food, and temperature. \textit{Dev. Biol.} \textbf{102}, 368--378 (1984). \url{https://doi.org/10.1016/0012-1606(84)90201-X}
-\item \label{src:S9} Allen-Perkins, A. et al. CropPol: A dynamic, open and global database on crop pollination. \textit{Ecology} \textbf{103}, e3614 (2022). \url{https://doi.org/10.1002/ecy.3614}
-\item \label{src:S10} Hungarian Chickenpox Cases [Dataset]. UCI Machine Learning Repository (2021). \url{https://doi.org/10.24432/C5103B}
-\item \label{src:S11} U.S. Food and Drug Administration. openFDA Drug Event API. \url{https://open.fda.gov/apis/drug/event/} (accessed 13 March 2026).
-\item \label{src:S12} Guttag, J. CHB-MIT Scalp EEG Database, version 1.0.0 [Dataset]. PhysioNet (2010). \url{https://doi.org/10.13026/C2K01R}
-\item \label{src:S13} U.S. Department of the Treasury. USAspending API. \url{https://api.usaspending.gov/} (accessed 25 August 2026).
-\item \label{src:S14} Kumar, S., Zhang, X. \& Leskovec, J. Predicting dynamic embedding trajectory in temporal interaction networks. In \textit{Proc. 25th ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining} 1269--1278 (ACM, 2019). \url{https://doi.org/10.1145/3292500.3330895}
-\item \label{src:S15} McAuley, J., Targett, C., Shi, Q. \& van den Hengel, A. Image-based recommendations on styles and substitutes. In \textit{Proc. 38th Int. ACM SIGIR Conf. Research and Development in Information Retrieval} 43--52 (ACM, 2015). \url{https://doi.org/10.1145/2766462.2767755}
-\item \label{src:S16} Kumar, S., Spezzano, F., Subrahmanian, V. S. \& Faloutsos, C. Edge weight prediction in weighted signed networks. In \textit{Proc. IEEE 16th Int. Conf. Data Mining} 221--230 (IEEE, 2016). \url{https://doi.org/10.1109/ICDM.2016.0033}
-\item \label{src:S17} World Bank. Projects \& Operations API and Country API. \url{https://search.worldbank.org/api/v2/projects} and \url{https://api.worldbank.org/v2/country} (accessed 29 September 2026).
-\item \label{src:S18} Wikipedia Math Essentials [Dataset]. UCI Machine Learning Repository (2021). \url{https://doi.org/10.24432/C5V32F}
-\item \label{src:S19} Paranjape, A., Benson, A. R. \& Leskovec, J. Motifs in temporal networks. In \textit{Proc. 10th ACM Int. Conf. Web Search and Data Mining} 601--610 (ACM, 2017). \url{https://doi.org/10.1145/3018661.3018731}
-\item \label{src:S20} Panzarasa, P., Opsahl, T. \& Carley, K. M. Patterns and dynamics of users' behavior and interaction: network analysis of an online community. \textit{J. Am. Soc. Inf. Sci. Technol.} \textbf{60}, 911--932 (2009). \url{https://doi.org/10.1002/asi.21015}
-\item \label{src:S21} OpenStreetMap contributors. OpenStreetMap [Dataset]. \url{https://www.openstreetmap.org} (accessed 10 November 2025).
-\item \label{src:S22} Boeing, G. Modeling and analyzing urban networks and amenities with OSMnx. \textit{Geogr. Anal.} \textbf{57}, 567--577 (2025). \url{https://doi.org/10.1111/gean.70009}
-\item \label{src:S23} Li, Y., Yu, R., Shahabi, C. \& Liu, Y. Diffusion convolutional recurrent neural network: data-driven traffic forecasting. In \textit{Int. Conf. Learning Representations} (2018).
-\item \label{src:S24} Abbott, B. P. et al. GWTC-1: A Gravitational-Wave Transient Catalog of Compact Binary Mergers Observed by LIGO and Virgo during the First and Second Observing Runs. \textit{Phys. Rev. X} \textbf{9}, 031040 (2019). \url{https://doi.org/10.1103/PhysRevX.9.031040}
-\item \label{src:S25} Abbott, R. et al. GWTC-2: Compact Binary Coalescences Observed by LIGO and Virgo during the First Half of the Third Observing Run. \textit{Phys. Rev. X} \textbf{11}, 021053 (2021). \url{https://doi.org/10.1103/PhysRevX.11.021053}
-\item \label{src:S26} Abbott, R. et al. GWTC-2.1: Deep extended catalog of compact binary coalescences observed by LIGO and Virgo during the first half of the third observing run. \textit{Phys. Rev. D} \textbf{109}, 022001 (2024). \url{https://doi.org/10.1103/PhysRevD.109.022001}
-\item \label{src:S27} Abbott, R. et al. GWTC-3: Compact Binary Coalescences Observed by LIGO and Virgo during the Second Part of the Third Observing Run. \textit{Phys. Rev. X} \textbf{13}, 041039 (2023). \url{https://doi.org/10.1103/PhysRevX.13.041039}
-\item \label{src:S28} Government of Uruguay. National Open Data Catalog. \url{https://catalogodatos.gub.uy/} (accessed 1 September 2026).
-\item \label{src:S29} Kunz, N. \& Gao, H. O. Global geolocated realtime data of interfleet urban transit bus idling. Preprint at \url{https://doi.org/10.48550/arXiv.2403.03489} (2024).
-\item \label{src:S30} LIGO Scientific Collaboration, Virgo Collaboration \& KAGRA Collaboration. GWTC-4.0 Data Release Documentation [Dataset]. Gravitational Wave Open Science Center (2025). \url{https://doi.org/10.7935/aes8-px89}
-\item \label{src:S31} Rader, R. et al. Non-bee insects are important contributors to global crop pollination. \textit{Proc. Natl Acad. Sci. USA} \textbf{113}, 146--151 (2016). \url{https://doi.org/10.1073/pnas.1517092112}
+\begin{enumerate}[label={S\arabic*.},ref=S\arabic*,leftmargin=2.8em,itemsep=0.6em]
+\item \label{src:S1} M.~Vallisneri, J.~Kanner, R.~Williams, A.~Weinstein, B.~Stephens, The {LIGO} Open Science Center. \emph{J. Phys. Conf. Ser.} \textbf{610}, 012021 (2015).
+\item \label{src:S2} B.~P. Abbott \emph{et~al.}, GWTC-1: A gravitational-wave transient catalog of compact binary mergers observed by LIGO and Virgo during the first and second observing runs. \emph{Phys. Rev. X} \textbf{9}, 031040 (2019).
+\item \label{src:S3} R.~Abbott \emph{et~al.}, GWTC-2: Compact binary coalescences observed by LIGO and Virgo during the first half of the third observing run. \emph{Phys. Rev. X} \textbf{11}, 021053 (2021).
+\item \label{src:S4} R.~Abbott \emph{et~al.}, GWTC-2.1: Deep extended catalog of compact binary coalescences observed by LIGO and Virgo during the first half of the third observing run. \emph{Phys. Rev. D} \textbf{109}, 022001 (2024).
+\item \label{src:S5} R.~Abbott \emph{et~al.}, GWTC-3: Compact binary coalescences observed by LIGO and Virgo during the second part of the third observing run. \emph{Phys. Rev. X} \textbf{13}, 041039 (2023).
+\item \label{src:S6} LIGO Scientific Collaboration, Virgo Collaboration, KAGRA Collaboration, GWTC-4.0 Data Release Documentation. Gravitational Wave Open Science Center. \url{https://doi.org/10.7935/aes8-px89}. Deposited 2025.
+\item \label{src:S7} U.S. Geological Survey, USGS Water Data for the Nation. \url{https://doi.org/10.5066/F7P55KJN}. Deposited 1994.
+\item \label{src:S8} Pierre Auger Collaboration, Pierre Auger Observatory Open Data, version 3. Zenodo. \url{https://doi.org/10.5281/zenodo.10488964}. Deposited 2024.
+\item \label{src:S9} Albuquerque Seismological Laboratory/USGS, Global Seismograph Network (GSN - IRIS/USGS). International Federation of Digital Seismograph Networks. \url{https://doi.org/10.7914/SN/IU}. Deposited 1988.
+\item \label{src:S10} U.S. Geological Survey, Advanced National Seismic System (ANSS) Comprehensive Catalog. \url{https://doi.org/10.5066/F7MS3QZH}. Deposited 2017.
+\item \label{src:S11} Meteostat, Meteostat weather and climate database (2026). \url{https://meteostat.net}. Accessed 1 September 2026.
+\item \label{src:S12} R.~C. Cassada, R.~L. Russell, The dauerlarva, a post-embryonic developmental variant of the nematode \emph{Caenorhabditis elegans}. \emph{Dev. Biol.} \textbf{46}, 326--342 (1975).
+\item \label{src:S13} J.~W. Golden, D.~L. Riddle, The \emph{Caenorhabditis elegans} dauer larva: Developmental effects of pheromone, food, and temperature. \emph{Dev. Biol.} \textbf{102}, 368--378 (1984).
+\item \label{src:S14} A.~Allen-Perkins \emph{et~al.}, CropPol: A dynamic, open and global database on crop pollination. \emph{Ecology} \textbf{103}, e3614 (2022).
+\item \label{src:S15} R.~Rader \emph{et~al.}, Non-bee insects are important contributors to global crop pollination. \emph{Proc. Natl. Acad. Sci. U.S.A.} \textbf{113}, 146--151 (2016).
+\item \label{src:S16} B.~Rozemberczki \emph{et~al.}, ``{PyTorch Geometric Temporal}: Spatiotemporal signal processing with neural machine learning models'' in \emph{Proceedings of the 30th ACM International Conference on Information and Knowledge Management} (2021), pp.~4564--4573.
+\item \label{src:S17} UCI Machine Learning Repository, Hungarian Chickenpox Cases. \url{https://doi.org/10.24432/C5103B}. Deposited 2021.
+\item \label{src:S18} U.S. Food and Drug Administration, openFDA Drug Event API (2026). \url{https://open.fda.gov/apis/drug/event/}. Accessed 13 March 2026.
+\item \label{src:S19} J.~Guttag, CHB-MIT Scalp EEG Database, version 1.0.0. PhysioNet. \url{https://doi.org/10.13026/C2K01R}. Deposited 2010.
+\item \label{src:S20} UCI Machine Learning Repository, Wikipedia Math Essentials. \url{https://doi.org/10.24432/C5V32F}. Deposited 2021.
+\item \label{src:S21} S.~Kumar, X.~Zhang, J.~Leskovec, ``Predicting dynamic embedding trajectory in temporal interaction networks'' in \emph{Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining} (2019), pp.~1269--1278.
+\item \label{src:S22} A.~Paranjape, A.~R. Benson, J.~Leskovec, ``Motifs in temporal networks'' in \emph{Proceedings of the 10th ACM International Conference on Web Search and Data Mining} (2017), pp.~601--610.
+\item \label{src:S23} P.~Panzarasa, T.~Opsahl, K.~M. Carley, Patterns and dynamics of users' behavior and interaction: Network analysis of an online community. \emph{J. Am. Soc. Inf. Sci. Technol.} \textbf{60}, 911--932 (2009).
+\item \label{src:S24} U.S. Department of the Treasury, USAspending API (2026). \url{https://api.usaspending.gov/}. Accessed 25 August 2026.
+\item \label{src:S25} J.~McAuley, C.~Targett, Q.~Shi, A.~van~den Hengel, ``Image-based recommendations on styles and substitutes'' in \emph{Proceedings of the 38th International ACM SIGIR Conference on Research and Development in Information Retrieval} (2015), pp.~43--52.
+\item \label{src:S26} S.~Kumar, F.~Spezzano, V.~S. Subrahmanian, C.~Faloutsos, ``Edge weight prediction in weighted signed networks'' in \emph{Proceedings of the IEEE 16th International Conference on Data Mining} (2016), pp.~221--230.
+\item \label{src:S27} World Bank, Projects \& Operations API and Country API (2026). \url{https://search.worldbank.org/api/v2/projects} and \url{https://api.worldbank.org/v2/country}. Accessed 29 September 2026.
+\item \label{src:S28} OpenStreetMap contributors, OpenStreetMap (2025). \url{https://www.openstreetmap.org}. Accessed 10 November 2025.
+\item \label{src:S29} G.~Boeing, Modeling and analyzing urban networks and amenities with OSMnx. \emph{Geogr. Anal.} \textbf{57}, 567--577 (2025).
+\item \label{src:S30} N.~Kunz, H.~O. Gao, Global geolocated realtime data of interfleet urban transit bus idling. \emph{arXiv} [Preprint] (2024). \url{https://doi.org/10.48550/arXiv.2403.03489} (Accessed 23 November 2026).
+\item \label{src:S31} Y.~Li, R.~Yu, C.~Shahabi, Y.~Liu, ``Diffusion convolutional recurrent neural network: Data-driven traffic forecasting'' in \emph{International Conference on Learning Representations} (2018).
+\item \label{src:S32} Government of Uruguay, National Open Data Catalog (2026). \url{https://catalogodatos.gub.uy/}. Accessed 1 September 2026.
+\item \label{src:S33} D.~J. Watts, S.~H. Strogatz, Collective dynamics of small-world networks. \emph{Nature} \textbf{393}, 440--442 (1998).
+\item \label{src:S34} M.~E.~J. Newman, Assortative mixing in networks. \emph{Phys. Rev. Lett.} \textbf{89}, 208701 (2002).
+\item \label{src:S35} S.~B. Seidman, Network structure and minimum degree. \emph{Soc. Networks} \textbf{5}, 269--287 (1983).
+\item \label{src:S36} D.~W. Matula, L.~L. Beck, Smallest-last ordering and clustering and graph coloring algorithms. \emph{J. ACM} \textbf{30}, 417--427 (1983).
+\item \label{src:S37} F.~R.~K. Chung, \emph{Spectral Graph Theory} (American Mathematical Society, 1997).
+\item \label{src:S38} E.~Estrada, D.~J. Higham, Network properties revealed through matrix functions. \emph{SIAM Rev.} \textbf{52}, 696--714 (2010).
+\item \label{src:S39} M.~Dehmer, A.~Mowshowitz, A history of graph entropy measures. \emph{Inf. Sci.} \textbf{181}, 57--78 (2011).
+\item \label{src:S40} S.~N. Dorogovtsev, J.~F.~F. Mendes, Evolution of networks. \emph{Adv. Phys.} \textbf{51}, 1079--1187 (2002).
+\item \label{src:S41} C.~E. Shannon, A mathematical theory of communication. \emph{Bell Syst. Tech. J.} \textbf{27}, 379--423 (1948).
+\item \label{src:S42} J.~D. Noh, H.~Rieger, Random walks on complex networks. \emph{Phys. Rev. Lett.} \textbf{92}, 118701 (2004).
+\item \label{src:S43} P.~Van~Mieghem, \emph{Graph Spectra for Complex Networks} (Cambridge University Press, 2010).
+\item \label{src:S44} H.~E. Hurst, Long-term storage capacity of reservoirs. \emph{Trans. Am. Soc. Civ. Eng.} \textbf{116}, 770--799 (1951).
+\item \label{src:S45} B.~B. Mandelbrot, J.~R. Wallis, Robustness of the rescaled range {R/S} in the measurement of noncyclic long run statistical dependence. \emph{Water Resour. Res.} \textbf{5}, 967--988 (1969).
+\item \label{src:S46} U.~Fano, Ionization yield of radiations. {II}. {The} fluctuations of the number of ions. \emph{Phys. Rev.} \textbf{72}, 26--29 (1947).
+\item \label{src:S47} B.~D. Fulcher, N.~S. Jones, Highly comparative feature-based time-series classification. \emph{IEEE Trans. Knowl. Data Eng.} \textbf{26}, 3026--3037 (2014).
+\item \label{src:S48} C.~H. Lubba \emph{et~al.}, catch22: Canonical time-series characteristics. \emph{Data Min. Knowl. Discov.} \textbf{33}, 1821--1852 (2019).
+\item \label{src:S49} C.-K. Peng \emph{et~al.}, Mosaic organization of {DNA} nucleotides. \emph{Phys. Rev. E} \textbf{49}, 1685--1689 (1994).
+\item \label{src:S50} K.~Hu, P.~{\relax Ch}. Ivanov, Z.~Chen, P.~Carpena, H.~E. Stanley, Effect of trends on detrended fluctuation analysis. \emph{Phys. Rev. E} \textbf{64}, 011114 (2001).
+\item \label{src:S51} K.-I. Goh, A.-L. Barabási, Burstiness and memory in complex systems. \emph{Europhys. Lett.} \textbf{81}, 48002 (2008).
+\item \label{src:S52} A.-L. Barabási, The origin of bursts and heavy tails in human dynamics. \emph{Nature} \textbf{435}, 207--211 (2005).
+\item \label{src:S53} R.~H. Byrd, P.~Lu, J.~Nocedal, C.~Zhu, A limited memory algorithm for bound constrained optimization. \emph{SIAM J. Sci. Comput.} \textbf{16}, 1190--1208 (1995).
+\item \label{src:S54} R.~P. Brent, \emph{Algorithms for Minimization Without Derivatives} (Prentice-Hall, 1973).
+\item \label{src:S55} G.~H. Golub, J.~H. Welsch, Calculation of {Gauss} quadrature rules. \emph{Math. Comput.} \textbf{23}, 221--230 (1969).
+\item \label{src:S56} H.~E. Daniels, Saddlepoint approximations in statistics. \emph{Ann. Math. Stat.} \textbf{25}, 631--650 (1954).
+\item \label{src:S57} J.~A. Nelder, D.~Pregibon, An extended quasi-likelihood function. \emph{Biometrika} \textbf{74}, 221--232 (1987).
 \end{enumerate}
 
 \endgroup

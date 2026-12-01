@@ -24,7 +24,6 @@ from scipy.optimize import minimize, minimize_scalar
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import KFold, LeaveOneGroupOut
-from statsmodels.stats.multitest import multipletests
 from IPython.display import HTML, Image
 from IPython.core.pylabtools import print_figure
 
@@ -1156,6 +1155,18 @@ def compile_utilization_predictions(
         }
 
 
+## holm step-down adjusted p-values
+def holm_adjust(pvals: Any) -> np.ndarray:
+    pvals = np.asarray(a = pvals, dtype = float)
+    order = np.argsort(a = pvals)
+    scaled = pvals[order] * np.arange(start = len(pvals), stop = 0, step = -1)
+    adjusted = np.maximum.accumulate(scaled)
+    adjusted[adjusted > 1] = 1
+    result = np.empty_like(prototype = adjusted)
+    result[order] = adjusted
+    return result
+
+
 ## test equivalence across resampling regimes
 def stat_utilization_equivalence(
     data: pd.DataFrame,
@@ -1267,7 +1278,7 @@ def stat_utilization_equivalence(
 
             ## adjust p-values within each metric
             table = pd.DataFrame(data = comparisons)
-            table["Holm-adj. p"] = multipletests(pvals = table["TOST p"], method = "holm")[1]
+            table["Holm-adj. p"] = holm_adjust(pvals = table["TOST p"])
             table["Eq."] = table["Holm-adj. p"] < 0.05
             tables.append(table)
 
@@ -1433,9 +1444,9 @@ def stat_utilization_superiority_holm(
         for metric in result["Metric"].unique():
             selected = family_mask & (result["Metric"] == metric)
             if selected.any():
-                result.loc[selected, column] = multipletests(
-                    pvals = result.loc[selected, "One-sided p"], method = "holm"
-                )[1]
+                result.loc[selected, column] = holm_adjust(
+                    pvals = result.loc[selected, "One-sided p"]
+                )
 
         ## declare superiority when significant and favoring the anchor
         result[decision] = (
@@ -2097,7 +2108,7 @@ COL_STRUCTURAL = "#2944A2"
 COL_STRUCTURAL_FILL = "#D6E0FA"
 
 ## series labels
-LBL_NO = "Estimated Log-Rate Using SCT Frontier  Exclusion"
+LBL_NO = "Estimated Log-Rate Using SCT Frontier Exclusion"
 LBL_CR = "Estimated Log-Rate Using SCT Frontier Anchor"
 LBL_NO_SHORT = "SCT Frontier Exclusion"
 LBL_CR_SHORT = "SCT Frontier Anchor"
@@ -2569,16 +2580,16 @@ def plot_utilization_frontier(
                     label = "SCT Frontier",
                 ),
                 Patch(
+                    facecolor = mpl.colors.to_rgba(COL_SLACK_LOWER, 0.72),
+                    edgecolor = TEXT_COLOR,
+                    linewidth = 0.5,
+                    label = "EVT Statistic",
+                ),
+                Patch(
                     facecolor = mpl.colors.to_rgba(COL_SLACK_UPPER, 0.85),
                     edgecolor = TEXT_COLOR,
                     linewidth = 0.5,
                     label = "Utilization Slack",
-                ),
-                Patch(
-                    facecolor = mpl.colors.to_rgba(COL_SLACK_LOWER, 0.72),
-                    edgecolor = TEXT_COLOR,
-                    linewidth = 0.5,
-                    label = "EVT Statistic Slack",
                 ),
                 Patch(
                     facecolor = COL_OBSERVED,
@@ -3046,10 +3057,10 @@ def plot_utilization_quality(
             ## set domain colors and labels
             DOMAIN_COLORS = {
                 "Earth & Physical Sciences": "#C07D3A",
-                "Life Sciences & Medicine": "#8A66B5",
+                "Life Sciences & Medicine": "#6B4E31",
                 "Technology & Information": "#2C6E91",
                 "Trade & Institutions": "#B8860B",
-                "Transportation & Infrastructure": "#6B4E31",
+                "Transportation & Infrastructure": "#2A8C8C",
             }
             DOMAIN_LABELS = {
                 "Transportation & Infrastructure": "Transport & Infrastructure"
@@ -3060,8 +3071,10 @@ def plot_utilization_quality(
                 "Knowledge Graphs": "Knowledge\nGraphs",
             }
 
-            ## format signed differences with a true minus sign
-            _d_signed = lambda v: f"{round(v, 2) + 0.0:+.2f}".replace("-", "−")
+            ## format signed differences with a true minus sign, leaving zero unsigned
+            _d_signed = lambda v: (
+                "0.00" if round(v, 2) == 0 else f"{round(v, 2):+.2f}".replace("-", "−")
+            )
             ylim_d = 1.0
 
             ## create the domain panel gridspec
@@ -3459,16 +3472,16 @@ def plot_utilization_attribution(
                 ## compare standardized coefficients from the actual held-out fits
                 ax = axes_mech[1]
 
-                ## label features with their notation
+                ## label features with their notation, indexed as numbered in the si tables
                 desc_pretty = [
                     "Number of Edges\n" + "$x^{\\prime}_{u,1}\\;(x^{\\prime}_{2})$",
-                    "Degree Entropy\n" + "$x^{\\prime}_{u,2}\\;(x^{\\prime}_{13})$",
-                    "Random Walk Triangle Weight\n"
-                    + "$x^{\\prime}_{u,3}\\;(x^{\\prime}_{18})$",
+                    "Degree Entropy\n" + "$x^{\\prime}_{u,2}\\;(x^{\\prime}_{11})$",
+                    "Random Walk 3rd Moment\n"
+                    + "$x^{\\prime}_{u,3}\\;(x^{\\prime}_{19})$",
                     "Normalized Successive Difference\n"
-                    + "$z^{\\prime}_{u,1}\\;(z^{\\prime}_{4})$",
+                    + "$z^{\\prime}_{u,1}\\;(z^{\\prime}_{5})$",
                     "Coefficient of Variation\n"
-                    + "$z^{\\prime}_{u,2}\\;(z^{\\prime}_{2})$",
+                    + "$z^{\\prime}_{u,2}\\;(z^{\\prime}_{3})$",
                     "Trend Coefficient\n" + "$z^{\\prime}_{u,3}\\;(z^{\\prime}_{6})$",
                 ]
 
@@ -3709,13 +3722,13 @@ def plot_utilization_calibration(
                     facecolor = COL_CR_FILL,
                     alpha = 0.75,
                     edgecolor = "none",
-                    label = "2x Error Band",
+                    label = "2× Error Band",
                 ),
                 Patch(
                     facecolor = COL_BAND3_FILL,
                     alpha = 0.55,
                     edgecolor = "none",
-                    label = "3x Error Band",
+                    label = "3× Error Band",
                 ),
             ]
             legend_handles_4a_reg = [
@@ -3811,7 +3824,7 @@ def plot_utilization_calibration(
             ax.yaxis.set_major_formatter("{x:.1f}")
             ax.set_box_aspect(1.0)
             ax.set_xticks(geom_ticks)
-            ax.set_xticklabels([f"{t}x" for t in geom_ticks], fontsize = 7.0)
+            ax.set_xticklabels([f"{t}×" for t in geom_ticks], fontsize = 7.0)
             ax.set_xlabel("Multiplicative Error", fontsize = 7.0)
             ax.set_ylabel("Cumulative Proportion of Systems", fontsize = 7.0)
             ax.set_title("b", loc = "left", fontsize = 7.0, fontweight = "bold", pad = 4)
@@ -3975,7 +3988,7 @@ def plot_utilization_controls(
             ax.set_title("a", loc = "left", fontsize = 7.0, fontweight = "bold", pad = 4)
 
             ## build legend handles ordered by consensus
-            fig5_label = lambda cfg: re.sub("(\\d+)\\.0x", "\\1x", cfg)
+            fig5_label = lambda cfg: re.sub(r"(\d+)(?:\.0)?x(?=\s)", "\\1×", cfg)
             legend_handles_6_cfg = [
                 Line2D(
                     [0],
