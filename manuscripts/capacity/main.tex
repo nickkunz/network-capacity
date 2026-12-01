@@ -12,6 +12,7 @@
 \usepackage{url}
 \usepackage{xcolor}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage{nameref}
 \usepackage{enumitem}
 \usepackage{adjustbox}
@@ -22,7 +23,8 @@
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{algcompatible}
-\usepackage[numbers,sort&compress]{natbib}
+\usepackage[numbers,round,sort&compress]{natbib}
+\renewcommand{\bibnumfmt}[1]{#1.}
 \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}
 \usepackage{tikz}
 \usepackage{pgfplots}
@@ -145,6 +147,7 @@
     H. Oliver Gao \href{https://orcid.org/0000-0002-7861-9634}{\includegraphics[scale=0.09]{orcid.pdf}}\\
     {\small\textit{Corresponding Author}$^{\textbf{*}}$}\\~\\
     Systems Engineering, Cornell University\\
+    Ithaca, NY 14853
 }
 \date{\today}
 \maketitle
@@ -159,7 +162,7 @@
 %% classifications and keywords
 \begin{quotation}
 \noindent\small
-\textbf{Keywords:} universality, network science, maximum capacity, extreme events
+\textbf{Keywords:} universality, network science, maximum capacity, extreme events, peak load
 \end{quotation}
 \vspace{8pt}
 
@@ -448,38 +451,27 @@ Estimators used \texttt{scikit-learn 1.8.0} \citep{ref72,ref94}, \texttt{sklearn
 All stochastic procedures started from random seed 42 with repeat indices applied as fixed numerical offsets. Random permutations, cross-validation folds, and perturbation realizations originated from seeded generators. 
 
 \texttt{PyTorch 2.9.0} deterministic algorithms were executed in warn-only mode and execution defaulted to CUDA when GPU resources were available and CPU otherwise. Results reproduced with the code repository, corpus, and environment specifications are subject to floating-point imprecision.
-\clearpage
 
 \section*{Data, Materials, and Software Availability}
 \label{sec:data}
 \label{sec:code}
-The corpus was collated from publicly available data sources (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). The processed records, scripts for data processing, frontier estimation, evaluation, perturbation, falsification, and ablation, along with the notebooks that reproduce every figure and table, are distributed with the source code repository at \url{https://github.com/nickkunz/network-capacity}.
+The corpus was collated from publicly available data sources (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). The records, scripts, along with the notebooks that reproduce every figure and table are distributed with the source code repository at: \url{https://github.com/nickkunz/network-capacity}.
 
 \section*{Acknowledgments}
 \label{sec:acknowledge}
-We would like to thank F. Parise, W. Xu, N. de Santi, and S. Visvesvaran for their early feedback, discussions, and encouragement.
+We would like to thank F. Parise, W. Xu, N. de Santi, and S. Visvesvaran for their early feedback, discussions, and encouragement. This work was supported by Cornell Systems Engineering and Gao Labs.
 
 \section*{Author Contributions}
 \label{sec:authors}
 N. Kunz initiated and developed the concept, methods, implementation, testing, documentation, and manuscript. H. O. Gao initiated and supervised the development of the investigation and manuscript. The authors have agreed to the submitted version of this manuscript.
 
-\section*{Funding}
-\label{sec:funding}
-This work was supported by Cornell Systems Engineering and Gao Labs.
-
-\section*{Competing Interests}
+\section*{Competing Interest Statement}
 \label{sec:competing}
-The authors declare no competing interests.
-
-\section*{Additional Information}
-\label{sec:additional}
-\textbf{Supporting information} is in \textit{SI Appendix}, Tables~\ref{tab:si-corpus}--\ref{tab:si-protocol} and \hyperref[sec:si-note-bipartite]{Notes~S1}--\hyperref[sec:si-note-processing]{S2}.
-
-\textbf{Correspondence and requests for materials} should be addressed to N. Kunz.
+The authors declare no competing interest.
 
 %% references
 \newpage
-\bibliographystyle{unsrtnat}
+\bibliographystyle{ref}
 \bibliography{ref}
 
 \clearpage
@@ -522,32 +514,32 @@ The authors declare no competing interests.
 \textbf{\textit{gwosc}} & Earth \& Physical Sciences & Cosmology &
 Gravitational-\allowbreak wave detectors (H1, L1, V1, K1, G1). & Complete graph among detectors. &
 GWTC event records from any GWTC catalog attributed to at least one corpus detector, including the marginal and auxiliary catalogs. & Maximum daily records $r_{\max} = 3$, $y^* = 1.386$. & 2015-09-14 to 2024-01-09 ($n = 3{,}040$). &
-GWOSC event API (\ref{src:S1}, \ref{src:S24}, \ref{src:S25}, \ref{src:S26}, \ref{src:S27}, \ref{src:S30}). & Catalog articles published in 2019, 2021, 2023, and 2024. GWTC-4.0 first released 26 August 2025 and its results article was published in 2026. Fixed event cutoff 2024-01-09. \\
+GWOSC event API (\ref{src:S1}--\ref{src:S6}). & Catalog articles published in 2019, 2021, 2023, and 2024. GWTC-4.0 first released 26 August 2025 and its results article was published in 2026. Fixed event cutoff 2024-01-09. \\
 \addlinespace[3.5pt]
 \textbf{\textit{river}} & Earth \& Physical Sciences & Hydrology &
 USGS stream gauges on the Colorado River (HUC 15010001, 15010002, 15010005). & Non-crossing path among gauges. &
 Peaks of discharge (parameter 00060) above the site-wise 99th percentile. & Maximum daily discharge-peak exceedances $r_{\max} = 9$, $y^* = 2.303$. & 2014-11-12 to 2023-08-01 ($n = 3{,}185$). &
-USGS NWIS site and instantaneous-\allowbreak values services (\ref{src:S2}). & NWIS dataset record published 1994. API query cutoff 2024-12-31. \\
+USGS NWIS site and instantaneous-\allowbreak values services (\ref{src:S7}). & NWIS dataset record published 1994. API query cutoff 2024-12-31. \\
 \addlinespace[3.5pt]
 \textbf{\textit{auger}} & Earth \& Physical Sciences & Physics &
 Pierre Auger Observatory surface-\allowbreak detector stations. & Reciprocal 6-nearest neighbors within $1.1\times$ array spacing (1,500 m and 750 m arrays). &
 Surface-\allowbreak detector air-shower events. & Maximum daily air-shower events $r_{\max} = 66$, $y^* = 4.205$. & 2004-01-03 to 2018-09-01 ($n = 5{,}356$). &
-Auger Open Data station map and Zenodo record 10488964 (\ref{src:S3}). & Open Data version 3 released 2024. Observations span 2004--2018. \\
+Auger Open Data station map and Zenodo record 10488964 (\ref{src:S8}). & Open Data version 3 released 2024. Observations span 2004--2018. \\
 \addlinespace[3.5pt]
 \textbf{\textit{seismic}} & Earth \& Physical Sciences & Geology &
 IRIS IU network stations. & Complete graph among stations. &
 Reviewed USGS events, 2023. & Maximum daily reviewed events $r_{\max} = 1{,}129$, $y^* = 7.030$. & 2023-01-01 to 2023-12-30 ($n = 364$). &
-IRIS FDSN station service (\ref{src:S4}) and USGS FDSN event service (\ref{src:S5}). & GSN dataset record published 1988. ComCat record published 2017. Event-query cutoff 2023-12-31. \\
+IRIS FDSN station service (\ref{src:S9}) and USGS FDSN event service (\ref{src:S10}). & GSN dataset record published 1988. ComCat record published 2017. Event-query cutoff 2023-12-31. \\
 \addlinespace[3.5pt]
 \textbf{\textit{rain}} & Earth \& Physical Sciences & Meteorology &
 Meteostat hourly stations in Laos. & Delaunay triangulation of station coordinates. &
 Station-hours with precipitation $>1$ mm. & Maximum daily wet station-hours $r_{\max} = 46$, $y^* = 3.850$. & 2024-01-12 to 2024-03-30 ($n = 79$). &
-Meteostat (\ref{src:S6}). & Mutable service accessed 1 September 2026. Query cutoff 2024-03-31. \\
+Meteostat (\ref{src:S11}). & Mutable service accessed 1 September 2026. Query cutoff 2024-03-31. \\
 \addlinespace[3.5pt]
 \textbf{\textit{celegans}} & Life Sciences \& Medicine & Biology &
 \textit{C. elegans} developmental stages. & Known stage-to-stage transitions (normal, dauer, and recovery pathways), entered undirected. &
 Developmental transitions at published mean times. & Maximum daily developmental transitions $r_{\max} = 8$, $y^* = 2.197$. & Days 0--33 ($n = 34$). &
-Cassada \& Russell (\ref{src:S7}) and Golden \& Riddle (\ref{src:S8}). & Timing studies published 1975 and 1984. Days are developmental-age indices, not calendar dates. \\
+Cassada \& Russell (\ref{src:S12}) and Golden \& Riddle (\ref{src:S13}). & Timing studies published 1975 and 1984. Days are developmental-age indices, not calendar dates. \\
 \midrule
 \multicolumn{10}{r@{}}{\textit{Continued on next page}}\\
 \end{tabular}
@@ -589,102 +581,102 @@ Cassada \& Russell (\ref{src:S7}) and Golden \& Riddle (\ref{src:S8}). & Timing 
 \textbf{\textit{crop}} & Life Sciences \& Medicine & Ecology &
 Crops and pollinator taxa. & Observed crop--pollinator interactions. &
 Daily flower-visitor census visits from primary study records. & Maximum daily census visits $r_{\max} = 1{,}266$, $y^* = 7.144$. & 2004-05-07 to 2012-05-29 ($n = 2{,}945$). &
-CropPol repository (Rader et al. primary census records) (\ref{src:S9}, \ref{src:S31}). & Database article published 2022. Observations span 2004--2012. \\
+CropPol repository (Rader et al. primary census records) (\ref{src:S14}, \ref{src:S15}). & Database article published 2022. Observations span 2004--2012. \\
 \addlinespace[5pt]
 \textbf{\textit{chickenpox}} & Life Sciences \& Medicine & Epidemiology &
 Hungarian counties. & County adjacency from the Chickenpox dataset. &
 Weekly county case counts summed across counties, divided by 7 to a daily average. & Maximum daily-average cases $r_{\max} = 378$, $y^* = 5.938$. & 2005-01-03 to 2014-12-29 ($n = 3{,}648$). &
-Rozemberczki et al. Chickenpox dataset \citep{ref90} and UCI Hungarian chickenpox cases (\ref{src:S10}). & UCI dataset released 2021. Observations span 2005--2014. Source reports weekly totals, converted to daily averages. \\
+Rozemberczki et al. Chickenpox dataset (\ref{src:S16}) and UCI Hungarian chickenpox cases (\ref{src:S17}). & UCI dataset released 2021. Observations span 2005--2014. Source reports weekly totals, converted to daily averages. \\
 \addlinespace[5pt]
 \textbf{\textit{faers}} & Life Sciences \& Medicine & Pharmacology &
 Medicinal products and MedDRA reaction terms co-reported with imatinib. & Drug--reaction co-occurrence. &
 Unique FAERS case receipts. & Maximum daily case receipts $r_{\max} = 45$, $y^* = 3.829$. & 2004-01-23 to 2025-12-31 ($n = 8{,}014$). &
-openFDA drug-event API, query IMATINIB (\ref{src:S11}). & Mutable API retrieved 13 March 2026. Case-receipt cutoff 2025-12-31. \\
+openFDA drug-event API, query IMATINIB (\ref{src:S18}). & Mutable API retrieved 13 March 2026. Case-receipt cutoff 2025-12-31. \\
 \addlinespace[5pt]
 \textbf{\textit{epilepsy}} & Life Sciences \& Medicine & Neurology &
 19 scalp electrodes (10--20 system). & Anatomical neighbors on the 10--20 montage. &
 Annotated seizures in CHB-MIT (chb01--chb24). & Maximum daily annotated seizures $r_{\max} = 27$, $y^* = 3.332$. & Relative recording days 0--76 ($n = 77$). &
-PhysioNet CHB-MIT (\ref{src:S12}). & PhysioNet version 1.0.0 released 2010. Calendar dates are unavailable, so recording order is expressed as relative days. \\
+PhysioNet CHB-MIT (\ref{src:S19}). & PhysioNet version 1.0.0 released 2010. Calendar dates are unavailable, so recording order is expressed as relative days. \\
 \addlinespace[5pt]
 \textbf{\textit{wiki}} & Technology \& Information & Knowledge Graphs &
 Wikipedia mathematics pages. & Page--page relations from WikiMaths snapshots. &
 Daily summed page activity. & Maximum daily summed page activity $r_{\max} = 1{,}323{,}743$, $y^* = 14.096$. & 2019-03-16 to 2021-03-15 ($n = 731$). &
-UCI Wikipedia Math Essentials (\ref{src:S18}) and PyTorch Geometric Temporal WikiMaths \citep{ref90}. & UCI dataset released 2021. Activity spans 2019--2021. \\
+UCI Wikipedia Math Essentials (\ref{src:S20}) and PyTorch Geometric Temporal WikiMaths (\ref{src:S16}). & UCI dataset released 2021. Activity spans 2019--2021. \\
 \addlinespace[5pt]
 \textbf{\textit{jodie}} & Technology \& Information & Interaction Networks &
 Wikipedia users and pages. & User--page interactions. &
 Interaction timestamps. & Maximum daily interactions $r_{\max} = 6{,}087$, $y^* = 8.714$. & Days 0--30 ($n = 31$). &
-PyTorch Geometric JODIE, Wikipedia (\ref{src:S14}). & Dataset article published 2019. Timestamps reindexed to relative days. \\
+PyTorch Geometric JODIE, Wikipedia (\ref{src:S21}). & Dataset article published 2019. Timestamps reindexed to relative days. \\
 \addlinespace[5pt]
 \textbf{\textit{overflow}} & Technology \& Information & Online Forums &
 Stack Overflow users and calendar days. & Complete bipartite graph between users and days. &
 Comment, answer, and other timed interactions. & Maximum daily timed interactions $r_{\max} = 52{,}446$, $y^* = 10.868$. & 2008-08-01 to 2016-03-06 ($n = 2{,}775$). &
-SNAP sx-stackoverflow (\ref{src:S19}). & Dataset article published 2017. Interactions span 2008--2016. \\
+SNAP sx-stackoverflow (\ref{src:S22}). & Dataset article published 2017. Interactions span 2008--2016. \\
 \addlinespace[5pt]
 \textbf{\textit{email}} & Technology \& Information & Email Exchanges &
 European research-\allowbreak institution email accounts and days. & Complete bipartite graph between accounts and days. &
 Email timestamps. & Maximum daily emails $r_{\max} = 2{,}270$, $y^* = 7.728$. & Days 0--803 ($n = 804$). &
-SNAP email-\allowbreak Eu-\allowbreak core-\allowbreak temporal (\ref{src:S19}). & Dataset article published 2017. Timestamps reindexed to relative days. \\
+SNAP email-\allowbreak Eu-\allowbreak core-\allowbreak temporal (\ref{src:S22}). & Dataset article published 2017. Timestamps reindexed to relative days. \\
 \addlinespace[5pt]
 \textbf{\textit{college}} & Technology \& Information & Social Networks &
 UC Irvine college-message users and days. & Complete bipartite graph between users and days. &
 Private-message timestamps. & Maximum daily private messages $r_{\max} = 2{,}678$, $y^* = 7.893$. & 2004-04-15 to 2004-10-26 ($n = 195$). &
-SNAP CollegeMsg (\ref{src:S20}). & Dataset article published 2009. Messages were recorded in 2004. \\
+SNAP CollegeMsg (\ref{src:S23}). & Dataset article published 2009. Messages were recorded in 2004. \\
 \addlinespace[5pt]
 \textbf{\textit{federal}} & Trade \& Institutions & Government &
 Awarding agencies and recipients. & Agency--\allowbreak recipient contract pairs. &
 Waterfowl-\allowbreak related contract start dates. & Maximum daily contract starts $r_{\max} = 17$, $y^* = 2.890$. & 2011-01-19 to 2024-12-30 ($n = 5{,}095$). &
-USAspending API, keyword waterfowl (\ref{src:S13}). & Mutable API retrieved 25 August 2026. Award-start cutoff 2024-12-31. \\
+USAspending API, keyword waterfowl (\ref{src:S24}). & Mutable API retrieved 25 August 2026. Award-start cutoff 2024-12-31. \\
 \addlinespace[5pt]
 \textbf{\textit{mooc}} & Trade \& Institutions & Education &
 Students and course actions. & Complete bipartite graph between students and actions. &
 Student--action timestamps. & Maximum daily student actions $r_{\max} = 18{,}213$, $y^* = 9.810$. & Days 0--29 ($n = 30$). &
-SNAP act-mooc (\ref{src:S14}). & Dataset article published 2019. Timestamps reindexed to relative days. \\
+SNAP act-mooc (\ref{src:S21}). & Dataset article published 2019. Timestamps reindexed to relative days. \\
 \addlinespace[5pt]
 \textbf{\textit{amazon}} & Trade \& Institutions & Commerce &
 Reviewers and book products. & Reviewer--\allowbreak product review pairs. &
 Review timestamps. & Maximum daily reviews $r_{\max} = 37{,}293$, $y^* = 10.527$. & 1996-05-20 to 2014-07-23 ($n = 6{,}639$). &
-SNAP Amazon product graph, Books ratings (\ref{src:S15}). & Dataset article published 2015. Reviews span 1996--2014. \\
+SNAP Amazon product graph, Books ratings (\ref{src:S25}). & Dataset article published 2015. Reviews span 1996--2014. \\
 \addlinespace[5pt]
 \textbf{\textit{bitcoin}} & Trade \& Institutions & Cryptocurrency &
 OTC users and integer rating values. & User--\allowbreak rating--\allowbreak user incidences over the complete Bitcoin OTC history. &
 Rating timestamps. & Maximum daily ratings $r_{\max} = 319$, $y^* = 5.768$. & 2010-11-08 to 2016-01-25 ($n = 1{,}905$). &
-PyTorch Geometric BitcoinOTC (\ref{src:S16}). & Dataset article published 2016. Ratings span 2010--2016. \\
+PyTorch Geometric BitcoinOTC (\ref{src:S26}). & Dataset article published 2016. Ratings span 2010--2016. \\
 \addlinespace[5pt]
 \textbf{\textit{world}} & Trade \& Institutions & International Development &
 World Bank lending instruments and countries. & Instrument--\allowbreak country eligibility. &
 Project board-approval dates. & Maximum daily project approvals $r_{\max} = 12$, $y^* = 2.565$. & 2014-01-14 to 2024-12-20 ($n = 3{,}994$). &
-World Bank projects and country APIs (\ref{src:S17}). & Mutable APIs retrieved 29 September 2026. Approval-year cutoff 2024. \\
+World Bank projects and country APIs (\ref{src:S27}). & Mutable APIs retrieved 29 September 2026. Approval-year cutoff 2024. \\
 \addlinespace[5pt]
 \textbf{\textit{idling}} & Transportation \& Infrastructure & Mobility &
 Halifax drive-network nodes from the unsimplified OSM graph. & Street segments (OSM drive graph, undirected). &
 Vehicle-idling records. & Maximum daily idling records $r_{\max} = 732$, $y^* = 6.597$. & 2025-06-02 to 2025-09-02 ($n = 93$). &
-OpenStreetMap via OSMnx, query Halifax, Canada (\ref{src:S21}, \ref{src:S22}), and local idling CSVs (\ref{src:S29}). & Data preprint first posted 2024 and revised 2025. Observations are from 2025. OSMnx article published 2025. \\
+OpenStreetMap via OSMnx, query Halifax, Canada (\ref{src:S28}, \ref{src:S29}), and local idling CSVs (\ref{src:S30}). & Data preprint first posted 2024 and revised 2025. Observations are from 2025. OSMnx article published 2025. \\
 \addlinespace[5pt]
 \textbf{\textit{windmill}} & Transportation \& Infrastructure & Energy &
 Wind turbines. & Complete graph among turbines. &
 Raw-production on/off transitions (threshold $10^{-6}$). & Maximum daily turbine transitions $r_{\max} = 7$, $y^* = 2.079$. & Days 0--727 ($n = 728$). &
-PyTorch Geometric Temporal Windmill\allowbreak Output\allowbreak Large \citep{ref90}. & Loader article published 2021. Source supplies snapshot order rather than calendar dates. \\
+PyTorch Geometric Temporal Windmill\allowbreak Output\allowbreak Large (\ref{src:S16}). & Loader article published 2021. Source supplies snapshot order rather than calendar dates. \\
 \addlinespace[5pt]
 \textbf{\textit{metrla}} & Transportation \& Infrastructure & Traffic &
 METR-LA loop detectors. & Detector adjacency from METR-LA snapshots. &
 Onset of congestion (raw speed at or below the detector-wise 1st percentile). & Maximum daily congestion onsets $r_{\max} = 675$, $y^* = 6.516$. & 2012-03-01 to 2012-06-27 ($n = 119$). &
-PyTorch Geometric Temporal METRLA \citep{ref90} (\ref{src:S23}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2012. \\
+PyTorch Geometric Temporal METRLA (\ref{src:S16}) (\ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2012. \\
 \addlinespace[5pt]
 \textbf{\textit{pemsbay}} & Transportation \& Infrastructure & Traffic II &
 PEMS-BAY loop detectors. & Detector adjacency from PEMS-BAY snapshots. &
 Onset of congestion (raw speed at or below the detector-wise 1st percentile). & Maximum daily congestion onsets $r_{\max} = 634$, $y^* = 6.454$. & 2017-01-01 to 2017-06-29 ($n = 180$). &
-PyTorch Geometric Temporal PEMS-BAY \citep{ref90} (\ref{src:S23}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2017. \\
+PyTorch Geometric Temporal PEMS-BAY (\ref{src:S16}) (\ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2017. \\
 \addlinespace[5pt]
 \textbf{\textit{montevideo}} & Transportation \& Infrastructure & Ridership &
 Montevideo bus stops. & Stop adjacency from MontevideoBus snapshots. &
 Stop-hours with standardized inflow above the global 99th percentile. & Maximum daily exceedance stop-hours $r_{\max} = 256$, $y^* = 5.549$. & Days 0--29 ($n = 30$). &
-PyTorch Geometric Temporal MontevideoBus \citep{ref90} (\ref{src:S28}). & Data recorded in October 2020. Loader article published 2021. Dates represented as relative days. \\
+PyTorch Geometric Temporal MontevideoBus (\ref{src:S16}) (\ref{src:S32}). & Data recorded in October 2020. Loader article published 2021. Dates represented as relative days. \\
 \end{longtable}
 \par\smallskip
 \begin{minipage}{\linewidth}
 \footnotesize
-Each row represents one N3S, with observations aggregated to $r_t$ (Eq.~\eqref{eq:series}) and targets $r_{\max}$ and $y^* = \ln(1 + r_{\max})$ (Eq.~\eqref{eq:maximum}). Metrla, pemsbay, montevideo, windmill, and wiki provide complete daily series, including zero-event days. Chickenpox provides weekly county totals, summed and divided by 7, with one daily-average value per report date; the other 24 systems use daily event counts. The remaining 19 series include only days with recorded events. Windows follow native recording periods, expressed as dates or relative day indices; $n$ is the inclusive span in days, not necessarily the series length $L$. The 7 API systems (gwosc, river, seismic, rain, faers, federal, and world) also use fixed script query dates, with end cutoffs in the source notes. Durations were not standardized, and maxima remain conditional on their windows. Observation dates differ from source release or publication dates; source notes specify versions and relative-date conventions. Additional processing conventions are provided in the supplement (\hyperref[sec:si-note-processing]{Note~S2}). Citations S1--S31 refer to the SI sources (\nameref{sec:si-sources}).
+Each row represents one N3S, with observations aggregated to $r_t$ (Eq.~\eqref{eq:series}) and targets $r_{\max}$ and $y^* = \ln(1 + r_{\max})$ (Eq.~\eqref{eq:maximum}). Metrla, pemsbay, montevideo, windmill, and wiki provide complete daily series, including zero-event days. Chickenpox provides weekly county totals, summed and divided by 7, with one daily-average value per report date; the other 24 systems use daily event counts. The remaining 19 series include only days with recorded events. Windows follow native recording periods, expressed as dates or relative day indices; $n$ is the inclusive span in days, not necessarily the series length $L$. The 7 API systems (gwosc, river, seismic, rain, faers, federal, and world) also use fixed script query dates, with end cutoffs in the source notes. Durations were not standardized, and maxima remain conditional on their windows. Observation dates differ from source release or publication dates; source notes specify versions and relative-date conventions. Additional processing conventions are provided in the supplement (\hyperref[sec:si-note-processing]{Note~S2}). Citations S1--S32 refer to the SI sources (\nameref{sec:si-sources}).
 \end{minipage}
 \endgroup
 \end{landscape}
@@ -931,7 +923,7 @@ Spectral & 17. Normalized Laplacian 2nd Moment & Diffusion intensity & $\mathrm{
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Admission required global graph descriptors defined solely by topology, independent of embeddings, weights, external parameters, and arbitrary thresholds, exactly and deterministically computable at corpus scale, and non-trivially variable across systems. All returned values were finite. \dag~Diameter and radius use the largest connected component; degeneracy and $k$-core size use the full graph. Spectral moments use exact trace identities without eigendecomposition; the 4 complete bipartite substrates use closed-form invariants. Here $n = |V|$, $m = |E|$, $d_v$ is vertex degree, $\bar{d}$ its mean, $\mu_j = n^{-1} \sum_v (d_v - \bar{d})^j$, $g_1 = \mu_3 / \mu_2^{3/2}$, and $g_2 = \mu_4 / \mu_2^{2} - 3$. $\omega$ counts connected components, $\operatorname{ecc}(v)$ is eccentricity in hops, $k_s(v)$ is core number, $p_k$ is the fraction of nodes of degree $k$, $q_{kl}$ is the fraction of edges with unordered endpoint degrees $\{k, l\}$, and $N_{\triangle}$ and $N_{\wedge}$ count triangles and connected triples. $A$ is the adjacency matrix, $\hat{A} = D^{-1/2} A D^{-1/2}$ over non-isolated nodes, $\mathcal{L} = I - \hat{A}$, and $P = D^{-1} A$. Isolated nodes count toward $n$ but contribute 0 to $\mathrm{tr}(\mathcal{L}^k)$. Logarithms are natural; assortativity counts both edge orientations. Undefined assortativity and clustering are 0. Degree skewness and kurtosis are 0 for equal degrees or $n < 3$ and $n < 4$, respectively. References: \citep{ref49,ref50,ref51,ref52,ref61,ref62,ref63,ref64,ref79,ref112,ref114}.
+Admission required global graph descriptors defined solely by topology, independent of embeddings, weights, external parameters, and arbitrary thresholds, exactly and deterministically computable at corpus scale, and non-trivially variable across systems. All returned values were finite. \dag~Diameter and radius use the largest connected component; degeneracy and $k$-core size use the full graph. Spectral moments use exact trace identities without eigendecomposition; the 4 complete bipartite substrates use closed-form invariants. Here $n = |V|$, $m = |E|$, $d_v$ is vertex degree, $\bar{d}$ its mean, $\mu_j = n^{-1} \sum_v (d_v - \bar{d})^j$, $g_1 = \mu_3 / \mu_2^{3/2}$, and $g_2 = \mu_4 / \mu_2^{2} - 3$. $\omega$ counts connected components, $\operatorname{ecc}(v)$ is eccentricity in hops, $k_s(v)$ is core number, $p_k$ is the fraction of nodes of degree $k$, $q_{kl}$ is the fraction of edges with unordered endpoint degrees $\{k, l\}$, and $N_{\triangle}$ and $N_{\wedge}$ count triangles and connected triples. $A$ is the adjacency matrix, $\hat{A} = D^{-1/2} A D^{-1/2}$ over non-isolated nodes, $\mathcal{L} = I - \hat{A}$, and $P = D^{-1} A$. Isolated nodes count toward $n$ but contribute 0 to $\mathrm{tr}(\mathcal{L}^k)$. Logarithms are natural; assortativity counts both edge orientations. Undefined assortativity and clustering are 0. Degree skewness and kurtosis are 0 for equal degrees or $n < 3$ and $n < 4$, respectively. References: (\ref{src:S33}--\ref{src:S43}).
 \end{minipage}
 \end{table}
 
@@ -962,7 +954,7 @@ Asymmetry & 7. Count Skewness & Distributional asymmetry & $\frac{1}{L} \sum_{i=
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Admission required global series descriptors defined solely by the rate series, without external parameters or arbitrary thresholds, exactly and deterministically computable, and non-trivially variable across systems. All returned values were finite. For the chronologically ordered rate series $r_1, \ldots, r_L$ (Eq.~\eqref{eq:series}), $L = \lvert T \rvert$, $\bar{r}$ is the mean, $\tilde{r}_i = r_i - \bar{r}$, and $s$ is the sample standard deviation with denominator $L - 1$. Interval inclusion follows corpus definitions (Table~\ref{tab:si-corpus}); lag-1 dependence and trend index consecutive included observations, not calendar gaps. The Hurst exponent is a full-series, single-window rescaled-range estimate clipped to $[0, 1]$, with $R = \max_i Y_i - \min_i Y_i$ and cumulative sums $Y_i = \sum_{j \le i} \tilde{r}_j$. Trend is Pearson correlation with position $i$. CV, Fano factor, and normalized successive difference use denominator $\bar{r} + 10^{-10}$ and are 0 when $\bar{r} \le 0$. Lag-1 autocorrelation and trend are 0 for denominators $\le 10^{-10}$. Skewness is 0 when $L < 3$ or $s \le 10^{-10}$; Hurst is 0.5 when $L < 8$ or $R$ or $s$ is $\le 10^{-10}$. References: \citep{ref53,ref54,ref55,ref65,ref66,ref108,ref109,ref110,ref113}.
+Admission required global series descriptors defined solely by the rate series, without external parameters or arbitrary thresholds, exactly and deterministically computable, and non-trivially variable across systems. All returned values were finite. For the chronologically ordered rate series $r_1, \ldots, r_L$ (Eq.~\eqref{eq:series}), $L = \lvert T \rvert$, $\bar{r}$ is the mean, $\tilde{r}_i = r_i - \bar{r}$, and $s$ is the sample standard deviation with denominator $L - 1$. Interval inclusion follows corpus definitions (Table~\ref{tab:si-corpus}); lag-1 dependence and trend index consecutive included observations, not calendar gaps. The Hurst exponent is a full-series, single-window rescaled-range estimate clipped to $[0, 1]$, with $R = \max_i Y_i - \min_i Y_i$ and cumulative sums $Y_i = \sum_{j \le i} \tilde{r}_j$. Trend is Pearson correlation with position $i$. CV, Fano factor, and normalized successive difference use denominator $\bar{r} + 10^{-10}$ and are 0 when $\bar{r} \le 0$. Lag-1 autocorrelation and trend are 0 for denominators $\le 10^{-10}$. Skewness is 0 when $L < 3$ or $s \le 10^{-10}$; Hurst is 0.5 when $L < 8$ or $R$ or $s$ is $\le 10^{-10}$. References: (\ref{src:S44}--\ref{src:S52}).
 \end{minipage}
 \end{table}
 
@@ -1017,7 +1009,7 @@ Residual & Signatures vs.\ Invariants & Out-of-sample structural slack predicted
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Stress tests use 30 model-fitting seeds (42--71), paired one-to-one with 30 independent stochastic perturbation realizations or applied to a single deterministic realization. Grids contain 7 equally spaced values between the listed endpoints; scaling includes the identity $\gamma = 1$. Feature interventions act on raw coordinates before fold-wise standardization. Additive-noise standard deviation is $\epsilon\sigma_j$, where $\sigma_j$ is the sample standard deviation of coordinate $j$ across all 25 original systems. Subsetting retains $\lfloor (1 - \epsilon)\dim(v) \rfloor$ coordinates, with $\dim(x) = 21$ and $\dim(z) = 7$; noise, jitter draws, and subsets are shared across systems within a realization. Network and process interventions recompute the affected feature vector while retaining original maximum targets. Complete bipartite node removal uses exact closed-form invariants; rewiring and densification use deterministic approximations (\hyperref[sec:si-note-bipartite]{Note~S1}), with rewiring interpolated toward configuration-model estimates \citep{ref57}. Rewiring and densification leave the complete graphs gwosc, seismic, and windmill unchanged. Falsified corpora are generated once with seed 42 as corpus-level negative controls. ``Max'' denotes the most severe setting, not necessarily the largest parameter: severity is intensity $\epsilon$ for network, noise, jitter, and subset methods (retention $1 - \epsilon$), window $w$ for smoothing, $1 - \epsilon$ for bootstrapping, and $\lvert \ln \gamma \rvert$ for scaling exponent $\gamma$. Inference uses the 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains); metric aggregation, margins, and Holm-adjustment families are specified across test summaries (Tables~\ref{tab:si-perturb}--\ref{tab:si-ablation}).
+Stress tests use 30 model-fitting seeds (42--71), paired one-to-one with 30 independent stochastic perturbation realizations or applied to a single deterministic realization. Grids contain 7 equally spaced values between the listed endpoints; scaling includes the identity $\gamma = 1$. Feature interventions act on raw coordinates before fold-wise standardization. Additive-noise standard deviation is $\epsilon\sigma_j$, where $\sigma_j$ is the sample standard deviation of coordinate $j$ across all 25 original systems. Subsetting retains $\lfloor (1 - \epsilon)\dim(v) \rfloor$ coordinates, with $\dim(x) = 21$ and $\dim(z) = 7$; noise, jitter draws, and subsets are shared across systems within a realization. Network and process interventions recompute the affected feature vector while retaining original maximum targets. Complete bipartite node removal uses exact closed-form invariants; rewiring and densification use deterministic approximations (\hyperref[sec:si-note-bipartite]{Note~S1}), with rewiring interpolated toward configuration-model estimates (\ref{src:S53}). Rewiring and densification leave the complete graphs gwosc, seismic, and windmill unchanged. Falsified corpora are generated once with seed 42 as corpus-level negative controls. ``Max'' denotes the most severe setting, not necessarily the largest parameter: severity is intensity $\epsilon$ for network, noise, jitter, and subset methods (retention $1 - \epsilon$), window $w$ for smoothing, $1 - \epsilon$ for bootstrapping, and $\lvert \ln \gamma \rvert$ for scaling exponent $\gamma$. Inference uses the 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains); metric aggregation, margins, and Holm-adjustment families are specified across test summaries (Tables~\ref{tab:si-perturb}--\ref{tab:si-ablation}).
 \end{minipage}
 \end{table}
 
@@ -1053,38 +1045,60 @@ GPS timestamps in \textbf{gwosc} and \textbf{auger} were converted to UTC withou
 \phantomsection
 \label{sec:si-sources}
 \footnotesize
-\begin{enumerate}[label={[S\arabic*]},ref=S\arabic*,leftmargin=2.8em,itemsep=0.6em]
-\item \label{src:S1} Michele Vallisneri, Jonah Kanner, Roy Williams, Alan Weinstein, and Branson Stephens. \newblock The {LIGO Open Science Center}. \newblock \emph{Journal of Physics: Conference Series}, 610:\penalty0 012021, 2015. \newblock \doi{10.1088/1742-6596/610/1/012021}.
-\item \label{src:S2} {U.S. Geological Survey}. \newblock {USGS Water Data for the Nation}, 1994. \newblock URL \url{https://doi.org/10.5066/F7P55KJN}.
-\item \label{src:S3} {Pierre Auger Collaboration}. \newblock {Pierre Auger Observatory Open Data}, version 3. \newblock Zenodo, 2024. \newblock URL \url{https://doi.org/10.5281/zenodo.10488964}.
-\item \label{src:S4} {Albuquerque Seismological Laboratory/USGS}. \newblock {Global Seismograph Network (GSN - IRIS/USGS)}. \newblock International Federation of Digital Seismograph Networks, 1988. \newblock URL \url{https://doi.org/10.7914/SN/IU}.
-\item \label{src:S5} {U.S. Geological Survey}. \newblock {Advanced National Seismic System (ANSS) Comprehensive Catalog}, 2017. \newblock URL \url{https://doi.org/10.5066/F7MS3QZH}.
-\item \label{src:S6} {Meteostat}. \newblock {Meteostat} weather and climate database, 2026. \newblock URL \url{https://meteostat.net}. \newblock Accessed 1 September 2026.
-\item \label{src:S7} Randall~C. Cassada and Richard~L. Russell. \newblock The dauerlarva, a post-embryonic developmental variant of the nematode \emph{Caenorhabditis elegans}. \newblock \emph{Developmental Biology}, 46:\penalty0 326--342, 1975. \newblock \doi{10.1016/0012-1606(75)90109-8}.
-\item \label{src:S8} James~W. Golden and Donald~L. Riddle. \newblock The \emph{Caenorhabditis elegans} dauer larva: developmental effects of pheromone, food, and temperature. \newblock \emph{Developmental Biology}, 102:\penalty0 368--378, 1984. \newblock \doi{10.1016/0012-1606(84)90201-X}.
-\item \label{src:S9} Alfonso Allen-Perkins et~al. \newblock {CropPol}: a dynamic, open and global database on crop pollination. \newblock \emph{Ecology}, 103:\penalty0 e3614, 2022. \newblock \doi{10.1002/ecy.3614}.
-\item \label{src:S10} {UCI Machine Learning Repository}. \newblock {Hungarian Chickenpox Cases}, 2021. \newblock URL \url{https://doi.org/10.24432/C5103B}.
-\item \label{src:S11} {U.S. Food and Drug Administration}. \newblock {openFDA Drug Event API}, 2026. \newblock URL \url{https://open.fda.gov/apis/drug/event/}. \newblock Accessed 13 March 2026.
-\item \label{src:S12} John Guttag. \newblock {CHB-MIT Scalp EEG Database}, version 1.0.0. \newblock PhysioNet, 2010. \newblock URL \url{https://doi.org/10.13026/C2K01R}.
-\item \label{src:S13} {U.S. Department of the Treasury}. \newblock {USAspending API}, 2026. \newblock URL \url{https://api.usaspending.gov/}. \newblock Accessed 25 August 2026.
-\item \label{src:S14} Srijan Kumar, Xikun Zhang, and Jure Leskovec. \newblock Predicting dynamic embedding trajectory in temporal interaction networks. \newblock In \emph{Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, pages 1269--1278, 2019. \newblock \doi{10.1145/3292500.3330895}.
-\item \label{src:S15} Julian McAuley, Christopher Targett, Qinfeng Shi, and Anton van~den Hengel. \newblock Image-based recommendations on styles and substitutes. \newblock In \emph{Proceedings of the 38th International ACM SIGIR Conference on Research and Development in Information Retrieval}, pages 43--52, 2015. \newblock \doi{10.1145/2766462.2767755}.
-\item \label{src:S16} Srijan Kumar, Francesca Spezzano, Venkatramanan~S. Subrahmanian, and Christos Faloutsos. \newblock Edge weight prediction in weighted signed networks. \newblock In \emph{Proceedings of the IEEE 16th International Conference on Data Mining}, pages 221--230, 2016. \newblock \doi{10.1109/ICDM.2016.0033}.
-\item \label{src:S17} {World Bank}. \newblock {Projects \& Operations API} and {Country API}, 2026. \newblock URL \url{https://search.worldbank.org/api/v2/projects}. \newblock Country API at \url{https://api.worldbank.org/v2/country}. Accessed 29 September 2026.
-\item \label{src:S18} {UCI Machine Learning Repository}. \newblock {Wikipedia Math Essentials}, 2021. \newblock URL \url{https://doi.org/10.24432/C5V32F}.
-\item \label{src:S19} Ashwin Paranjape, Austin~R. Benson, and Jure Leskovec. \newblock Motifs in temporal networks. \newblock In \emph{Proceedings of the 10th ACM International Conference on Web Search and Data Mining}, pages 601--610, 2017. \newblock \doi{10.1145/3018661.3018731}.
-\item \label{src:S20} Pietro Panzarasa, Tore Opsahl, and Kathleen~M. Carley. \newblock Patterns and dynamics of users' behavior and interaction: network analysis of an online community. \newblock \emph{Journal of the American Society for Information Science and Technology}, 60:\penalty0 911--932, 2009. \newblock \doi{10.1002/asi.21015}.
-\item \label{src:S21} {OpenStreetMap contributors}. \newblock {OpenStreetMap}, 2025. \newblock URL \url{https://www.openstreetmap.org}. \newblock Accessed 10 November 2025.
-\item \label{src:S22} Geoff Boeing. \newblock Modeling and analyzing urban networks and amenities with {OSMnx}. \newblock \emph{Geographical Analysis}, 57:\penalty0 567--577, 2025. \newblock \doi{10.1111/gean.70009}.
-\item \label{src:S23} Yaguang Li, Rose Yu, Cyrus Shahabi, and Yan Liu. \newblock Diffusion convolutional recurrent neural network: data-driven traffic forecasting. \newblock In \emph{International Conference on Learning Representations}, 2018.
-\item \label{src:S24} Benjamin~P. Abbott et~al. \newblock {GWTC-1}: a gravitational-wave transient catalog of compact binary mergers observed by {LIGO} and {Virgo} during the first and second observing runs. \newblock \emph{Physical Review X}, 9:\penalty0 031040, 2019. \newblock \doi{10.1103/PhysRevX.9.031040}.
-\item \label{src:S25} Richard Abbott et~al. \newblock {GWTC-2}: compact binary coalescences observed by {LIGO} and {Virgo} during the first half of the third observing run. \newblock \emph{Physical Review X}, 11:\penalty0 021053, 2021. \newblock \doi{10.1103/PhysRevX.11.021053}.
-\item \label{src:S26} Richard Abbott et~al. \newblock {GWTC-2.1}: deep extended catalog of compact binary coalescences observed by {LIGO} and {Virgo} during the first half of the third observing run. \newblock \emph{Physical Review D}, 109:\penalty0 022001, 2024. \newblock \doi{10.1103/PhysRevD.109.022001}.
-\item \label{src:S27} Richard Abbott et~al. \newblock {GWTC-3}: compact binary coalescences observed by {LIGO} and {Virgo} during the second part of the third observing run. \newblock \emph{Physical Review X}, 13:\penalty0 041039, 2023. \newblock \doi{10.1103/PhysRevX.13.041039}.
-\item \label{src:S28} {Government of Uruguay}. \newblock {National Open Data Catalog}, 2026. \newblock URL \url{https://catalogodatos.gub.uy/}. \newblock Accessed 1 September 2026.
-\item \label{src:S29} Nicholas Kunz and H.~Oliver Gao. \newblock Global geolocated realtime data of interfleet urban transit bus idling. \newblock arXiv preprint, 2024. \newblock URL \url{https://doi.org/10.48550/arXiv.2403.03489}.
-\item \label{src:S30} {LIGO Scientific Collaboration, Virgo Collaboration, and KAGRA Collaboration}. \newblock {GWTC-4.0 Data Release Documentation}. \newblock Gravitational Wave Open Science Center, 2025. \newblock URL \url{https://doi.org/10.7935/aes8-px89}.
-\item \label{src:S31} Romina Rader et~al. \newblock Non-bee insects are important contributors to global crop pollination. \newblock \emph{Proceedings of the National Academy of Sciences}, 113:\penalty0 146--151, 2016. \newblock \doi{10.1073/pnas.1517092112}.
+\begin{enumerate}[label={S\arabic*.},ref=S\arabic*,leftmargin=2.8em,itemsep=0.6em]
+\item \label{src:S1} M.~Vallisneri, J.~Kanner, R.~Williams, A.~Weinstein, B.~Stephens, The {LIGO} Open Science Center. \emph{J. Phys. Conf. Ser.} \textbf{610}, 012021 (2015).
+\item \label{src:S2} B.~P. Abbott \emph{et~al.}, GWTC-1: A gravitational-wave transient catalog of compact binary mergers observed by LIGO and Virgo during the first and second observing runs. \emph{Phys. Rev. X} \textbf{9}, 031040 (2019).
+\item \label{src:S3} R.~Abbott \emph{et~al.}, GWTC-2: Compact binary coalescences observed by LIGO and Virgo during the first half of the third observing run. \emph{Phys. Rev. X} \textbf{11}, 021053 (2021).
+\item \label{src:S4} R.~Abbott \emph{et~al.}, GWTC-2.1: Deep extended catalog of compact binary coalescences observed by LIGO and Virgo during the first half of the third observing run. \emph{Phys. Rev. D} \textbf{109}, 022001 (2024).
+\item \label{src:S5} R.~Abbott \emph{et~al.}, GWTC-3: Compact binary coalescences observed by LIGO and Virgo during the second part of the third observing run. \emph{Phys. Rev. X} \textbf{13}, 041039 (2023).
+\item \label{src:S6} LIGO Scientific Collaboration, Virgo Collaboration, KAGRA Collaboration, GWTC-4.0 Data Release Documentation. Gravitational Wave Open Science Center. \url{https://doi.org/10.7935/aes8-px89}. Deposited 2025.
+\item \label{src:S7} U.S. Geological Survey, USGS Water Data for the Nation. \url{https://doi.org/10.5066/F7P55KJN}. Deposited 1994.
+\item \label{src:S8} Pierre Auger Collaboration, Pierre Auger Observatory Open Data, version 3. Zenodo. \url{https://doi.org/10.5281/zenodo.10488964}. Deposited 2024.
+\item \label{src:S9} Albuquerque Seismological Laboratory/USGS, Global Seismograph Network (GSN - IRIS/USGS). International Federation of Digital Seismograph Networks. \url{https://doi.org/10.7914/SN/IU}. Deposited 1988.
+\item \label{src:S10} U.S. Geological Survey, Advanced National Seismic System (ANSS) Comprehensive Catalog. \url{https://doi.org/10.5066/F7MS3QZH}. Deposited 2017.
+\item \label{src:S11} Meteostat, Meteostat weather and climate database (2026). \url{https://meteostat.net}. Accessed 1 September 2026.
+\item \label{src:S12} R.~C. Cassada, R.~L. Russell, The dauerlarva, a post-embryonic developmental variant of the nematode \emph{Caenorhabditis elegans}. \emph{Dev. Biol.} \textbf{46}, 326--342 (1975).
+\item \label{src:S13} J.~W. Golden, D.~L. Riddle, The \emph{Caenorhabditis elegans} dauer larva: Developmental effects of pheromone, food, and temperature. \emph{Dev. Biol.} \textbf{102}, 368--378 (1984).
+\item \label{src:S14} A.~Allen-Perkins \emph{et~al.}, CropPol: A dynamic, open and global database on crop pollination. \emph{Ecology} \textbf{103}, e3614 (2022).
+\item \label{src:S15} R.~Rader \emph{et~al.}, Non-bee insects are important contributors to global crop pollination. \emph{Proc. Natl. Acad. Sci. U.S.A.} \textbf{113}, 146--151 (2016).
+\item \label{src:S16} B.~Rozemberczki \emph{et~al.}, ``{PyTorch Geometric Temporal}: Spatiotemporal signal processing with neural machine learning models'' in \emph{Proceedings of the 30th ACM International Conference on Information and Knowledge Management} (2021), pp.~4564--4573.
+\item \label{src:S17} UCI Machine Learning Repository, Hungarian Chickenpox Cases. \url{https://doi.org/10.24432/C5103B}. Deposited 2021.
+\item \label{src:S18} U.S. Food and Drug Administration, openFDA Drug Event API (2026). \url{https://open.fda.gov/apis/drug/event/}. Accessed 13 March 2026.
+\item \label{src:S19} J.~Guttag, CHB-MIT Scalp EEG Database, version 1.0.0. PhysioNet. \url{https://doi.org/10.13026/C2K01R}. Deposited 2010.
+\item \label{src:S20} UCI Machine Learning Repository, Wikipedia Math Essentials. \url{https://doi.org/10.24432/C5V32F}. Deposited 2021.
+\item \label{src:S21} S.~Kumar, X.~Zhang, J.~Leskovec, ``Predicting dynamic embedding trajectory in temporal interaction networks'' in \emph{Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining} (2019), pp.~1269--1278.
+\item \label{src:S22} A.~Paranjape, A.~R. Benson, J.~Leskovec, ``Motifs in temporal networks'' in \emph{Proceedings of the 10th ACM International Conference on Web Search and Data Mining} (2017), pp.~601--610.
+\item \label{src:S23} P.~Panzarasa, T.~Opsahl, K.~M. Carley, Patterns and dynamics of users' behavior and interaction: Network analysis of an online community. \emph{J. Am. Soc. Inf. Sci. Technol.} \textbf{60}, 911--932 (2009).
+\item \label{src:S24} U.S. Department of the Treasury, USAspending API (2026). \url{https://api.usaspending.gov/}. Accessed 25 August 2026.
+\item \label{src:S25} J.~McAuley, C.~Targett, Q.~Shi, A.~van~den Hengel, ``Image-based recommendations on styles and substitutes'' in \emph{Proceedings of the 38th International ACM SIGIR Conference on Research and Development in Information Retrieval} (2015), pp.~43--52.
+\item \label{src:S26} S.~Kumar, F.~Spezzano, V.~S. Subrahmanian, C.~Faloutsos, ``Edge weight prediction in weighted signed networks'' in \emph{Proceedings of the IEEE 16th International Conference on Data Mining} (2016), pp.~221--230.
+\item \label{src:S27} World Bank, Projects \& Operations API and Country API (2026). \url{https://search.worldbank.org/api/v2/projects} and \url{https://api.worldbank.org/v2/country}. Accessed 29 September 2026.
+\item \label{src:S28} OpenStreetMap contributors, OpenStreetMap (2025). \url{https://www.openstreetmap.org}. Accessed 10 November 2025.
+\item \label{src:S29} G.~Boeing, Modeling and analyzing urban networks and amenities with OSMnx. \emph{Geogr. Anal.} \textbf{57}, 567--577 (2025).
+\item \label{src:S30} N.~Kunz, H.~O. Gao, Global geolocated realtime data of interfleet urban transit bus idling. \emph{arXiv} [Preprint] (2024). \url{https://doi.org/10.48550/arXiv.2403.03489} (Accessed 23 November 2026).
+\item \label{src:S31} Y.~Li, R.~Yu, C.~Shahabi, Y.~Liu, ``Diffusion convolutional recurrent neural network: Data-driven traffic forecasting'' in \emph{International Conference on Learning Representations} (2018).
+\item \label{src:S32} Government of Uruguay, National Open Data Catalog (2026). \url{https://catalogodatos.gub.uy/}. Accessed 1 September 2026.
+\item \label{src:S33} D.~J. Watts, S.~H. Strogatz, Collective dynamics of small-world networks. \emph{Nature} \textbf{393}, 440--442 (1998).
+\item \label{src:S34} M.~E.~J. Newman, Assortative mixing in networks. \emph{Phys. Rev. Lett.} \textbf{89}, 208701 (2002).
+\item \label{src:S35} S.~B. Seidman, Network structure and minimum degree. \emph{Soc. Networks} \textbf{5}, 269--287 (1983).
+\item \label{src:S36} D.~W. Matula, L.~L. Beck, Smallest-last ordering and clustering and graph coloring algorithms. \emph{J. ACM} \textbf{30}, 417--427 (1983).
+\item \label{src:S37} F.~R.~K. Chung, \emph{Spectral Graph Theory} (American Mathematical Society, 1997).
+\item \label{src:S38} E.~Estrada, D.~J. Higham, Network properties revealed through matrix functions. \emph{SIAM Rev.} \textbf{52}, 696--714 (2010).
+\item \label{src:S39} M.~Dehmer, A.~Mowshowitz, A history of graph entropy measures. \emph{Inf. Sci.} \textbf{181}, 57--78 (2011).
+\item \label{src:S40} S.~N. Dorogovtsev, J.~F.~F. Mendes, Evolution of networks. \emph{Adv. Phys.} \textbf{51}, 1079--1187 (2002).
+\item \label{src:S41} C.~E. Shannon, A mathematical theory of communication. \emph{Bell Syst. Tech. J.} \textbf{27}, 379--423 (1948).
+\item \label{src:S42} J.~D. Noh, H.~Rieger, Random walks on complex networks. \emph{Phys. Rev. Lett.} \textbf{92}, 118701 (2004).
+\item \label{src:S43} P.~Van~Mieghem, \emph{Graph Spectra for Complex Networks} (Cambridge University Press, 2010).
+\item \label{src:S44} H.~E. Hurst, Long-term storage capacity of reservoirs. \emph{Trans. Am. Soc. Civ. Eng.} \textbf{116}, 770--799 (1951).
+\item \label{src:S45} B.~B. Mandelbrot, J.~R. Wallis, Robustness of the rescaled range {R/S} in the measurement of noncyclic long run statistical dependence. \emph{Water Resour. Res.} \textbf{5}, 967--988 (1969).
+\item \label{src:S46} U.~Fano, Ionization yield of radiations. {II}. {The} fluctuations of the number of ions. \emph{Phys. Rev.} \textbf{72}, 26--29 (1947).
+\item \label{src:S47} B.~D. Fulcher, N.~S. Jones, Highly comparative feature-based time-series classification. \emph{IEEE Trans. Knowl. Data Eng.} \textbf{26}, 3026--3037 (2014).
+\item \label{src:S48} C.~H. Lubba \emph{et~al.}, catch22: Canonical time-series characteristics. \emph{Data Min. Knowl. Discov.} \textbf{33}, 1821--1852 (2019).
+\item \label{src:S49} C.-K. Peng \emph{et~al.}, Mosaic organization of {DNA} nucleotides. \emph{Phys. Rev. E} \textbf{49}, 1685--1689 (1994).
+\item \label{src:S50} K.~Hu, P.~{\relax Ch}. Ivanov, Z.~Chen, P.~Carpena, H.~E. Stanley, Effect of trends on detrended fluctuation analysis. \emph{Phys. Rev. E} \textbf{64}, 011114 (2001).
+\item \label{src:S51} K.-I. Goh, A.-L. Barabási, Burstiness and memory in complex systems. \emph{Europhys. Lett.} \textbf{81}, 48002 (2008).
+\item \label{src:S52} A.-L. Barabási, The origin of bursts and heavy tails in human dynamics. \emph{Nature} \textbf{435}, 207--211 (2005).
+\item \label{src:S53} M.~Molloy, B.~Reed, A critical point for random graphs with a given degree sequence. \emph{Random Struct. Algorithms} \textbf{6}, 161--180 (1995).
 \end{enumerate}
 
 \endgroup
