@@ -186,7 +186,7 @@ Expected operating rates are defining features of complex networks. Understandin
 
 In the previous examples, network capacity formed a ceiling that a dynamical process operated beneath \citep{ref06,ref15,ref35,ref122}. Network structure and dynamical processes shape metabolic scaling \citep{ref124,ref17,ref126,ref125}, urban activity \citep{ref18,ref121}, fluctuation scaling \citep{ref13,ref14,ref127}, traffic and mobility \citep{ref01,ref133,ref171,ref128,ref24,ref166,ref35}, and resilience \citep{ref15,ref16,ref129,ref130}. Scaling laws and dynamical models describe typical activity, but only hold within a narrow class of systems or when the underlying process is specified \citep{ref06,ref134,ref132,ref131}. By contrast, frontier analysis separates an attainable limit from realized activity without a mechanism \citep{ref103,ref19,ref20,ref21,ref169}, but compares systems with shared inputs and outputs \citep{ref170,ref23,ref185}. We contend that without shared dynamics or units, typical activity is best understood through the relationship between each network's capacity and how fully that capacity is utilized.
 
-We propose Structural Capacity Theory Frontier Anchored Rates (SCT-FAR) to estimate expected operating rates from this relationship. SCT-FAR builds on Structural Capacity Theory (SCT), where a Network Substrate Structured System (N3S) couples a fixed network substrate, an observable dynamical process, and a measurable maximum rate constrained by a common capacity frontier \citep{ref122}. We extend the estimation task from the maximum rate $r_{\max}$ to the expected rate $\bar{r} = M/L$, where $M$ is the total event count across $L$ observed intervals (Eq.~\eqref{eq:expected}). SCT-FAR posits that expected operating rates from any N3S are comparable when measured from the SCT supported capacity frontier.
+We propose Structural Capacity Theory Frontier Anchored Rates (SCT-FAR) to estimate expected operating rates from this relationship. SCT-FAR builds on Structural Capacity Theory (SCT), where a Network Substrate Structured System (N3S) couples a fixed network substrate, an observable dynamical process, and a measurable maximum rate constrained by a common capacity frontier \citep{ref122}. We extend the estimation task from the maximum rate $r_{\max}$ to the expected rate $\bar{r} = M/L$, where $M$ is the total event count across $L$ intervals (Eqs.~\eqref{eq:expected} and~\eqref{eq:totals}). SCT-FAR posits that expected operating rates from any N3S are comparable when measured from the SCT supported capacity frontier.
 
 We estimate expected operating rates as a log-additive distance beneath the capacity frontier \citep{ref19,ref21,ref23}. Extreme Value Theory (EVT) connects maxima to dispersion and the number of observations beneath them \citep{ref136,ref137,ref58,ref179,ref123}, while count-based Generalized Linear Models (GLMs) learn the remaining utilization \citep{ref138,ref177,ref178}. Each system's network substrate $G$ and dynamical process $S$ supply the frontier estimate $\widehat{y}^*$, the EVT statistic $e$, and 6 standardized utilization coordinates $u'$. The estimator $\ln \widehat{r} = \min\{\widehat{y}^* - e + g(u'),\, \widehat{y}^*\}$ (Eq.~\eqref{eq:far}) adjusts the frontier by the learned utilization beneath capacity to estimate the log-transformed expected operating rate $y = \ln(1 + \bar{r})$ (Eq.~\eqref{eq:expected}). The formulation is strictly empirical. It shifts the task from estimating the full scale of a network's operating rate to estimating how much of its capacity is utilized.
 
@@ -242,7 +242,7 @@ Anchoring also reduced the fitted association with edge count (Fig.~\ref{fig:att
 \centering
 \includegraphics[width=\linewidth]{fig3.pdf}
 \caption{
-    \textbf{Decomposition of the slack.} Out-of-sample Negative Binomial estimation under domain-level LOGO-CV across 25 systems, labeled by discipline and ordered by the estimated capacity frontier. Stacked bars exhibit the observed log-rate $y$ (black segment, bottom), the EVT statistic $e$ (light gray segment), the utilization slack $y_U$ (dark gray segment), and the SCT frontier estimate $\widehat{y}^*$ (blue segment, top). Markers exhibit estimated log-rates using SCT-FAR (SCT Frontier Anchor, green circles) and unanchored estimation (SCT Frontier Exclusion, red crosses). The expected operating rate $\bar{r} = M/L$ is the total count divided by the number of observed intervals. The SCT frontier is estimated from all 21 graph invariants and 7 process signatures, while the operating rate estimators use 3 graph invariants and 3 process signatures, excluding the Fano factor.
+    \textbf{Decomposition of the slack.} Out-of-sample Negative Binomial estimation under domain-level LOGO-CV across 25 systems, labeled by discipline and ordered by the estimated capacity frontier. Stacked bars exhibit the observed log-rate $y$ (black segment, bottom), the EVT statistic $e$ (light gray segment), the utilization slack $y_U$ (dark gray segment), and the SCT frontier estimate $\widehat{y}^*$ (blue segment, top). Markers exhibit estimated log-rates using SCT-FAR (SCT Frontier Anchor, green circles) and unanchored estimation (SCT Frontier Exclusion, red crosses). The expected operating rate $\bar{r} = M/L$ is the total count divided by the number of intervals. The SCT frontier is estimated from all 21 graph invariants and 7 process signatures, while the operating rate estimators use 3 graph invariants and 3 process signatures, excluding the Fano factor.
 }
 \label{fig:decomposition}
 \end{figure}
@@ -299,10 +299,10 @@ Capacity frontier anchoring is informative across time. SCT-FAR consistently out
 \label{sec:methods}
 
 \subsection*{N3S Definition}
-Within SCT, an N3S contains a fixed network substrate $G$, an observable dynamical process $S$, and a measurable maximum rate $r_{\max}$ \citep{ref122}. The network substrate contains finite elements with relational or attribution structure. The dynamical process is a time-indexed sequence of observed events or reconstructed events from published schedules. Each event is attributable or relates to one or more elements of the network substrate. A given measurement convention converts the sequence into a rate series. Membership requires records for all 3 components. Any rate series with a measurable maximum rate also has a measurable expected operating rate across the same observation window. Membership and operational recastings are identical to the companion study and fixed across all reported evaluations (\textit{SI Appendix}, Table~\ref{tab:si-corpus}).
+Within SCT, an N3S contains a fixed network substrate $G$, an observable dynamical process $S$, and a measurable maximum rate $r_{\max}$ \citep{ref122}. The network substrate contains finite elements with relational or attribution structure. The dynamical process is a time-indexed sequence of observed events or reconstructed events from published schedules. Each event is attributable or relates to one or more elements of the network substrate. A given measurement convention converts the sequence into a rate series. Membership requires records for all 3 components. Operational recastings are fixed across all reported evaluations. Systems without an identifiable substrate or with only aggregate observations lacking substrate attribution are excluded from analyses (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). Any rate series with a measurable maximum rate also has a measurable expected operating rate across the same observation window. Membership and operational recastings are identical to the companion study.
 
 \subsection*{Data and Corpus Composition}
-The corpus contained 25 systems across 5 broad domains: Earth \& Physical Sciences, Life Sciences \& Medicine, Technology \& Information, Trade \& Institutions, and Transportation \& Infrastructure. Each of the 5 broad domains contained 5 individual disciplines (\textit{SI Appendix}, Table~\ref{tab:si-corpus} and \hyperref[sec:si-note-processing]{Note~S1}). Network substrates ranged from 5 to 10,356,390 nodes and from 10 to 7,220,486,175 edges. Rate series contained 18 to 6,296 intervals and 39 to 474,884,565 total observations. Expected operating rates ranged from 0.89 to 649,636.89 observations per day and maximum rates from 3 to 1,323,743 observations per day (\textit{SI Appendix}, Table~\ref{tab:si-rates}). The ratio of expected to maximum rate ranged from 6.31\% to 83.45\%. Measurements shared no units prior to encoding. Each system contributed exactly one record containing its graph invariants $x$, process signatures $z$, series length $L$, total count $M$, and maximum rate $r_{\max}$.
+The corpus contained 25 systems across 5 broad domains: Earth \& Physical Sciences, Life Sciences \& Medicine, Technology \& Information, Trade \& Institutions, and Transportation \& Infrastructure. Each of the 5 broad domains contained 5 individual disciplines (\textit{SI Appendix}, Table~\ref{tab:si-corpus} and \hyperref[sec:si-note-processing]{Note~S1}). Network substrates ranged from 5 to 10,356,390 nodes and from 10 to 7,220,486,175 edges. Maximum rates ranged from 3 to 1,323,743 observations per day. Observation windows ranged from 30 to 8,014 days. Rate series contained 18 to 6,296 intervals and 39 to 474,884,565 total observations. Expected operating rates ranged from 0.89 to 649,636.89 observations per day (\textit{SI Appendix}, Table~\ref{tab:si-rates}). The ratio of expected to maximum rate ranged from 6.31\% to 83.45\%. Measurements shared no units prior to encoding. Each system contributed exactly one record containing its graph invariants $x$, process signatures $z$, series length $L$, total count $M$, and maximum rate $r_{\max}$.
 
 \subsection*{Network Substrate Construction}
 Network substrates were represented as static, unweighted, and undirected graphs. They were strictly held fixed across their observation windows. Nodes represented units. Edges represented native connections between nodes or constructed associations. Directed and weighted edges were converted to undirected and unweighted edges. Multi-edges and self-loops were removed. Isolated nodes were retained. Each network substrate was formally defined as a simple graph $G$:
@@ -312,8 +312,7 @@ Network substrates were represented as static, unweighted, and undirected graphs
     E \subseteq \binom{V}{2}
 \label{eq:graph}
 \end{equation}
-
-where $V$ and $E$ denote the node and edge sets, respectively. Interaction logs formed unions of observed pairs or complete bipartite graphs over documented entity types. There were 4 network substrates (college, email, mooc, overflow) defined as complete bipartite graphs $K_{m,n}$ by sizes $m$ and $n$. Each $G$ served as the fixed network substrate to which observations of the system's dynamical process were attributed.
+Let $\mathcal{O}$ denote the observations from which the dynamical process $S$ was constructed. An attribution map assigned each observation $o \in \mathcal{O}$ a nonempty set $a(o) \subseteq V \cup E$, where $V$ and $E$ denote the node and edge sets, respectively. Interaction logs formed unions of observed pairs or complete bipartite graphs over documented entity types. There were 4 network substrates (college, email, mooc, overflow) defined as complete bipartite graphs $K_{m,n}$ by sizes $m$ and $n$. Each $G$ served as the fixed network substrate to which observations of the system's dynamical process were attributed.
 
 \subsection*{Dynamical Process Construction}
 Dynamical processes were constructed from empirical observations. For continuous records, measurements were discretized using system-specific thresholds (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). Event counts were aggregated into uniform daily intervals using UTC timestamps or consecutive 24-hour periods. Note the exception of 1 system (celegans) where developmental transitions were reconstructed from published timings using a 30-day dauer duration. Each dynamical process was formally defined as a chronologically ordered discrete daily rate series $S$:
@@ -326,26 +325,31 @@ Dynamical processes were constructed from empirical observations. For continuous
     \label{eq:series}
 \end{equation}
 
-where $n_{t}$ is the event count in interval $t$ and $T$ is the chronologically ordered set of intervals. The number of included intervals was $L = \lvert T \rvert$. Source conventions determined interval inclusion. For 19 systems, $T$ contained only days with at least one recorded event. There were 5 systems (metrla, pemsbay, montevideo, windmill, and wiki) that supplied regular snapshots aggregated into consecutive daily intervals, including zero-event days, and 1 system (chickenpox) that computed a daily-average rate at each weekly report date. Each $S$ served as the realization of the system's dynamical process across its observation window.
+where $n_{t}$ is the event count in interval $t$ and $T$ is the chronologically ordered set of intervals. The number of included intervals was $L = \lvert T \rvert$, with series mean $\bar{r} = L^{-1}\sum_{t \in T} r_t$. Source conventions determined interval inclusion. For 19 systems, $T$ contained only days with at least one recorded event. There were 5 systems (metrla, pemsbay, montevideo, windmill, and wiki) that supplied regular snapshots aggregated into consecutive daily intervals, including zero-event days, and 1 system (chickenpox) that computed a daily-average rate at each weekly report date. Each $S$ served as the realization of the system's dynamical process across its observation window.
 
-\subsection*{Expected and Maximum Rate Targets}
-The estimation target for each system was the log-transformed expected operating rate across its observation window. The frontier target was the log-transformed maximum rate realized across the same window, as in the companion study. The log-transformation compressed the range of rates. For each rate series $S$ on interval set $T$ (Eq.~\eqref{eq:series}), the expected operating rate $\bar{r}$ and log-transformed expected rate target $y$ are formally defined as:
-\begin{equation}
-    y \;=\; \ln\!\left(1 + \bar{r}\right),
-    \qquad
-    \bar{r} \;=\; \frac{M}{L} \;=\; \frac{1}{L}\sum_{t \in T} r_t,
-    \qquad
-    M \;=\; \sum_{t \in T} n_t
-\label{eq:expected}
-\end{equation}
-The maximum rate $r_{\max}$ and log-transformed maximum rate target $y^*$ are formally defined as:
+\subsection*{Maximum and Expected Rate Targets}
+The frontier target for each system was the log-transformed maximum rate realized across its observation window, as in the companion study. The estimation target was the log-transformed expected operating rate across the same window. The log-transformation compressed the range of rates. For each rate series $S$ on interval set $T$ (Eq.~\eqref{eq:series}), the maximum rate $r_{\max}$ and log-transformed maximum rate target $y^*$ are formally defined as:
 \begin{equation}
     y^{*} \;=\; \ln\!\left(1 + r_{\max}\right),
     \qquad
     r_{\max} \;=\; \max_{t \in T} r_t
 \label{eq:maximum}
 \end{equation}
-Maxima can grow with observation window length \citep{ref58,ref59,ref60}, whereas expected rates are averages across it. Observation windows varied across sources and were held at their recorded durations. Expected rates were conditional on interval inclusion. For the 19 systems whose intervals contained only days with recorded events, $\bar{r}$ was therefore the expected rate of an active day. All targets remained conditional on their recorded observation windows (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). Each $y$ served as the target estimated by SCT-FAR, and each $y^*$ as the target bounded by the capacity frontier.
+The expected operating rate $\bar{r}$ and log-transformed expected rate target $y$ are formally defined as:
+\begin{equation}
+    y \;=\; \ln\!\left(1 + \bar{r}\right),
+    \qquad
+    \bar{r} \;=\; \frac{M}{L} \;=\; \frac{1}{L}\sum_{t \in T} r_t
+\label{eq:expected}
+\end{equation}
+where the total count $M$ and the number of included intervals $L$ are:
+\begin{equation}
+    M \;=\; \sum_{t \in T} n_t,
+    \qquad
+    L \;=\; \lvert T \rvert
+\label{eq:totals}
+\end{equation}
+Maxima can grow with observation window length \citep{ref58,ref59,ref60}. Observation windows varied across sources and were held at their recorded durations. Expected rates were averages across the observation window and conditioned on interval inclusion. For the 19 systems whose intervals contained only days with recorded events, $\bar{r}$ was the expected rate of an active day. All targets remained conditional on their recorded observation windows (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). Each $y^*$ served as the target bounded by the capacity frontier, and each $y$ as the target estimated by SCT-FAR.
 
 \subsection*{Encoding and Standardization}
 \label{sec:encoding}
@@ -368,7 +372,7 @@ The utilization vector contained 6 coordinates drawn from $x$ and $z$. The mappi
 \label{eq:utilization}
 \end{equation}
 
-where $x_{u,1}$, $x_{u,2}$, and $x_{u,3}$ are the number of edges, degree entropy, and random walk 3rd moment drawn from $x$, and $z_{u,1}$, $z_{u,2}$, and $z_{u,3}$ are the normalized successive difference, coefficient of variation, and trend coefficient drawn from $z$ (\textit{SI Appendix}, Tables~\ref{tab:si-features}--\ref{tab:si-signatures}). The Fano factor was excluded, such that no utilization coordinate retained count scale. The utilization coordinates were fixed across all reported evaluations.
+where $x_{u,1} = x_2$, $x_{u,2} = x_{11}$, and $x_{u,3} = x_{19}$ are the number of edges, degree entropy, and random walk 3rd moment, and $z_{u,1} = z_5$, $z_{u,2} = z_3$, and $z_{u,3} = z_6$ are the normalized successive difference, coefficient of variation, and trend coefficient (\textit{SI Appendix}, Tables~\ref{tab:si-features}--\ref{tab:si-signatures}). The Fano factor was excluded, such that no utilization coordinate retained count scale. The utilization coordinates were fixed across all reported evaluations.
 
 Coordinates $v$ of $x$, $z$, and $u$ were replaced by their signed logarithm $\operatorname{sgn}(v)\ln(1 + \lvert v \rvert)$, centered by in-sample means, and scaled by in-sample population standard deviations, with 0 standard deviations replaced by 1. The standardized vectors are formally defined as:
 \begin{equation}
@@ -379,9 +383,11 @@ Coordinates $v$ of $x$, $z$, and $u$ were replaced by their signed logarithm $\o
     u' \;=\; \frac{u - \mu_u}{\sigma_u}
 \label{eq:standardize}
 \end{equation}
-Means and scales were fit strictly in-sample. The signed logarithm was applied coordinate-wise. It differed from the companion study, which standardized untransformed coordinates.
+Means and scales were fit strictly in-sample. The signed logarithm was applied coordinate-wise. It differed from the companion study, which standardized untransformed coordinates. Because $u$ shared the transformation and training set of $x$ and $z$, $u'$ was the corresponding subvector of $x'$ and $z'$.
 
-\subsection*{Frontier Estimation}
+All features met the admission criteria: classical, deterministic, global to the network or series, free of arbitrary thresholds, without external parameters, and finite.
+
+\subsection*{Frontier Learning}
 \phantomsection
 \label{sec:frontier}
 The capacity frontier was estimated through the two-stage log-additive formulation of SCT \citep{ref122}. The structural stage (stage 1) was $f_C(x')$, and the process stage (stage 2) was $f_R(z')$. The estimated frontier value $\widehat{y}^*$ is formally defined as:
@@ -799,7 +805,7 @@ Transportation \& Infrastructure & \textit{windmill} & 728 & 648 & 0.89 & 7 & 12
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Each row is 1 of 25 systems, grouped into 5 broad domains with 5 disciplines each and ordered by expected rate within each domain. $L$ is the number of included intervals in the rate series (Eq.~\eqref{eq:series}) and $M$ the total count across them, rounded to the nearest integer. The expected operating rate is $\bar{r} = M/L$ with $y = \ln(1 + \bar{r})$ (Eq.~\eqref{eq:expected}), and the maximum rate is $r_{\max}$ with $y^{*} = \ln(1 + r_{\max})$ (Eq.~\eqref{eq:maximum}). Rates are observations per day. $y$ is the target estimated by SCT-FAR and $y^{*}$ the target bounded by the capacity frontier. Series definitions, observation windows, and sources are specified in the corpus records (Table~\ref{tab:si-corpus}). Descriptive summaries only.
+Each row is 1 of 25 systems, grouped into 5 broad domains with 5 disciplines each and ordered by expected rate within each domain. $L$ is the number of included intervals in the rate series and $M$ the total count across them (Eq.~\eqref{eq:totals}), rounded to the nearest integer. The expected operating rate is $\bar{r} = M/L$ with $y = \ln(1 + \bar{r})$ (Eq.~\eqref{eq:expected}), and the maximum rate is $r_{\max}$ with $y^{*} = \ln(1 + r_{\max})$ (Eq.~\eqref{eq:maximum}). Rates are observations per day. $y$ is the target estimated by SCT-FAR and $y^{*}$ the target bounded by the capacity frontier. Series definitions, observation windows, and sources are specified in the corpus records (Table~\ref{tab:si-corpus}). Descriptive summaries only.
 \end{minipage}
 \end{table}
 
