@@ -313,7 +313,7 @@ For continuous records, measurements were discretized using system-specific thre
     \label{eq:series}
 \end{equation}
 
-where $n_{t}$ is the event count in interval $t$ and $T$ is the chronologically ordered set of intervals. The number of included intervals was $L = \lvert T \rvert$, with series mean $\bar{r} = L^{-1}\sum_{t \in T} r_t$. Source conventions determined interval inclusion. For 19 systems, $T$ contained only days with at least one recorded event. There were 5 systems that supplied regular snapshots aggregated into consecutive daily intervals, including zero-event days (metrla, pemsbay, montevideo, windmill, and wiki) and 1 system (chickenpox) that computed a daily-average rate at each weekly report date. Each $S$ served as the realization of the system's dynamical process across its observation window.
+where $n_{t}$ is the event count in interval $t$ and $T$ is the chronologically ordered set of intervals. The number of included intervals was $L = \lvert T \rvert$, with series mean $\bar{r} = L^{-1}\sum_{t \in T} r_t$. Source conventions determined interval inclusion. For 19 systems, $T$ contained only days with at least one recorded event. There were 5 systems (metrla, pemsbay, montevideo, windmill, and wiki) that supplied regular snapshots aggregated into consecutive daily intervals, including zero-event days, and 1 system (chickenpox) that computed a daily-average rate at each weekly report date. Each $S$ served as the realization of the system's dynamical process across its observation window.
 
 \subsection*{Maximum Rate Target}
 The target value for each system was the log-transformed maximum rate realized across its observation window. The log-transformation compressed the range of maxima. For each rate series $S$ on interval set $T$ (Eq.~\eqref{eq:series}), the maximum rate $r_{\max}$ and log-transformed maximum rate target $y^*$ are formally defined as:
@@ -323,7 +323,7 @@ The target value for each system was the log-transformed maximum rate realized a
     r_{\max} \;=\; \max_{t \in T} r_t
 \label{eq:maximum}
 \end{equation}
-Maxima can grow with observation window length \citep{ref58,ref59,ref60}. Observation windows varied across sources and were held at their recorded durations. All frontiers remained conditional on their recorded observational windows (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). Each $y^*$ served as the target bounded by the capacity frontier across its observation window.
+Maxima can grow with observation window length \citep{ref58,ref59,ref60}. Observation windows varied across sources and were held at their recorded durations. All frontiers remained conditional on their recorded observation windows (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). Each $y^*$ served as the target bounded by the capacity frontier across its observation window.
 
 \subsection*{Encoding and Standardization}
 \label{sec:encoding}
@@ -395,7 +395,7 @@ Frontier consensus was measured using the Consensus Index (CI). CI is the geomet
 \Big]^{1/3} \in [0, 1]
 \label{eq:ci}
 \end{equation}
-$\rho_s$ used average ranks for ties and was set to 0 when either vector was constant, yielding $\rho_s^{+} = 0.5$. RBO evaluated descending rankings with persistence $p_{\mathrm{RBO}} = 0.9$. Ties were resolved by ascending input index. RBO used tail extrapolation from agreement at the last evaluated depth. $\mathrm{dCor}$ used the biased V-statistic sample estimator with Euclidean-distance exponent 1 and 0 for a constant vector. All CI components were clipped $[0, 1]$ against floating-point imprecision. CI measured estimation-observation consensus between predicted values $\widehat{y}^*$ and observed targets $y^*$ as well as pairwise model consensus between predicted values $\widehat{y}^*_i$ and $\widehat{y}^*_j$ from distinct estimators $i \neq j$. Note that CI = 1 under perfect frontier consensus, which requires that all 3 components be in perfect agreement ($\rho_s^{+} = \mathrm{RBO} = \mathrm{dCor} = 1$).
+$\rho_s$ used average ranks for ties and was set to 0 when either vector was constant, yielding $\rho_s^{+} = 0.5$. RBO evaluated descending rankings with persistence $p_{\mathrm{RBO}} = 0.9$. Ties were resolved by ascending input index. RBO used tail extrapolation from agreement at the last evaluated depth. $\mathrm{dCor}$ used the biased V-statistic sample estimator with Euclidean-distance exponent 1 and 0 for a constant vector. All CI components were clipped to $[0, 1]$ against floating-point imprecision. CI measured estimation-observation consensus between predicted values $\widehat{y}^*$ and observed targets $y^*$ as well as pairwise model consensus between predicted values $\widehat{y}^*_i$ and $\widehat{y}^*_j$ from distinct estimators $i \neq j$. Note that CI = 1 under perfect frontier consensus, which requires that all 3 components be in perfect agreement ($\rho_s^{+} = \mathrm{RBO} = \mathrm{dCor} = 1$).
 
 EI and CI serve as paired metrics designed to measure complementary aspects of frontier performance. EI measures boundary containment and envelope tightness by penalizing violations and excessive slack. CI measures system-specific fidelity by measuring monotonic ordering, top-capacity overlap, and statistical dependence. Critically, neither metric is sufficient in isolation. An arbitrarily high and uninformative constant frontier above all observations can achieve a noteworthy EI despite its slack, yet degrades consensus. Conversely, an uncalibrated ranking can achieve high CI while failing to bound the data. A valid capacity frontier must simultaneously demonstrate containment and fidelity.
 
@@ -563,12 +563,12 @@ Cassada \& Russell (\ref{src:S12}) and Golden \& Riddle (\ref{src:S13}). & Timin
     >{\raggedright\arraybackslash}p{\dimexpr.08\linewidth-2\tabcolsep\relax}
     >{\raggedright\arraybackslash}p{\dimexpr.105\linewidth-2\tabcolsep\relax}
     >{\raggedright\arraybackslash}p{\dimexpr.135\linewidth-2\tabcolsep\relax}@{}}
-\multicolumn{10}{@{}l@{}}{\textbf{Table~\ref{tab:si-corpus}.} Corpus composition and provenance \textit{(continued).}}\\[4pt]
+\multicolumn{10}{@{}l@{}}{\textbf{Table~\ref{tab:si-corpus}.} Corpus composition, definitions, sources, and date provenance \textit{(continued).}}\\[4pt]
 \toprule
 \textbf{System} & \textbf{Domain} & \textbf{Discipline} & \textbf{Nodes} & \textbf{Edges} & \textbf{Event} & \textbf{Target} & \textbf{Time (Days)} & \textbf{Source} & \textbf{Notes} \\
 \midrule
 \endfirsthead
-\multicolumn{10}{@{}l@{}}{\textbf{Table~\ref{tab:si-corpus}.} Corpus composition and provenance \textit{(continued).}}\\[4pt]
+\multicolumn{10}{@{}l@{}}{\textbf{Table~\ref{tab:si-corpus}.} Corpus composition, definitions, sources, and date provenance \textit{(continued).}}\\[4pt]
 \toprule
 \textbf{System} & \textbf{Domain} & \textbf{Discipline} & \textbf{Nodes} & \textbf{Edges} & \textbf{Event} & \textbf{Target} & \textbf{Time (Days)} & \textbf{Source} & \textbf{Notes} \\
 \midrule
@@ -581,7 +581,7 @@ Cassada \& Russell (\ref{src:S12}) and Golden \& Riddle (\ref{src:S13}). & Timin
 \textbf{\textit{crop}} & Life Sciences \& Medicine & Ecology &
 Crops and pollinator taxa. & Observed crop--pollinator interactions. &
 Daily flower-visitor census visits from primary study records. & Maximum daily census visits $r_{\max} = 1{,}266$, $y^* = 7.144$. & 2004-05-07 to 2012-05-29 ($n = 2{,}945$). &
-CropPol repository (Rader et al. primary census records) (\ref{src:S14}, \ref{src:S15}). & Database article published 2022. Observations span 2004--2012. \\
+CropPol repository, Rader et al. primary census records (\ref{src:S14}, \ref{src:S15}). & Database article published 2022. Observations span 2004--2012. \\
 \addlinespace[5pt]
 \textbf{\textit{chickenpox}} & Life Sciences \& Medicine & Epidemiology &
 Hungarian counties. & County adjacency from the Chickenpox dataset. &
@@ -661,17 +661,17 @@ PyTorch Geometric Temporal Windmill\allowbreak Output\allowbreak Large (\ref{src
 \textbf{\textit{metrla}} & Transportation \& Infrastructure & Traffic &
 METR-LA loop detectors. & Detector adjacency from METR-LA snapshots. &
 Onset of congestion (raw speed at or below the detector-wise 1st percentile). & Maximum daily congestion onsets $r_{\max} = 675$, $y^* = 6.516$. & 2012-03-01 to 2012-06-27 ($n = 119$). &
-PyTorch Geometric Temporal METRLA (\ref{src:S16}) (\ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2012. \\
+PyTorch Geometric Temporal METR-LA (\ref{src:S16}, \ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2012. \\
 \addlinespace[5pt]
 \textbf{\textit{pemsbay}} & Transportation \& Infrastructure & Traffic II &
 PEMS-BAY loop detectors. & Detector adjacency from PEMS-BAY snapshots. &
 Onset of congestion (raw speed at or below the detector-wise 1st percentile). & Maximum daily congestion onsets $r_{\max} = 634$, $y^* = 6.454$. & 2017-01-01 to 2017-06-29 ($n = 180$). &
-PyTorch Geometric Temporal PEMS-BAY (\ref{src:S16}) (\ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2017. \\
+PyTorch Geometric Temporal PEMS-BAY (\ref{src:S16}, \ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2017. \\
 \addlinespace[5pt]
 \textbf{\textit{montevideo}} & Transportation \& Infrastructure & Ridership &
 Montevideo bus stops. & Stop adjacency from MontevideoBus snapshots. &
 Stop-hours with standardized inflow above the global 99th percentile. & Maximum daily exceedance stop-hours $r_{\max} = 256$, $y^* = 5.549$. & Days 0--29 ($n = 30$). &
-PyTorch Geometric Temporal MontevideoBus (\ref{src:S16}) (\ref{src:S32}). & Data recorded in October 2020. Loader article published 2021. Dates represented as relative days. \\
+PyTorch Geometric Temporal MontevideoBus (\ref{src:S16}, \ref{src:S32}). & Data recorded in October 2020. Loader article published 2021. Dates represented as relative days. \\
 \end{longtable}
 \par\smallskip
 \begin{minipage}{\linewidth}
@@ -893,8 +893,8 @@ Each retrained domain-level LOGO-CV contrast uses 45 paired estimator-by-domain 
 \toprule
 \textbf{Category} & \textbf{Invariant} & \textbf{Definition} & \textbf{Expression} & \textbf{Complexity} \\
 \midrule
-Simple & 1. Number of Nodes & Number of nodes\newline & $n = |V|$ & $O(1)$ \\
- & 2. Number of Edges & Number of edges\newline & $m = |E|$ & $O(1)$ \\
+Simple & 1. Number of Nodes & Number of nodes & $n = \lvert V \rvert$ & $O(1)$ \\
+ & 2. Number of Edges & Number of edges & $m = \lvert E \rvert$ & $O(1)$ \\
  & 3. Articulation Points & Vertices whose removal splits $G$ & $\lvert \{ v : \omega(G - v) > \omega(G) \} \rvert$ & $O(n+m)$ \\
  & 4. Bridges & Edges whose removal splits $G$ & $\lvert \{ uv : \omega(G - uv) > \omega(G) \} \rvert$ & $O(n+m)$ \\
 \addlinespace
@@ -923,7 +923,7 @@ Spectral & 17. Normalized Laplacian 2nd Moment & Diffusion intensity & $\mathrm{
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Admission required global graph descriptors defined solely by topology, independent of embeddings, weights, external parameters, and arbitrary thresholds, exactly and deterministically computable at corpus scale, and non-trivially variable across systems. All returned values were finite. \dag~Diameter and radius use the largest connected component; degeneracy and $k$-core size use the full graph. Spectral moments use exact trace identities without eigendecomposition; the 4 complete bipartite substrates use closed-form invariants. Here $n = |V|$, $m = |E|$, $d_v$ is vertex degree, $\bar{d}$ its mean, $\mu_j = n^{-1} \sum_v (d_v - \bar{d})^j$, $g_1 = \mu_3 / \mu_2^{3/2}$, and $g_2 = \mu_4 / \mu_2^{2} - 3$. $\omega$ counts connected components, $\operatorname{ecc}(v)$ is eccentricity in hops, $k_s(v)$ is core number, $p_k$ is the fraction of nodes of degree $k$, $q_{kl}$ is the fraction of edges with unordered endpoint degrees $\{k, l\}$, and $N_{\triangle}$ and $N_{\wedge}$ count triangles and connected triples. $A$ is the adjacency matrix, $\hat{A} = D^{-1/2} A D^{-1/2}$ over non-isolated nodes, $\mathcal{L} = I - \hat{A}$, and $P = D^{-1} A$. Isolated nodes count toward $n$ but contribute 0 to $\mathrm{tr}(\mathcal{L}^k)$. Logarithms are natural; assortativity counts both edge orientations. Undefined assortativity and clustering are 0. Degree skewness and kurtosis are 0 for equal degrees or $n < 3$ and $n < 4$, respectively. References: (\ref{src:S33}--\ref{src:S43}).
+Admission required global graph descriptors defined solely by topology, independent of embeddings, weights, external parameters, and arbitrary thresholds, exactly and deterministically computable at corpus scale, and non-trivially variable across systems. All returned values were finite. \dag~Diameter and radius use the largest connected component; degeneracy and $k$-core size use the full graph. Spectral moments use exact trace identities without eigendecomposition; the 4 complete bipartite substrates use closed-form invariants. Here $n = \lvert V \rvert$, $m = \lvert E \rvert$, $d_v$ is vertex degree, $\bar{d}$ its mean, $\mu_j = n^{-1} \sum_v (d_v - \bar{d})^j$, $g_1 = \mu_3 / \mu_2^{3/2}$, and $g_2 = \mu_4 / \mu_2^{2} - 3$. $\omega$ counts connected components, $\operatorname{ecc}(v)$ is eccentricity in hops, $k_s(v)$ is core number, $p_k$ is the fraction of nodes of degree $k$, $q_{kl}$ is the fraction of edges with unordered endpoint degrees $\{k, l\}$, and $N_{\triangle}$ and $N_{\wedge}$ count triangles and connected triples. $A$ is the adjacency matrix, $\hat{A} = D^{-1/2} A D^{-1/2}$ over non-isolated nodes, $\mathcal{L} = I - \hat{A}$, and $P = D^{-1} A$. Isolated nodes count toward $n$ but contribute 0 to $\mathrm{tr}(\mathcal{L}^k)$. Logarithms are natural; assortativity counts both edge orientations. Undefined assortativity and clustering are 0. Degree skewness and kurtosis are 0 for equal degrees or $n < 3$ and $n < 4$, respectively. References: (\ref{src:S33}--\ref{src:S43}).
 \end{minipage}
 \end{table}
 
@@ -954,7 +954,7 @@ Asymmetry & 7. Count Skewness & Distributional asymmetry & $\frac{1}{L} \sum_{i=
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Admission required global series descriptors defined solely by the rate series, without external parameters or arbitrary thresholds, exactly and deterministically computable, and non-trivially variable across systems. All returned values were finite. For the chronologically ordered rate series $r_1, \ldots, r_L$ (Eq.~\eqref{eq:series}), $L = \lvert T \rvert$, $\bar{r}$ is the mean, $\tilde{r}_i = r_i - \bar{r}$, and $s$ is the sample standard deviation with denominator $L - 1$. Interval inclusion follows corpus definitions (Table~\ref{tab:si-corpus}); lag-1 dependence and trend index consecutive included observations, not calendar gaps. The Hurst exponent is a full-series, single-window rescaled-range estimate clipped to $[0, 1]$, with $R = \max_i Y_i - \min_i Y_i$ and cumulative sums $Y_i = \sum_{j \le i} \tilde{r}_j$. Trend is Pearson correlation with position $i$. CV, Fano factor, and normalized successive difference use denominator $\bar{r} + 10^{-10}$ and are 0 when $\bar{r} \le 0$. Lag-1 autocorrelation and trend are 0 for denominators $\le 10^{-10}$. Skewness is 0 when $L < 3$ or $s \le 10^{-10}$; Hurst is 0.5 when $L < 8$ or $R$ or $s$ is $\le 10^{-10}$. References: (\ref{src:S44}--\ref{src:S52}).
+Admission required global series descriptors defined solely by the rate series, without external parameters or arbitrary thresholds, exactly and deterministically computable, and non-trivially variable across systems. All returned values were finite. For the chronologically ordered rate series $r_1, \ldots, r_L$ (Eq.~\eqref{eq:series}), $L = \lvert T \rvert$, $\bar{r}$ is the mean, $\tilde{r}_i = r_i - \bar{r}$, and $s$ is the sample standard deviation with denominator $L - 1$. Interval inclusion follows corpus definitions (Table~\ref{tab:si-corpus}); lag-1 dependence and trend index consecutive included observations, not calendar gaps. The Hurst exponent is a full-series, single-window rescaled-range estimate clipped to $[0, 1]$, with $R = \max_i Y_i - \min_i Y_i$ and cumulative sums $Y_i = \sum_{j \le i} \tilde{r}_j$. Trend is Pearson correlation with position $i$. Coefficient of variation, Fano factor, and normalized successive difference use denominator $\bar{r} + 10^{-10}$ and are 0 when $\bar{r} \le 0$. Lag-1 autocorrelation and trend are 0 for denominators $\le 10^{-10}$. Skewness is 0 when $L < 3$ or $s \le 10^{-10}$; Hurst is 0.5 when $L < 8$ or $R$ or $s$ is $\le 10^{-10}$. References: (\ref{src:S44}--\ref{src:S52}).
 \end{minipage}
 \end{table}
 
@@ -1075,7 +1075,7 @@ GPS timestamps in \textbf{gwosc} and \textbf{auger} were converted to UTC withou
 \item \label{src:S27} World Bank, Projects \& Operations API and Country API (2026). \url{https://search.worldbank.org/api/v2/projects} and \url{https://api.worldbank.org/v2/country}. Accessed 29 September 2026.
 \item \label{src:S28} OpenStreetMap contributors, OpenStreetMap (2025). \url{https://www.openstreetmap.org}. Accessed 10 November 2025.
 \item \label{src:S29} G.~Boeing, Modeling and analyzing urban networks and amenities with OSMnx. \emph{Geogr. Anal.} \textbf{57}, 567--577 (2025).
-\item \label{src:S30} N.~Kunz, H.~O. Gao, Global geolocated realtime data of interfleet urban transit bus idling. \emph{arXiv} [Preprint] (2024). \url{https://doi.org/10.48550/arXiv.2403.03489} (Accessed 23 November 2026).
+\item \label{src:S30} N.~Kunz, H.~O. Gao, Global geolocated realtime data of interfleet urban transit bus idling. \emph{arXiv} [Preprint] (2024). \url{https://doi.org/10.48550/arXiv.2403.03489}. Accessed 23 November 2026.
 \item \label{src:S31} Y.~Li, R.~Yu, C.~Shahabi, Y.~Liu, ``Diffusion convolutional recurrent neural network: Data-driven traffic forecasting'' in \emph{International Conference on Learning Representations} (2018).
 \item \label{src:S32} Government of Uruguay, National Open Data Catalog (2026). \url{https://catalogodatos.gub.uy/}. Accessed 1 September 2026.
 \item \label{src:S33} D.~J. Watts, S.~H. Strogatz, Collective dynamics of small-world networks. \emph{Nature} \textbf{393}, 440--442 (1998).
