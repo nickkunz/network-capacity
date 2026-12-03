@@ -6582,7 +6582,7 @@ def plot_universality_superfigure(
         domain_labels = domain_labels,
         paradigm_markers = DEFAULT_PARADIGM_MARKERS,
         axis_limits = axis_limits,
-        diagonal_color = SPINE,
+        diagonal_color = "#8A8A8A",
         fig = fig,
         axes = domain_axes,
         add_title = False,
