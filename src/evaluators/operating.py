@@ -73,7 +73,7 @@ RESAMPLING_REGIMES = (
     "10-Fold-CV",
 )
 
-UTIL_METRICS = ("MAE", "RMSE", "CI", "GMME")
+UTIL_METRICS = ("CI", "MAE", "RMSE", "GMME")
 UTIL_ABLATIONS = (
     "SCT Frontier Anchor",
     "EVT Statistic Exclusion",
