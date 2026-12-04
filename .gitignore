@@ -25,6 +25,7 @@ manuscripts/*/*
 !manuscripts/*/*.tex
 !manuscripts/*/*.pdf
 !manuscripts/*/*.bib
+!manuscripts/*/*.bst
 !manuscripts/*/figures/
 manuscripts/*/figures/*
 !manuscripts/*/figures/*.pdf
