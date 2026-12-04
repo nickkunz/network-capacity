@@ -242,7 +242,7 @@ The capacity frontier was consistent across learning paradigms (Fig.~\ref{fig:co
 %% stress tests
 \subsection*{Stable Under Perturbation}
 \label{sub-sec:perturb}
-The capacity frontier was stable under perturbation (Fig.~\ref{fig:tests}a, Fig.~\ref{fig:tests}b; \textit{SI Appendix}, Tables~\ref{tab:si-perturb} and \ref{tab:si-protocol}). There were 12 perturbation procedures that introduced controlled modifications to the vectors $x'$ and $z'$ while preserving the target $y^*$ across 4 categories: network substrates, graph invariants, dynamical processes, and process signatures (\nameref{sec:stress}). Under domain-level LOGO-CV, the frontier was trained on the original data, frozen, and then evaluated on the perturbed data in the withheld domain. Each test was repeated 30 times and averaged across repetitions to reduce sensitivity to perturbation realization and estimator initialization. Paired differences were computed by subtracting the original results from the perturbed ones across 45 estimator-by-domain comparisons, where negative values indicate lower performance. At the highest tested intensity, median paired differences in frontier efficiency ranged from $-0.02$ to $+0.01$. Median paired differences in estimation-observation consensus were 0.00 for all network and invariant perturbations. Median paired differences in consensus were $-0.11$ for process bootstrapping, $-0.02$ for process scaling, and $-0.06$ for process smoothing. Signature jitter, noise, and subset produced median consensus differences of $-0.01$, $-0.01$, and $-0.04$, respectively. Paired Wilcoxon TOST across 45 estimator-by-domain comparisons supported equivalence for all 12 perturbations within their empirically derived margins ($\delta_{\mathrm{EI}} = 0.08$ and $\delta_{\mathrm{CI}} = 0.14$, all Holm-adjusted $p \leq 0.028$; \textit{SI Appendix}, Table~\ref{tab:si-perturb}). Response curves across normalized perturbation intensities were descriptive, where only the highest perturbation intensity was formally tested. Nevertheless, the frontier could withstand structural modifications, process distortions, and feature noise while remaining reliable.
+The capacity frontier was stable under perturbation (Fig.~\ref{fig:tests}a and b; \textit{SI Appendix}, Tables~\ref{tab:si-perturb} and \ref{tab:si-protocol}). There were 12 perturbation procedures that introduced controlled modifications to the vectors $x'$ and $z'$ while preserving the target $y^*$ across 4 categories: network substrates, graph invariants, dynamical processes, and process signatures (\nameref{sec:stress}). Under domain-level LOGO-CV, the frontier was trained on the original data, frozen, and then evaluated on the perturbed data in the withheld domain. Each test was repeated 30 times and averaged across repetitions to reduce sensitivity to perturbation realization and estimator initialization. Paired differences were computed by subtracting the original results from the perturbed ones across 45 estimator-by-domain comparisons, where negative values indicate lower performance. At the highest tested intensity, median paired differences in frontier efficiency ranged from $-0.02$ to $+0.01$. Median paired differences in estimation-observation consensus were 0.00 for all network and invariant perturbations. Median paired differences in consensus were $-0.11$ for process bootstrapping, $-0.02$ for process scaling, and $-0.06$ for process smoothing. Signature jitter, noise, and subset produced median consensus differences of $-0.01$, $-0.01$, and $-0.04$, respectively. Paired Wilcoxon TOST across 45 estimator-by-domain comparisons supported equivalence for all 12 perturbations within their empirically derived margins ($\delta_{\mathrm{EI}} = 0.08$ and $\delta_{\mathrm{CI}} = 0.14$, all Holm-adjusted $p \leq 0.028$; \textit{SI Appendix}, Table~\ref{tab:si-perturb}). Response curves across normalized perturbation intensities were descriptive, where only the highest perturbation intensity was formally tested. Nevertheless, the frontier could withstand structural modifications, process distortions, and feature noise while remaining reliable.
 
 \subsection*{Degradation Under Falsification}
 \label{sub-sec:falsify}
@@ -444,7 +444,7 @@ Full-corpus consensus tests were descriptive (Fig.~\ref{fig:consensus}). Each es
 \subsection*{Implementation and Reproducibility}
 \label{sub-sec:imp-rep}
 
-All analyses were implemented in \texttt{Python 3.11.9} \citep{ref86,ref102}. All dependency versions are pinned in the repository's \texttt{requirements.txt}. Graphs, processes, and encodings used \texttt{python-igraph 1.0.0} \citep{ref48,ref93}, \texttt{NumPy 2.3.5} \citep{ref81,ref96}, \texttt{SciPy 1.16.3} \citep{ref82,ref97}, and \texttt{pandas 3.0.0} \citep{ref83,ref84}. Urban street network construction used \texttt{networkx 3.5} \citep{ref91,ref98} and \texttt{OSMnx 2.0.6} \citep{ref118,ref119}.
+All analyses were implemented in \texttt{Python 3.11.9} \citep{ref86,ref102}. All dependency versions are pinned in the repository's \texttt{requirements.txt}. Graphs, processes, and encodings used \texttt{python-igraph 1.0.0} \citep{ref48,ref93}, \texttt{NumPy 2.3.5} \citep{ref81,ref96}, \texttt{SciPy 1.16.3} \citep{ref82,ref97}, and \texttt{pandas 3.0.0} \citep{ref83,ref84}. Urban street network construction used \texttt{NetworkX 3.5} \citep{ref91,ref98} and \texttt{OSMnx 2.0.6} \citep{ref118,ref119}.
 
 Public dataset retrieval was conducted using \texttt{requests 2.32.5} \citep{ref120}. Temporal graph datasets were loaded using \texttt{torch-geometric 2.7.0} \citep{ref89,ref99} and \texttt{torch-geometric-temporal 0.56.2} \citep{ref90,ref100}. Observational records for gravitational wave and meteorological systems were retrieved using \texttt{gwosc 0.8.1} and \texttt{meteostat 1.7.6}, respectively \citep{ref116,ref117}.
 
@@ -801,7 +801,7 @@ Entries are medians of estimator-level means over folds or groups and 30 repeats
 \cmidrule(lr){1-7}
 Evaluation & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
 \midrule
-Discipline (LOGO-CV) & 0.00 & -0.08 & $<0.001$ & $<0.001$ & *** & Yes \\
+Discipline (LOGO-CV) & 0.00 & $-$0.08 & $<0.001$ & $<0.001$ & *** & Yes \\
 Random ($5$-Fold-CV) & 0.00 & 0.40 & $<0.001$ & $<0.001$ & *** & Yes \\
 Random ($10$-Fold-CV) & 0.00 & 0.24 & $<0.001$ & $<0.001$ & *** & Yes \\
 \midrule
@@ -809,9 +809,9 @@ Random ($10$-Fold-CV) & 0.00 & 0.24 & $<0.001$ & $<0.001$ & *** & Yes \\
 \cmidrule(lr){1-7}
 Evaluation & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
 \midrule
-Discipline (LOGO-CV) & 0.00 & -0.14 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($5$-Fold-CV) & -0.01 & -0.32 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($10$-Fold-CV) & 0.00 & -0.34 & $<0.001$ & $<0.001$ & *** & Yes \\
+Discipline (LOGO-CV) & 0.00 & $-$0.14 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($5$-Fold-CV) & $-$0.01 & $-$0.32 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($10$-Fold-CV) & 0.00 & $-$0.34 & $<0.001$ & $<0.001$ & *** & Yes \\
 \bottomrule
 \end{tabularx}
 \par\vspace{12pt}
@@ -835,41 +835,41 @@ Each contrast uses 45 paired estimator-by-domain cells (9 estimators $\times$ 5 
 \cmidrule(lr){1-8}
 Perturbation & Method & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
 \midrule
-Network & Densify & 0.00 & -0.40 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Rewire & 0.00 & -0.23 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Sample & 0.00 & -0.35 & $<0.001$ & $<0.001$ & *** & Yes \\
+Network & Densify & 0.00 & $-$0.40 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Rewire & 0.00 & $-$0.23 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Sample & 0.00 & $-$0.35 & $<0.001$ & $<0.001$ & *** & Yes \\
 \addlinespace
-Invariants & Jitter & 0.00 & -0.45 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Noise & 0.00 & -0.60 & $<0.001$ & $<0.001$ & *** & Yes \\
+Invariants & Jitter & 0.00 & $-$0.45 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Noise & 0.00 & $-$0.60 & $<0.001$ & $<0.001$ & *** & Yes \\
  & Subset & 0.00 & 0.05 & $<0.001$ & $<0.001$ & *** & Yes \\
 \addlinespace
 Process & Bootstrapping & 0.01 & 0.33 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Scaling & -0.01 & -0.45 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Smoothing & -0.02 & -0.75 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Scaling & $-$0.01 & $-$0.45 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Smoothing & $-$0.02 & $-$0.75 & $<0.001$ & $<0.001$ & *** & Yes \\
 \addlinespace
-Signatures & Jitter & 0.00 & -0.31 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Noise & 0.00 & -0.44 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Subset & -0.01 & -0.61 & $<0.001$ & $<0.001$ & *** & Yes \\
+Signatures & Jitter & 0.00 & $-$0.31 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Noise & 0.00 & $-$0.44 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Subset & $-$0.01 & $-$0.61 & $<0.001$ & $<0.001$ & *** & Yes \\
 \midrule
 \multicolumn{8}{c}{\textbf{Estimation-Observation Consensus}} \\
 \cmidrule(lr){1-8}
 Perturbation & Method & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
 \midrule
-Network & Densify & 0.00 & -0.47 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Rewire & 0.00 & -0.43 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Sample & 0.00 & -0.58 & $<0.001$ & $<0.001$ & *** & Yes \\
+Network & Densify & 0.00 & $-$0.47 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Rewire & 0.00 & $-$0.43 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Sample & 0.00 & $-$0.58 & $<0.001$ & $<0.001$ & *** & Yes \\
 \addlinespace
-Invariants & Jitter & 0.00 & -0.44 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Noise & 0.00 & -0.42 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Subset & 0.00 & -0.41 & $<0.001$ & $<0.001$ & *** & Yes \\
+Invariants & Jitter & 0.00 & $-$0.44 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Noise & 0.00 & $-$0.42 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Subset & 0.00 & $-$0.41 & $<0.001$ & $<0.001$ & *** & Yes \\
 \addlinespace
-Process & Bootstrapping & -0.11 & -0.82 & 0.028 & 0.028 & * & Yes \\
- & Scaling & -0.02 & -0.23 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Smoothing & -0.06 & -0.73 & 0.002 & 0.003 & ** & Yes \\
+Process & Bootstrapping & $-$0.11 & $-$0.82 & 0.028 & 0.028 & * & Yes \\
+ & Scaling & $-$0.02 & $-$0.23 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Smoothing & $-$0.06 & $-$0.73 & 0.002 & 0.003 & ** & Yes \\
 \addlinespace
-Signatures & Jitter & -0.01 & -0.29 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Noise & -0.01 & -0.68 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Subset & -0.04 & -0.82 & $<0.001$ & $<0.001$ & *** & Yes \\
+Signatures & Jitter & $-$0.01 & $-$0.29 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Noise & $-$0.01 & $-$0.68 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Subset & $-$0.04 & $-$0.82 & $<0.001$ & $<0.001$ & *** & Yes \\
 \bottomrule
 \end{tabularx}
 \par\vspace{12pt}
@@ -948,25 +948,25 @@ Stress tests use 30 model-fitting seeds (42--71), paired one-to-one with 30 inde
 \cmidrule(lr){1-8}
 Falsification & Method & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Diff. \\
 \midrule
-Frozen & Target Permutation & -0.02 & -0.38 & 0.013 & 0.013 & * & Yes \\
- & Random Generation & -0.04 & -0.91 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Vector Generation & -0.03 & -0.74 & $<0.001$ & $<0.001$ & *** & Yes \\
+Frozen & Target Permutation & $-$0.02 & $-$0.38 & 0.013 & 0.013 & * & Yes \\
+ & Random Generation & $-$0.04 & $-$0.91 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Vector Generation & $-$0.03 & $-$0.74 & $<0.001$ & $<0.001$ & *** & Yes \\
 \addlinespace
-Retrain & Target Permutation & -0.09 & -0.53 & $<0.001$ & 0.001 & ** & Yes \\
- & Random Generation & -0.02 & -0.59 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Vector Generation & -0.03 & -0.57 & $<0.001$ & $<0.001$ & *** & Yes \\
+Retrain & Target Permutation & $-$0.09 & $-$0.53 & $<0.001$ & 0.001 & ** & Yes \\
+ & Random Generation & $-$0.02 & $-$0.59 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Vector Generation & $-$0.03 & $-$0.57 & $<0.001$ & $<0.001$ & *** & Yes \\
 \midrule
 \multicolumn{8}{c}{\textbf{Estimation-Observation Consensus}} \\
 \cmidrule(lr){1-8}
 Falsification & Method & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Diff. \\
 \midrule
-Frozen & Target Permutation & -0.29 & -0.97 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Random Generation & -0.28 & -0.91 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Vector Generation & -0.21 & -0.88 & $<0.001$ & $<0.001$ & *** & Yes \\
+Frozen & Target Permutation & $-$0.29 & $-$0.97 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Random Generation & $-$0.28 & $-$0.91 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Vector Generation & $-$0.21 & $-$0.88 & $<0.001$ & $<0.001$ & *** & Yes \\
 \addlinespace
-Retrain & Target Permutation & -0.24 & -0.99 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Random Generation & -0.18 & -0.94 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Vector Generation & -0.31 & -0.97 & $<0.001$ & $<0.001$ & *** & Yes \\
+Retrain & Target Permutation & $-$0.24 & $-$0.99 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Random Generation & $-$0.18 & $-$0.94 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Vector Generation & $-$0.31 & $-$0.97 & $<0.001$ & $<0.001$ & *** & Yes \\
 \bottomrule
 \end{tabularx}
 \par\vspace{12pt}
@@ -990,21 +990,21 @@ Each domain-level LOGO-CV contrast uses 45 paired estimator-by-domain cells (9 e
 \cmidrule(lr){1-8}
 Ablation & Method & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & NI. \\
 \midrule
-Simple & Invariants Only & -0.01 & -0.77 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Signatures Only & -0.01 & -0.21 & $<0.001$ & $<0.001$ & *** & Yes \\
+Simple & Invariants Only & $-$0.01 & $-$0.77 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Signatures Only & $-$0.01 & $-$0.21 & $<0.001$ & $<0.001$ & *** & Yes \\
 \addlinespace
-Complex & Joint Features & -0.02 & -0.55 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Interaction Terms & -0.01 & -0.46 & $<0.001$ & $<0.001$ & *** & Yes \\
+Complex & Joint Features & $-$0.02 & $-$0.55 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Interaction Terms & $-$0.01 & $-$0.46 & $<0.001$ & $<0.001$ & *** & Yes \\
 \midrule
 \multicolumn{8}{c}{\textbf{Estimation-Observation Consensus}} \\
 \cmidrule(lr){1-8}
 Ablation & Method & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & NI. \\
 \midrule
-Simple & Invariants Only & -0.20 & -0.86 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Signatures Only & -0.08 & -0.55 & $<0.001$ & $<0.001$ & *** & Yes \\
+Simple & Invariants Only & $-$0.20 & $-$0.86 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Signatures Only & $-$0.08 & $-$0.55 & $<0.001$ & $<0.001$ & *** & Yes \\
 \addlinespace
-Complex & Joint Features & -0.27 & -0.67 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Interaction Terms & -0.10 & -0.65 & $<0.001$ & $<0.001$ & *** & Yes \\
+Complex & Joint Features & $-$0.27 & $-$0.67 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Interaction Terms & $-$0.10 & $-$0.65 & $<0.001$ & $<0.001$ & *** & Yes \\
 \midrule
 \multicolumn{8}{c}{\textbf{Residual Attribution}} \\
 \cmidrule(lr){1-8}
