@@ -282,8 +282,8 @@ def poisson_tweedie_unit_deviance(
     ) -> np.ndarray:
 
         ## ensure positivity
-        y = np.maximum(np.asarray(a = y, dtype = float), 1e-12)
-        mu = np.maximum(np.asarray(a = mu, dtype = float), 1e-12)
+        y = np.maximum(np.asarray(a = y, dtype = float), 1e-10)
+        mu = np.maximum(np.asarray(a = mu, dtype = float), 1e-10)
         
         ## integrate log unit deviance with gauss-legendre quadrature
         a = np.log(mu)
@@ -307,8 +307,8 @@ def poisson_tweedie_logpmf(
     ) -> np.ndarray:
 
         ## ensure positivity
-        k = np.maximum(np.asarray(a = k, dtype = float), 1e-12)
-        mu = np.maximum(np.asarray(a = mu, dtype = float), 1e-12)
+        k = np.maximum(np.asarray(a = k, dtype = float), 1e-10)
+        mu = np.maximum(np.asarray(a = mu, dtype = float), 1e-10)
         phi = max(float(phi), 1e-6)
 
         ## approximate the count log score with a saddlepoint correction
@@ -334,7 +334,7 @@ def fit_parametric_glm_family(
         n, _ = X.shape
 
         ## preprocess rates
-        y_rate = np.maximum(np.asarray(a = r_mean_tr, dtype = float), 1e-8)
+        y_rate = np.maximum(np.asarray(a = r_mean_tr, dtype = float), 1e-10)
         log_y = np.log(y_rate)
         y_work = log_y - off_tr
 
@@ -506,7 +506,7 @@ def train_utilization(
                     L_tr = L_all[tr_idx]
                     evt_tr, evt_te = evt_all[tr_idx], evt_all[te_idx]
                     r_mean_tr = r_true[tr_idx]
-                    log_r_mean_tr = np.log(np.maximum(r_mean_tr, 1e-8))
+                    log_r_mean_tr = np.log(np.maximum(r_mean_tr, 1e-10))
 
                     ## subtract evt adj to form the anchored log-rate
                     sct_mean_tr = sct_tr - evt_tr
@@ -621,7 +621,7 @@ def compile_utilization_benchmark(
             r_pred = prediction["r_pred"]
             y_pred = prediction["y_pred"]
             abs_log_ratio = np.abs(
-                np.log(np.maximum(r_pred, 1e-9) / np.maximum(r_true, 1e-9))
+                np.log(np.maximum(r_pred, 1e-10) / np.maximum(r_true, 1e-10))
             )
             cm = frontier_consensus(y_true = y_true, y_pred = y_pred, p = 0.9)
             rows.append(
@@ -650,7 +650,7 @@ def compile_utilization_metrics(
 
         ## compute pointwise log-rate errors and multiplicative ratios
         error = y_true - y_pred
-        ratio = np.maximum(np.expm1(y_pred), 1e-9) / np.maximum(np.expm1(y_true), 1e-9)
+        ratio = np.maximum(np.expm1(y_pred), 1e-10) / np.maximum(np.expm1(y_true), 1e-10)
         return {
             "MAE": float(np.mean(a = np.abs(error))),
             "RMSE": float(np.sqrt(np.mean(a = error**2))),
@@ -1045,8 +1045,8 @@ def compile_utilization_predictions(
                 ratio = np.exp(
                     np.abs(
                         np.log(
-                            np.maximum(prediction["r_pred"], 1e-9)
-                            / np.maximum(observed, 1e-9)
+                            np.maximum(prediction["r_pred"], 1e-10)
+                            / np.maximum(observed, 1e-10)
                         )
                     )
                 )
@@ -1331,8 +1331,8 @@ def stat_utilization_bootstrap(
             error = y_true - prediction
             log_ratio = np.abs(
                 np.log(
-                    np.maximum(np.expm1(prediction), 1e-9)
-                    / np.maximum(np.expm1(y_true), 1e-9)
+                    np.maximum(np.expm1(prediction), 1e-10)
+                    / np.maximum(np.expm1(y_true), 1e-10)
                 )
             )
 
@@ -1664,8 +1664,8 @@ def stat_utilization_comparisons(
                 a = [
                     np.abs(
                         np.log(
-                            np.maximum(np.expm1(value), 1e-9)
-                            / np.maximum(np.expm1(y_true), 1e-9)
+                            np.maximum(np.expm1(value), 1e-10)
+                            / np.maximum(np.expm1(y_true), 1e-10)
                         )
                     )
                     for value in values
@@ -3784,7 +3784,7 @@ def plot_utilization_calibration(
                 mult_err = np.sort(
                     np.exp(
                         np.abs(
-                            np.log(np.maximum(r_p, 1e-09) / np.maximum(r_true_vec, 1e-09))
+                            np.log(np.maximum(r_p, 1e-10) / np.maximum(r_true_vec, 1e-10))
                         )
                     )
                 )
