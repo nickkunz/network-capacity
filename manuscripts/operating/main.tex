@@ -206,7 +206,7 @@ When entire domains were withheld from training, SCT-FAR estimated all 25 operat
 
 Under Negative Binomial estimation, anchoring reduced MAE from 1.45 to 0.32 and GMME from 4.71 to 1.47. The number of systems within a factor of 2 increased from 11 to 19 of 25, and within a factor of 3 from 14 to 25 of 25 (Fig.~\ref{fig:agreement}b). Among the 25 systems, 3 unanchored estimates erred by more than a factor of 32, including a 33.64$\times$ underestimate of activity on Wikipedia mathematics pages, the highest rate in the corpus. The largest unanchored error was a 337.19$\times$ overestimate of the adverse event reporting rate. With SCT-FAR, the corresponding errors were factors of 1.48 and 1.72, and the largest error across all 25 systems was a factor of 2.70 (\textit{SI Appendix}, Table~\ref{tab:si-estimates}). Frontier anchoring therefore bounded multiplicative error across widely separated scales.
 
-Frontier anchoring improved consensus and accuracy across all 3 GLM families (\textit{SI Appendix}, Table~\ref{tab:si-quality}). Estimation-observation consensus was measured using the Consensus Index (CI) --- the bounded $[0, 1]$ geometric mean of global rank agreement, high-rate overlap, and non-linear dependence (\nameref{sec:performance-metrics},~Eq.~\ref{eq:ci}). CI increased from 0.85 to 0.98, from 0.82 to 0.98, and from 0.60 to 0.97 for Negative Binomial, Poisson-Tweedie, and Poisson estimation, respectively (Fig.~\ref{fig:quality}a, Fig.~\ref{fig:quality}b). Under Poisson-Tweedie estimation, MAE decreased from 1.46 to 0.32. Both overdispersed families yielded Root Mean Squared Error (RMSE) of 0.38 and GMME of 1.47. Poisson estimation was less accurate, with MAE decreasing from 3.26 to 0.80 and 20 of 25 systems within a factor of 3 (Fig.~\ref{fig:quality}c). Each withheld discipline supplied its own graph invariants, process signatures, and series length. Its expected and maximum rates were withheld from training. Under these conditions, frontier anchoring reduced MAE by 75\% to 78\% across the 3 GLM families. The benefit therefore did not depend on any single GLM family.
+Frontier anchoring improved consensus and accuracy across all 3 GLM families (\textit{SI Appendix}, Table~\ref{tab:si-quality}). Estimation-observation consensus was measured using the Consensus Index (CI) --- the bounded $[0, 1]$ geometric mean of global rank agreement, high-rate overlap, and non-linear dependence (\nameref{sec:performance-metrics},~Eq.~\ref{eq:ci}). CI increased from 0.85 to 0.98, from 0.82 to 0.98, and from 0.60 to 0.97 for Negative Binomial, Poisson-Tweedie, and Poisson estimation, respectively (Fig.~\ref{fig:quality}a and b). Under Poisson-Tweedie estimation, MAE decreased from 1.46 to 0.32. Both overdispersed families yielded Root Mean Squared Error (RMSE) of 0.38 and GMME of 1.47. Poisson estimation was less accurate, with MAE decreasing from 3.26 to 0.80 and 20 of 25 systems within a factor of 3 (Fig.~\ref{fig:quality}c). Each withheld discipline supplied its own graph invariants, process signatures, and series length. Its expected and maximum rates were withheld from training. Under these conditions, frontier anchoring reduced MAE by 75\% to 78\% across the 3 GLM families. The benefit therefore did not depend on any single GLM family.
 
 %% fig 1
 \begin{figure}[H]
@@ -229,7 +229,7 @@ SCT-FAR achieved equivalent prediction quality across resampling regimes (\texti
 \centering
 \includegraphics[width=\linewidth]{fig2.pdf}
 \caption{
-    Prediction quality of frontier-anchored operating rates. Expected operating rates for 25 systems in 5 broad domains estimated by 3 GLM families using SCT-FAR (SCT Frontier Anchor, green) and unanchored estimation (SCT Frontier Exclusion, red). \textbf{a}. Estimation-observation consensus (CI) by Mean Absolute Error (MAE) under domain-level LOGO-CV. Marker shapes identify Poisson (circle), Poisson-Tweedie (triangle), and Negative Binomial (square) estimation. Shaded rectangles span coordinate-wise ranges across families for each estimation regime (dashed outlines) with labeled (Min, Max) and (Max, Min) corners, and the arrow connects unanchored to SCT-FAR Negative Binomial estimation. \textbf{b}. CI by GLM family under domain-level LOGO-CV. \textbf{c}. MAE by GLM family under domain-level LOGO-CV. \textbf{d}. Paired differences in absolute log-rate error between repeated $k$-Fold-CV, averaged over 30 repetitions, and domain-level LOGO-CV using SCT-FAR. Markers with vertical intervals exhibit discipline medians and interquartile ranges across 3 families and 2 random resampling regimes (domain-color intervals), dashed horizontal lines exhibit domain medians (domain-color dashed lines), and the horizontal shading is the equivalence margin ($\pm\delta_{\mathrm{MAE}}$, green shaded band). Annotations report (\textbf{b}) family CI, (\textbf{c}) family MAE, and (\textbf{d}) domain $\Delta\mathrm{MAE}$.
+    Prediction quality of frontier-anchored operating rates. Expected operating rates for 25 systems in 5 broad domains estimated by 3 GLM families using SCT-FAR (SCT Frontier Anchor, green) and unanchored estimation (SCT Frontier Exclusion, red). \textbf{a}. Mean Absolute Error (MAE) by Consensus Index (CI) under domain-level LOGO-CV. Marker shapes identify Poisson (circle), Poisson-Tweedie (triangle), and Negative Binomial (square) estimation. Shaded rectangles span coordinate-wise ranges across families for each estimation regime (dashed outlines) with labeled (Min, Max) and (Max, Min) corners, and the arrow connects unanchored to SCT-FAR Negative Binomial estimation. \textbf{b}. CI by GLM family under domain-level LOGO-CV. \textbf{c}. MAE by GLM family under domain-level LOGO-CV. \textbf{d}. Paired differences in absolute log-rate error between repeated $k$-Fold-CV, averaged over 30 repetitions, and domain-level LOGO-CV using SCT-FAR. Markers with vertical intervals exhibit discipline medians and interquartile ranges across 3 families and 2 random resampling regimes (domain-color intervals), dashed horizontal lines exhibit domain medians (domain-color dashed lines), and the horizontal shading is the equivalence margin ($\pm\delta_{\mathrm{MAE}}$, green shaded band). Annotations report (\textbf{b}) family CI, (\textbf{c}) family MAE, and (\textbf{d}) domain $\Delta\mathrm{MAE}$.
 }
 \label{fig:quality}
 \end{figure}
@@ -279,7 +279,7 @@ Under domain-level LOGO-CV, the overdispersed estimators approached the accuracy
 \centering
 \includegraphics[width=\linewidth]{fig5.pdf}
 \caption{
-    Component ablation, substitution, and temporal separation. Negative Binomial estimation under domain-level LOGO-CV across 25 systems. \textbf{a}. Estimation-observation consensus (CI) by Mean Absolute Error (MAE) for SCT-FAR (SCT Frontier Anchor) and 7 alternative formulations: removing the EVT statistic (EVT Statistic Exclusion), replacing utilization features with a fitted constant (Utilization Features Exclusion), removing both (SCT Frontier Anchor Only), substituting an arbitrary ceiling at 3 times the maximum training log-maximum within each outer and inner fold (Arbitrary Ceiling), removing the frontier (SCT Frontier Exclusion), estimating rates directly at the median from the same 28 SCT inputs with the EVT statistic as a coordinate and no cap (SCT Feature Match Offset), and reassigning frontier estimates across systems over 30 derangements (SCT Frontier Remap). \textbf{b}. MAE when process signatures, EVT statistics, and frontier training maxima are computed from the first 25\%, 50\%, or 75\% of each chronologically ordered series and expected operating rates from the remaining intervals, using SCT-FAR (green circles) and unanchored estimation (red crosses). Graph invariants span both windows. In \textbf{a} and \textbf{b}, markers exhibit point estimates and lines exhibit 95\% paired system-bootstrap percentile intervals with fitted estimators held fixed.
+    Component ablation, substitution, and temporal separation. Negative Binomial estimation under domain-level LOGO-CV across 25 systems. \textbf{a}. Mean Absolute Error (MAE) by Consensus Index (CI) for SCT-FAR (SCT Frontier Anchor) and 7 alternative formulations: removing the EVT statistic (EVT Statistic Exclusion), replacing utilization features with a fitted constant (Utilization Features Exclusion), removing both (SCT Frontier Anchor Only), substituting an arbitrary ceiling at 3 times the maximum training log-maximum within each outer and inner fold (Arbitrary Ceiling), removing the frontier (SCT Frontier Exclusion), estimating rates directly at the median from the same 28 SCT inputs with the EVT statistic as a coordinate and no cap (SCT Feature Match Offset), and reassigning frontier estimates across systems over 30 derangements (SCT Frontier Remap). \textbf{b}. MAE when process signatures, EVT statistics, and frontier training maxima are computed from the first 25\%, 50\%, or 75\% of each chronologically ordered series and expected operating rates from the remaining intervals, using SCT-FAR (green circles) and unanchored estimation (red crosses). Graph invariants span both windows. In \textbf{a} and \textbf{b}, markers exhibit point estimates and lines exhibit 95\% paired system-bootstrap percentile intervals with fitted estimators held fixed.
 }
 \label{fig:ablation}
 \end{figure}
@@ -521,7 +521,7 @@ Target dispersion and standardized coefficients were descriptive (Fig.~\ref{fig:
 \subsection*{Implementation and Reproducibility}
 \label{sub-sec:imp-rep}
 
-All analyses were implemented in \texttt{Python 3.11.9} \citep{ref86,ref102}. All dependency versions are pinned in the repository's \texttt{requirements.txt}. Graphs, processes, and encodings used \texttt{python-igraph 1.0.0} \citep{ref48,ref93}, \texttt{NumPy 2.3.5} \citep{ref81,ref96}, \texttt{SciPy 1.16.3} \citep{ref82,ref97}, and \texttt{pandas 3.0.0} \citep{ref83,ref84}. Urban street network construction used \texttt{networkx 3.5} \citep{ref91,ref98} and \texttt{OSMnx 2.0.6} \citep{ref118,ref119}.
+All analyses were implemented in \texttt{Python 3.11.9} \citep{ref86,ref102}. All dependency versions are pinned in the repository's \texttt{requirements.txt}. Graphs, processes, and encodings used \texttt{python-igraph 1.0.0} \citep{ref48,ref93}, \texttt{NumPy 2.3.5} \citep{ref81,ref96}, \texttt{SciPy 1.16.3} \citep{ref82,ref97}, and \texttt{pandas 3.0.0} \citep{ref83,ref84}. Urban street network construction used \texttt{NetworkX 3.5} \citep{ref91,ref98} and \texttt{OSMnx 2.0.6} \citep{ref118,ref119}.
 
 Public dataset retrieval was conducted using \texttt{requests 2.32.5} \citep{ref120}. Temporal graph datasets were loaded using \texttt{torch-geometric 2.7.0} \citep{ref89,ref99} and \texttt{torch-geometric-temporal 0.56.2} \citep{ref90,ref100}. Observational records for gravitational wave and meteorological systems were retrieved using \texttt{gwosc 0.8.1} and \texttt{meteostat 1.7.6}, respectively \citep{ref116,ref117}.
 
@@ -928,32 +928,32 @@ Out-of-sample metrics for every combination of 4 resampling regimes, 3 GLM famil
 Evaluation & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
 \midrule
 Discipline (LOGO-CV) & 0.00 & 0.25 & 0.003 & 0.010 & * & Yes \\
-Random ($5$-Fold-CV) & 0.00 & -0.07 & 0.004 & 0.010 & * & Yes \\
+Random ($5$-Fold-CV) & 0.00 & $-$0.07 & 0.004 & 0.010 & * & Yes \\
 Random ($10$-Fold-CV) & 0.00 & 0.17 & 0.011 & 0.011 & * & Yes \\
 \midrule
 \multicolumn{7}{c}{\textbf{Mean Absolute Error Equivalence}} \\
 \cmidrule(lr){1-7}
 Evaluation & \shortstack{Median\\$\Delta\mathrm{MAE}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
 \midrule
-Discipline (LOGO-CV) & -0.08 & -0.55 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($5$-Fold-CV) & -0.05 & -0.45 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($10$-Fold-CV) & -0.03 & -0.53 & $<0.001$ & $<0.001$ & *** & Yes \\
+Discipline (LOGO-CV) & $-$0.08 & $-$0.55 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($5$-Fold-CV) & $-$0.05 & $-$0.45 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($10$-Fold-CV) & $-$0.03 & $-$0.53 & $<0.001$ & $<0.001$ & *** & Yes \\
 \midrule
 \multicolumn{7}{c}{\textbf{Root Mean Squared Error Equivalence}} \\
 \cmidrule(lr){1-7}
 Evaluation & \shortstack{Median\\$\Delta\mathrm{RMSE}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
 \midrule
-Discipline (LOGO-CV) & -0.04 & -0.53 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($5$-Fold-CV) & -0.02 & -0.28 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($10$-Fold-CV) & -0.01 & -0.42 & $<0.001$ & $<0.001$ & *** & Yes \\
+Discipline (LOGO-CV) & $-$0.04 & $-$0.53 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($5$-Fold-CV) & $-$0.02 & $-$0.28 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($10$-Fold-CV) & $-$0.01 & $-$0.42 & $<0.001$ & $<0.001$ & *** & Yes \\
 \midrule
 \multicolumn{7}{c}{\textbf{Geometric Mean Multiplicative Error Equivalence}} \\
 \cmidrule(lr){1-7}
 Evaluation & \shortstack{Median\\$\Delta\mathrm{GMME}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
 \midrule
-Discipline (LOGO-CV) & -0.15 & -0.55 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($5$-Fold-CV) & -0.12 & -0.47 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($10$-Fold-CV) & -0.08 & -0.53 & $<0.001$ & $<0.001$ & *** & Yes \\
+Discipline (LOGO-CV) & $-$0.15 & $-$0.55 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($5$-Fold-CV) & $-$0.12 & $-$0.47 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($10$-Fold-CV) & $-$0.08 & $-$0.53 & $<0.001$ & $<0.001$ & *** & Yes \\
 \bottomrule
 \end{tabularx}
 \par\vspace{12pt}
@@ -1003,26 +1003,26 @@ Dispersion of the observed log-rate $y$ (Eq.~\ref{eq:expected}) and the utilizat
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
 Family & Coordinate & Mean & SD & Mean & SD & Unanchored & SCT-FAR & \shortstack{Reduction\\(\%)} \\
 \midrule
-Poisson & Number of Edges & 0.77 & 0.24 & -0.06 & 0.03 & 0.77 & 0.06 & 92.84 \\
+Poisson & Number of Edges & 0.77 & 0.24 & $-$0.06 & 0.03 & 0.77 & 0.06 & 92.84 \\
  & Degree Entropy & 0.74 & 0.55 & 0.05 & 0.10 & 0.83 & 0.11 & 87.21 \\
- & Random Walk 3rd Moment & -0.30 & 0.13 & 0.00 & 0.01 & 0.30 & 0.01 & 97.18 \\
- & Normalized Successive Difference & -0.91 & 0.22 & -0.03 & 0.01 & 0.91 & 0.03 & 96.59 \\
- & Coefficient of Variation & -1.08 & 0.54 & -0.27 & 0.13 & 1.08 & 0.27 & 74.89 \\
- & Trend Coefficient & 0.07 & 0.06 & -0.08 & 0.04 & 0.08 & 0.08 & 2.51 \\
+ & Random Walk 3rd Moment & $-$0.30 & 0.13 & 0.00 & 0.01 & 0.30 & 0.01 & 97.18 \\
+ & Normalized Successive Difference & $-$0.91 & 0.22 & $-$0.03 & 0.01 & 0.91 & 0.03 & 96.59 \\
+ & Coefficient of Variation & $-$1.08 & 0.54 & $-$0.27 & 0.13 & 1.08 & 0.27 & 74.89 \\
+ & Trend Coefficient & 0.07 & 0.06 & $-$0.08 & 0.04 & 0.08 & 0.08 & 2.51 \\
 \addlinespace
 Poisson-Tweedie & Number of Edges & 1.56 & 0.21 & 0.04 & 0.10 & 1.56 & 0.09 & 94.23 \\
  & Degree Entropy & 1.26 & 0.49 & 0.09 & 0.11 & 1.26 & 0.11 & 91.16 \\
- & Random Walk 3rd Moment & -0.56 & 0.13 & -0.15 & 0.06 & 0.56 & 0.15 & 73.99 \\
- & Normalized Successive Difference & -1.18 & 0.26 & -0.22 & 0.06 & 1.18 & 0.22 & 81.28 \\
- & Coefficient of Variation & -1.02 & 0.29 & -0.38 & 0.07 & 1.02 & 0.38 & 62.28 \\
- & Trend Coefficient & -0.18 & 0.08 & -0.05 & 0.03 & 0.18 & 0.05 & 71.50 \\
+ & Random Walk 3rd Moment & $-$0.56 & 0.13 & $-$0.15 & 0.06 & 0.56 & 0.15 & 73.99 \\
+ & Normalized Successive Difference & $-$1.18 & 0.26 & $-$0.22 & 0.06 & 1.18 & 0.22 & 81.28 \\
+ & Coefficient of Variation & $-$1.02 & 0.29 & $-$0.38 & 0.07 & 1.02 & 0.38 & 62.28 \\
+ & Trend Coefficient & $-$0.18 & 0.08 & $-$0.05 & 0.03 & 0.18 & 0.05 & 71.50 \\
 \addlinespace
 Negative Binomial & Number of Edges & 1.37 & 0.26 & 0.04 & 0.09 & 1.37 & 0.08 & 94.15 \\
  & Degree Entropy & 1.10 & 0.28 & 0.09 & 0.11 & 1.10 & 0.12 & 89.33 \\
- & Random Walk 3rd Moment & -0.58 & 0.11 & -0.15 & 0.07 & 0.58 & 0.15 & 74.04 \\
- & Normalized Successive Difference & -1.12 & 0.19 & -0.22 & 0.08 & 1.12 & 0.22 & 80.72 \\
- & Coefficient of Variation & -0.88 & 0.18 & -0.37 & 0.07 & 0.88 & 0.37 & 58.30 \\
- & Trend Coefficient & -0.17 & 0.13 & -0.04 & 0.02 & 0.17 & 0.04 & 74.30 \\
+ & Random Walk 3rd Moment & $-$0.58 & 0.11 & $-$0.15 & 0.07 & 0.58 & 0.15 & 74.04 \\
+ & Normalized Successive Difference & $-$1.12 & 0.19 & $-$0.22 & 0.08 & 1.12 & 0.22 & 80.72 \\
+ & Coefficient of Variation & $-$0.88 & 0.18 & $-$0.37 & 0.07 & 0.88 & 0.37 & 58.30 \\
+ & Trend Coefficient & $-$0.17 & 0.13 & $-$0.04 & 0.02 & 0.17 & 0.04 & 74.30 \\
 \midrule
 \multicolumn{9}{c}{\textbf{Range of Reduction Across Resampling Regimes (\%)}} \\
 \cmidrule(lr){1-9}
@@ -1167,7 +1167,7 @@ Negative Binomial point estimates with paired system-bootstrap intervals for SCT
 Category & Formulation & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Sp. \\
 \midrule
 Component & EVT Statistic Exclusion & 0.005 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Utilization Features Exclusion & 0.001 & -0.18 & 0.738 & 0.738 &  & No \\
+ & Utilization Features Exclusion & 0.001 & $-$0.18 & 0.738 & 0.738 &  & No \\
  & Frontier Anchor Only & 0.054 & 0.30 & 0.165 & 0.330 &  & No \\
  & Frontier Exclusion & 0.078 & 1.00 & $<0.001$ & $<0.001$ & *** & Yes \\
 \addlinespace
