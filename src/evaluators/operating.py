@@ -3178,7 +3178,7 @@ def plot_utilization_quality(
 
             ## label the shared y-axis and margin guides
             ax = axes_d[0]
-            ax.set_ylabel("Δ MAE (k-Fold − Domain LOGO-CV)", fontsize = 7.0)
+            ax.set_ylabel(r"Δ MAE ($\mathit{k}$-Fold − Domain LOGO-CV)", fontsize = 7.0)
             ax.set_yticks(np.arange(-ylim_d, ylim_d + 1e-09, 0.5))
             ax.yaxis.set_major_formatter("{x:.1f}")
             for yy_d, s_d in ((DELTA_MAE, "+$\\delta$"), (-DELTA_MAE, "−$\\delta$")):
