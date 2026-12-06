@@ -24,7 +24,7 @@ from matplotlib.text import Text
 ## modules
 from src.evaluators.helpers import spec_marginal_delta
 from src.evaluators.metrics import _efficiency_index, frontier_consensus
-from src.evaluators.perturbing import find_perturbed_max
+from src.evaluators.perturbing import _perturbation_severity, find_perturbed_max
 from src.evaluators.predicting import compile_corpus_full, compile_prediction_consensus
 from src.evaluators.resampling import kfold_cross_valid, logo_cross_valid
 from src.evaluators.transfering import compile_domain_transfer
@@ -8302,6 +8302,17 @@ def _render_stress_test_figure(
                     continue
                 intensities = _sorted_plot_levels(values = method_aggregate["intensity"])
                 intensity_lookup = _normalized_plot_positions(levels = intensities)
+
+                ## orient the grid so the most severe setting sits at x = 1 (max)
+                severity = _perturbation_severity(
+                    method = pd.Series(data = method, index = range(len(intensities))),
+                    intensity = pd.Series(data = intensities, dtype = float),
+                )
+                if severity.iloc[0] > severity.iloc[-1]:
+                    intensity_lookup = {
+                        level: 1.0 - position
+                        for level, position in intensity_lookup.items()
+                    }
                 method_aggregate["_x"] = method_aggregate["intensity"].map(intensity_lookup)
                 method_interval["_x"] = method_interval["intensity"].map(intensity_lookup)
                 method_aggregate = method_aggregate.sort_values(by = "_x")
