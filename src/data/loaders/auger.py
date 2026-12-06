@@ -130,6 +130,9 @@ def _process_events_auger(data: pd.DataFrame) -> pd.DataFrame:
             zenith_deg = lambda df: pd.to_numeric(df["sd_theta"], errors = "coerce")
         )
         [["event_id", "datetime", "energy", "zenith_deg"]]
+
+        ## count each air shower once (some event ids appear in two summary tables)
+        .drop_duplicates(subset = ["event_id"], keep = "first")
         .dropna(subset = ["datetime"])
         .sort_values("datetime")
         .reset_index(drop = True)
