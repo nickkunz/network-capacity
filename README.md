@@ -3,7 +3,11 @@
 ![GitHub last commit](https://img.shields.io/github/last-commit/nickkunz/network-capacity)
 
 ## Description
+<<<<<<< Updated upstream
 The source code, corpus, and notebooks for the papers "A General Capacity Frontier of Complex Networks" and "From Capacity Frontiers to Operating Rates in Complex Networks." The first paper proposes Structural Capacity Theory (SCT), which estimates a capacity frontier, an empirical upper bound on the maximum rate of a network, from its graph invariants and process signatures. The second paper proposes Structural Capacity Theory Frontier Anchored Rates (SCT-FAR), which estimates the expected operating rate of a network as a log-additive distance beneath that frontier. Both are evaluated on the same corpus of 25 systems across 5 broad domains.
+=======
+The source code, corpus, and notebooks for the papers "A General Capacity Frontier of Complex Networks" and "From Capacity Frontiers to Operating Rates in Complex Networks." The first paper proposes Structural Capacity Theory (SCT), which estimates a capacity frontier, an empirical upper bound on the maximum rate of a network. The second paper proposes Structural Capacity Theory Frontier Anchored Rates (SCT-FAR), which estimates the expected operating rate of a network as a log-additive distance beneath that frontier. Both are evaluated on the same corpus of 25 systems across 5 broad domains.
+>>>>>>> Stashed changes
 
 ### Manuscripts
 - __Capacity__ (manuscripts/capacity): A General Capacity Frontier of Complex Networks.
