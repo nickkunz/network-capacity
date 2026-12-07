@@ -732,6 +732,32 @@ def compile_utilization_frontier(
         return frontier
 
 
+## reassign one split's frontier estimates so no system keeps its own
+def remap_utilization_split(
+    train_values: Sequence[float],
+    test_values: Sequence[float],
+    rng: np.random.Generator,
+    ) -> tuple[np.ndarray, np.ndarray]:
+
+        ## require another training system to exchange with
+        train_values = np.asarray(train_values, dtype = float)
+        test_values = np.asarray(test_values, dtype = float)
+        n_train, n_test = len(train_values), len(test_values)
+        if n_train < 2:
+            raise ValueError("Frontier remap requires at least two training systems")
+
+        ## derange training estimates among the training systems only
+        permutation = rng.permutation(x = n_train)
+        while np.any(permutation == np.arange(n_train)):
+            permutation = rng.permutation(x = n_train)
+
+        ## give each withheld system the estimate of another system in the split
+        pool = np.concatenate([train_values, test_values])
+        draws = rng.integers(low = 0, high = n_train + n_test - 1, size = n_test)
+        draws = draws + (draws >= n_train + np.arange(n_test))
+        return train_values[permutation], pool[draws]
+
+
 ## train controls using precomputed folds
 def train_utilization_controls(
     data: pd.DataFrame,
@@ -824,38 +850,32 @@ def train_utilization_controls(
                         fitted[(family, SCT_MODALITIES[1])]["y_pred"]
                     ]
 
-            ## remap held-out frontiers across systems by random derangement
-            frontier = compile_utilization_frontier(folds = folds, n_obs = len(data))
+            ## remap frontiers within each split, so every reassigned estimate
+            ## comes from the frontier fit on that split's training systems
             rng = np.random.default_rng(seed = random_state)
             for family in GLM_ESTIMATORS:
                 predictions[(regime, family, UTIL_ABLATIONS[-1])] = list()
             for _ in range(n_repeats):
-                permutation = rng.permutation(x = len(data))
-
-                ## reject permutations for any system paired with its own frontier
-                while np.any(permutation == np.arange(len(data))):
-                    permutation = rng.permutation(x = len(data))
-                values = frontier[permutation]
-
-                ## substitute remapped frontiers into the outer and inner folds
-                remapped = [
-                    (
-                        train_idx,
-                        test_idx,
-                        values[train_idx],
-                        values[test_idx],
-                        [
-                            (
-                                fit_idx,
-                                valid_idx,
-                                values[train_idx[fit_idx]],
-                                values[train_idx[valid_idx]],
-                            )
-                            for fit_idx, valid_idx, _, _ in inner
-                        ],
+                remapped = list()
+                for train_idx, test_idx, sct_train, sct_test, inner in folds:
+                    values_train, values_test = remap_utilization_split(
+                        train_values = sct_train,
+                        test_values = sct_test,
+                        rng = rng,
                     )
-                    for train_idx, test_idx, _, _, inner in folds
-                ]
+
+                    ## remap the inner folds with their own frontier estimates
+                    inner_remapped = list()
+                    for fit_idx, valid_idx, sct_fit, sct_valid in inner:
+                        values_fit, values_valid = remap_utilization_split(
+                            train_values = sct_fit,
+                            test_values = sct_valid,
+                            rng = rng,
+                        )
+                        inner_remapped.append((fit_idx, valid_idx, values_fit, values_valid))
+                    remapped.append(
+                        (train_idx, test_idx, values_train, values_test, inner_remapped)
+                    )
                 _, fitted = train_utilization(
                     df_data = inputs,
                     folds = remapped,
