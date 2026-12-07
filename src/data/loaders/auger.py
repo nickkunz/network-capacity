@@ -44,7 +44,7 @@ def _build_network_auger(station_map: pd.DataFrame, array: str = "both"):
         edges_750, nodes_750 = _build_network_auger(station_map, array = "sd750")
 
         ## combine unique nodes and all edges
-        all_nodes = list(set(nodes_1500 + nodes_750))
+        all_nodes = sorted(set(nodes_1500 + nodes_750))
         all_edges = edges_1500 + edges_750
         return all_edges, all_nodes
     
