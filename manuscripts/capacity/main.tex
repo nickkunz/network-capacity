@@ -431,6 +431,7 @@ Inference used 45 estimator-by-domain comparisons summarized over 30 repetitions
 Paired differences $\Delta\mathrm{EI}$ and $\Delta\mathrm{CI}$ were computed as test comparison minus reference and summarized by their median. References were domain-level LOGO-CV for resampling equivalence, the original condition for perturbation and falsification, and the log-additive decomposition for ablation. All comparisons used One-Sided Wilcoxon Signed-Rank Tests \citep{ref45}, assuming symmetric paired-difference distributions with location parameter $\theta$. Inference was conditional on the given panel whose shared estimators and cross-validation folds induced dependence that may affect $p$-value calibration.
 
 For a margin $\delta > 0$, resampling equivalence and perturbation stability used TOST~\citep{ref47} of $H_{01}: \theta \le -\delta$ and $H_{02}: \theta \ge \delta$. Equivalence required rejection of both nulls with the TOST $p$-value taken as the larger of the 2 one-sided values. Falsification tested degradation ($H_0: \theta \ge 0$ versus $H_1: \theta < 0$). Ablation tested non-inferiority of the log-additive decomposition to each alternative \citep{ref78} ($H_0: \theta \ge \delta$ versus $H_1: \theta < \delta$). Residual attribution tested lower MAE using process signatures than graph invariants ($H_0: \theta \le 0$ versus $H_1: \theta > 0$), with paired differences computed as graph invariants minus process signatures.
+\pagebreak
 
 All margins $\delta$ were empirically derived based on interquartile ranges (IQR) rounded up to 2 decimal places (\textit{SI Appendix}, Tables~\ref{tab:si-transfer-equivalence}--\ref{tab:si-perturb} and \ref{tab:si-ablation}). Holm-Bonferroni adjustments (Holm-adjusted $p$, denoted $p_{\mathrm H}$) \citep{ref46} used a significance threshold of 0.05 separately for EI and CI within 5 families: resampling, perturbation, falsification, simple ablations, and complex ablations. Residual attribution contained 1 comparison and was unadjusted.
 
@@ -451,6 +452,7 @@ Estimators used \texttt{scikit-learn 1.8.0} \citep{ref72,ref94}, \texttt{sklearn
 All stochastic procedures started from random seed 42 with repeat indices applied as fixed numerical offsets. Random permutations, cross-validation folds, and perturbation realizations originated from seeded generators. 
 
 \texttt{PyTorch 2.9.0} deterministic algorithms were executed in warn-only mode and execution defaulted to CUDA when GPU resources were available and CPU otherwise. Results reproduced with the code repository, corpus, and environment specifications are subject to floating-point imprecision.
+\pagebreak
 
 \section*{Data, Materials, and Software Availability}
 \label{sec:data-code}
