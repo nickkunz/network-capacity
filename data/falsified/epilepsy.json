@@ -2168,7 +2168,7 @@
       "coef_variation": 0.789510022568592,
       "fano_factor": 29212.694795316886,
       "norm_succ_diff": 1.307352800780323,
-      "hurst_exponent": 0.8352622898006783,
+      "hurst_exponent": 0.8352784734206348,
       "trend_coeff": -0.16716388443114338,
       "count_skewness": 1.994278608474831
     },
@@ -2400,13 +2400,13 @@
       "degree_kurtosis": 73430.01800422178
     },
     "signatures": {
-      "lag1_autocorr": 1.2446743831739262,
-      "coef_variation": 0.34829828948767205,
-      "fano_factor": 39765.92667381704,
-      "norm_succ_diff": 0.6137412071941835,
-      "hurst_exponent": 0.4820011598456696,
-      "trend_coeff": 0.15071062578318284,
-      "count_skewness": -0.9250279643853176
+      "lag1_autocorr": 1.2446800786263617,
+      "coef_variation": 0.3483005949035461,
+      "fano_factor": 39765.927087165044,
+      "norm_succ_diff": 0.6137405612404605,
+      "hurst_exponent": 0.48200025232984645,
+      "trend_coeff": 0.15069949027882185,
+      "count_skewness": -0.9250330013606136
     },
     "events": [
       {
