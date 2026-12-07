@@ -502,6 +502,7 @@ The 3 substitutions replaced elements of SCT-FAR while retaining its remaining s
 \subsection*{Temporal Separation}
 \phantomsection
 \label{sec:temporal}
+\enlargethispage{\baselineskip}
 Temporal separation split each chronologically ordered rate series at proportion $\zeta \in \{0.25, 0.50, 0.75\}$. The prior window contained the first $L_A = \lfloor \zeta L \rfloor$ intervals and the later window the remaining $L_B = L - L_A$ intervals, with at least 3 intervals in each. The prior window supplied the process signatures $z$, the coefficient of variation and series length $L_A$ of the EVT statistic (Eq.~\ref{eq:evt}), and the frontier training target $y_A^{*}$, the log-transformed maximum rate of the prior window (Eq.~\ref{eq:maximum}). The later window supplied the estimation target $y_B = \ln(1 + \bar{r}_B)$, the log-transformed expected rate of the later window (Eq.~\ref{eq:expected}). Graph invariants were static and spanned both windows.
 
 SCT-FAR and unanchored estimation were refit for each division under all 4 resampling regimes and all 3 GLMs. The 50\% division under domain-level LOGO-CV was the primary setting. A carry-forward reference estimated the later rate from the prior rate as $\widehat{y}_B = \ln(1 + \bar{r}_A)$ without training \citep{ref148}. SCT-FAR was also refit without the cap (Eq.~\ref{eq:far}), including penalty selection.
