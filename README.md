@@ -69,13 +69,26 @@ The repository follows the structure below:
     ```
 
 ## Usage
-1. __Run Notebooks__
+1. __Generate Data__
 
-    Launch Jupyter from the `notebooks` folder and run any notebook listed in [Notebooks](#notebooks) from top to bottom.
+    The repository includes the encoded corpus `data/main.csv` and 2 of the 25 systems (`amazon` and `idling`) in `data/processed`, `data/falsified`, and `data/perturbed` as examples.
+    
+    The complete data used in the papers are archived on figshare (DOI: [TBD](https://doi.org/TBD)). Download the archive and extract it into the `data` folder to reproduce the reported results.
 
-2. __Reuse Results__
+    Alternatively, regenerate the data from the project folder.
+    ```bash
+    python src/data/main.py
+    ```
 
-    Each notebook writes its trained results to `notebooks/cache` on the first run and loads them on later runs. The cache is excluded from the repository, so the first run trains every estimator and may take awhile.
+    Existing files are kept and the missing files are created. Regenerating data from public sources can change so results may differ slightly from those reported.
+
+2. __Run Notebooks__
+
+    Launch Jupyter from the `notebooks` folder and run any notebook listed in [Notebooks](#notebooks) from top to bottom. Run Visualize last, because it reads the results of the other capacity notebooks.
+
+3. __Reuse Results__
+
+    Each notebook writes its trained results to `notebooks/cache` on the first run and loads them on later runs. The cache is excluded from the repository, so the first run trains every estimator and may take a while.
 
 ## Citations
 ```
