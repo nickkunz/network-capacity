@@ -70,10 +70,10 @@ def spec_marginal_delta(
         label_base: Baseline value used by the default reference.
         method: Dispersion estimator ("mad", "iqr", or "max").
         scale: Multiplier applied to the dispersion estimate.
-        decimals: Number of decimal places to floor the resulting margin.
+        decimals: Number of decimal places to round the resulting margin up to.
 
     Returns:
-        Scalar empirical margin delta, floored to `decimals` places.
+        Scalar empirical margin delta, rounded up to `decimals` places.
 
     Raises:
         ValueError: If reference labels are unspecified, required columns are
@@ -118,7 +118,7 @@ def spec_marginal_delta(
     else:
         raise ValueError(f"unknown method: {method}")
 
-    ## floor the scaled dispersion to the specified number of decimal places
+    ## round the scaled dispersion up to the specified number of decimal places
     scaled = max(float(scale * dispersion), 1e-6)
     factor = 10 ** int(decimals)
-    return float(np.floor(scaled * factor + 1e-10) / factor)
+    return float(np.ceil(scaled * factor - 1e-10) / factor)
