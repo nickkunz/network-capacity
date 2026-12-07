@@ -4934,7 +4934,7 @@ def _apply_panel_lettering(fig: Figure) -> None:
             text_artist.set_fontsize(PANEL_LABEL_SIZE)
             text_artist.set_fontweight("bold")
             continue
-        if text_artist.get_text() in {"+δ", "-δ"}:
+        if text_artist.get_text() in {"+δ", "−δ"}:
             text_artist.set_fontstyle("italic")
             text_artist.set_fontsize(PANEL_TEXT_SIZE)
             continue
