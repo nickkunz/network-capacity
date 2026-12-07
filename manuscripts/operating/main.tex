@@ -204,7 +204,7 @@ We evaluate whether this formulation supports an accurate, transferable, consist
 \label{sub-sec:accuracy}
 The scale of expected operating rates varied widely across the corpus (\textit{SI Appendix}, Tables~\ref{tab:si-corpus} and~\ref{tab:si-rates}). The corpus of 25 systems contained 5 broad domains: Earth \& Physical Sciences, Life Sciences \& Medicine, Technology \& Information, Trade \& Institutions, and Transportation \& Infrastructure. Each of the 5 broad domains contained 5 individual disciplines. Expected operating rates ranged from 0.89 to 649,636.89 observations per day, spanning nearly 6 orders of magnitude (${\sim}$730,000$\times$). These rates reached 6\% to 83\% of their corresponding maxima. Given the wide-ranging scales across the corpus, a single estimator had to recover rates that differed in both scale and utilization.
 
-Frontier anchoring estimated all 25 operating rates within a factor of 3 (Fig.~\ref{fig:agreement}). Estimates were evaluated across withheld domains (\nameref{sub-sec:transfer}; \nameref{sec:resampling}) and across 3 GLMs (\nameref{sub-sec:consensus}; \nameref{sec:utilization}). Unanchored estimation used the same GLM and the same 6 utilization features without the frontier (\nameref{sec:far}). Error was measured using the Mean Absolute Error (MAE) of log-transformed rates and the Geometric Mean Multiplicative Error (GMME) on the original rate scale, where a factor of 1 indicates perfect agreement (\nameref{sec:performance-metrics},~Eqs.~\ref{eq:mae} and~\ref{eq:gmme}). Under Negative Binomial estimation, anchoring reduced MAE from 1.45 to 0.32 and GMME from 4.71 to 1.47.
+Frontier anchoring estimated all 25 operating rates within a factor of 3 (Fig.~\ref{fig:agreement}). Estimates were evaluated across withheld domains (\nameref{sub-sec:transfer}; \nameref{sec:resampling}) and across 3 GLMs (\nameref{sub-sec:consensus}; \nameref{sec:utilization}). Unanchored estimation used the same GLM and the same 6 utilization features without the frontier (\nameref{sec:far}). Error was measured using the Mean Absolute Error (MAE) of log-transformed rates and the Geometric Mean Multiplicative Error (GMME) on the original rate scale, where a factor of 1 indicates perfect agreement (\nameref{sec:performance-metrics},~Eqs.~\ref{eq:mae} and~\ref{eq:gmme}). Under Negative Binomial estimation, anchoring reduced MAE from 1.45 to 0.32 and GMME from 4.72 to 1.47.
 
 %% fig 1
 \begin{figure}[H]
@@ -217,13 +217,13 @@ Frontier anchoring estimated all 25 operating rates within a factor of 3 (Fig.~\
 \end{figure}
 \clearpage
 
-The number of systems within a factor of 2 increased from 11/25 to 19/25 and within a factor of 3 from 14/25 to 25/25 (Fig.~\ref{fig:agreement}b). Among the 25 systems, 3 unanchored estimates erred by more than a factor of 32, including a 33.64$\times$ underestimate of activity on Wikipedia mathematics pages, which was the highest rate in the corpus. The largest unanchored error was a 337.19$\times$ overestimate of the adverse event reporting rate. With SCT-FAR, the corresponding errors were factors of 1.48 and 1.72, and the largest error across all 25 systems was a factor of 2.70 (\textit{SI Appendix}, Table~\ref{tab:si-estimates}). Frontier anchoring therefore bounded multiplicative error across widely separated scales.
+The number of systems within a factor of 2 increased from 11/25 to 19/25 and within a factor of 3 from 14/25 to 25/25 (Fig.~\ref{fig:agreement}b). Among the 25 systems, 3 unanchored estimates erred by more than a factor of 32, including a 33.64$\times$ underestimate of activity on Wikipedia mathematics pages, which was the highest rate in the corpus. The largest unanchored error was a 337.21$\times$ overestimate of the adverse event reporting rate. With SCT-FAR, the corresponding errors were factors of 1.48 and 1.72, and the largest error across all 25 systems was a factor of 2.70 (\textit{SI Appendix}, Table~\ref{tab:si-estimates}). Frontier anchoring therefore bounded multiplicative error across widely separated scales.
 
 \subsection*{Transfer Across Domains}
 \label{sub-sec:transfer}
 A frontier-anchored estimator trained without a given domain estimated the operating rates of that domain's disciplines within a factor of 3 (Fig.~\ref{fig:quality}; \textit{SI Appendix}, Tables~\ref{tab:si-estimates} and~\ref{tab:si-quality}). Under domain-level LOGO-CV, SCT-FAR was trained on 4 of the 5 broad domains and evaluated on the 5 individual disciplines in the withheld domain (\nameref{sec:resampling}). Under Negative Binomial estimation, MAE across the 5 withheld domains ranged from 0.17 to 0.46 using SCT-FAR, compared with 0.67 to 2.21 under unanchored estimation (\nameref{sec:inference}). GMME ranged from 1.28 to 1.62, compared with 2.07 to 10.86, and estimation-observation consensus ranged from 0.88 to 1.00, compared with 0.58 to 0.95. Estimation-observation consensus was measured using the Consensus Index (CI) --- the bounded $[0, 1]$ geometric mean of global rank agreement, high-rate overlap, and non-linear dependence (\nameref{sec:performance-metrics},~Eq.~\ref{eq:ci}). All 5 disciplines were estimated within a factor of 3 in every withheld domain, compared with 1/5 to 5/5 under unanchored estimation. Frontier anchoring improved consensus and accuracy in all 15 estimator-by-domain comparisons. Each withheld discipline supplied its own graph invariants, process signatures, and series length, while its expected and maximum rates did not enter training. It tested domain transfer by out-of-sample training in order to establish generalization.
 
-A frontier-anchored estimator trained without a given discipline also accurately estimated that discipline's operating rate. Withholding a single discipline tested generalization similarly to domain-level LOGO-CV, but at a finer resolution. Under discipline-level LOGO-CV, SCT-FAR was trained on 24 of the 25 disciplines and evaluated on the one that was withheld, effectively Leave-One-Out Cross-Validation (LOO-CV). Under Negative Binomial estimation, MAE decreased from 1.55 to 0.26 and GMME from 5.18 to 1.39, with 21/25 systems within a factor of 2 and all 25 within a factor of 3. Under $5$-Fold-CV and $10$-Fold-CV, systems were withheld at random irrespective of their domain. Negative Binomial estimation-observation consensus was 0.98 using SCT-FAR in all 4 resampling regimes, compared with 0.80 to 0.87 under unanchored estimation. MAE ranged from 0.26 to 0.35, compared with 1.44 to 1.56, and GMME ranged from 1.39 to 1.51, compared with 4.70 to 5.29. All 25 systems were estimated within a factor of 3 in 3 of the 4 regimes, and 24/25 under $5$-Fold-CV. Withholding an entire domain therefore cost little accuracy relative to a single discipline.
+A frontier-anchored estimator trained without a given discipline also accurately estimated that discipline's operating rate. Withholding a single discipline tested generalization similarly to domain-level LOGO-CV, but at a finer resolution. Under discipline-level LOGO-CV, SCT-FAR was trained on 24 of the 25 disciplines and evaluated on the one that was withheld, effectively Leave-One-Out Cross-Validation (LOO-CV). Under Negative Binomial estimation, MAE decreased from 1.55 to 0.26 and GMME from 5.18 to 1.39, with 21/25 systems within a factor of 2 and all 25 within a factor of 3. Under $5$-Fold-CV and $10$-Fold-CV, systems were withheld at random irrespective of their domain. Negative Binomial estimation-observation consensus was 0.98 using SCT-FAR in all 4 resampling regimes, compared with 0.80 to 0.87 under unanchored estimation. MAE ranged from 0.26 to 0.35, compared with 1.44 to 1.56, and GMME ranged from 1.39 to 1.51, compared with 4.71 to 5.29. All 25 systems were estimated within a factor of 3 in 3 of the 4 regimes, and 24/25 under $5$-Fold-CV. Withholding an entire domain therefore cost little accuracy relative to a single discipline.
 
 Anchoring to the frontier achieved equivalent performance across resampling regimes (\textit{SI Appendix}, Table~\ref{tab:si-transfer-equivalence}). Random $k$-Fold-CV was repeated 30 times and averaged across repetitions to reduce dependence on any single seeded fold. Paired differences were computed by subtracting domain-level LOGO-CV results from those of each comparison regime. Median paired differences in estimation-observation consensus were at most 0.002 in magnitude for all 3 comparisons. Median paired differences in MAE were $-0.08$ for discipline-level LOGO-CV, $-0.05$ for repeated $5$-Fold-CV, and $-0.03$ for repeated $10$-Fold-CV (Fig.~\ref{fig:quality}d), where negative values indicate lower error than domain-level LOGO-CV. Paired Wilcoxon Two One-Sided Tests (TOST) across 15 estimator-by-domain comparisons supported equivalence within the empirically derived margins ($\delta_{\mathrm{CI}} = 0.01$ and $\delta_{\mathrm{MAE}} = 0.25$, all Holm-adjusted $p \leq 0.011$; \nameref{sec:inference}). Root Mean Squared Error (RMSE) and GMME were likewise equivalent within their margins (all Holm-adjusted $p < 0.001$). Domain generalization therefore did not depend on any single resampling regime.
 
@@ -239,7 +239,7 @@ Anchoring to the frontier achieved equivalent performance across resampling regi
 
 \subsection*{Consensus Across Estimators}
 \label{sub-sec:consensus}
-Frontier anchoring yielded high estimation-observation consensus across all 3 GLMs (Fig.~\ref{fig:quality}a--c; \textit{SI Appendix}, Table~\ref{tab:si-quality}). The learned utilization was trained using Poisson, Poisson-Tweedie, and Negative Binomial GLMs on the same calibrated frontier and the same 6 standardized utilization features, while the estimators differed in their count variance assumptions (\nameref{sec:utilization}). Under domain-level LOGO-CV, CI increased from 0.85 to 0.98 for Negative Binomial, from 0.82 to 0.98 for Poisson-Tweedie, and from 0.60 to 0.97 for Poisson estimation. Across the 3 anchored estimators, rescaled Spearman rank correlation ($\rho_s^{+}$) ranged from 0.98 to 0.99, Rank-Biased Overlap (RBO) from 0.95 to 0.97, and distance correlation ($\mathrm{dCor}$) was 0.99, simultaneously supporting rank agreement, high-rate overlap, and non-linear dependence. Both overdispersed GLMs yielded MAE of 0.32, RMSE of 0.38, and GMME of 1.47, whereas equidispersed Poisson estimation was less accurate, with MAE of 0.80, RMSE of 0.93, GMME of 2.46, and 20/25 systems within a factor of 3. Across all 12 combinations of GLM and resampling regime, CI ranged from 0.97 to 0.99 using SCT-FAR, compared with 0.60 to 0.87 under unanchored estimation. In all 12 combinations, frontier anchoring reduced MAE by 74\% to 84\%. Accommodating overdispersion therefore refined rate accuracy, while the performance advantages of frontier anchoring did not depend on any single estimator.
+Frontier anchoring yielded high estimation-observation consensus across all 3 GLMs (Fig.~\ref{fig:quality}a--c; \textit{SI Appendix}, Table~\ref{tab:si-quality}). The learned utilization was trained using Poisson, Poisson-Tweedie, and Negative Binomial GLMs on the same calibrated frontier and the same 6 standardized utilization features, while the estimators differed in their count variance assumptions (\nameref{sec:utilization}). Under domain-level LOGO-CV, CI increased from 0.85 to 0.98 for Negative Binomial, from 0.82 to 0.98 for Poisson-Tweedie, and from 0.60 to 0.98 for Poisson estimation. Across the 3 anchored estimators, rescaled Spearman rank correlation ($\rho_s^{+}$) ranged from 0.98 to 0.99, Rank-Biased Overlap (RBO) from 0.96 to 0.97, and distance correlation ($\mathrm{dCor}$) was 0.99, simultaneously supporting rank agreement, high-rate overlap, and non-linear dependence. Both overdispersed GLMs yielded MAE of 0.32, RMSE of 0.38, and GMME of 1.47, whereas equidispersed Poisson estimation was less accurate, with MAE of 0.80, RMSE of 0.93, GMME of 2.46, and 20/25 systems within a factor of 3. Across all 12 combinations of GLM and resampling regime, CI ranged from 0.97 to 0.99 using SCT-FAR, compared with 0.60 to 0.87 under unanchored estimation. In all 12 combinations, frontier anchoring reduced MAE by 74\% to 84\%. Accommodating overdispersion therefore refined rate accuracy, while the performance advantages of frontier anchoring did not depend on any single estimator.
 
 \subsection*{Contraction Under Anchoring}
 \label{sub-sec:contraction}
@@ -266,19 +266,19 @@ Anchoring to the frontier also reduced the fitted association with the number of
 \label{fig:attribution}
 \end{figure}
 
-\subsection*{Degradation Under Ablation}
+\subsection*{Decomposition Under Ablation}
 \label{sub-sec:ablation}
 A single fitted shift of the capacity frontier outperformed unanchored estimation (Fig.~\ref{fig:ablation}a). The 4 component ablations removed the EVT statistic, replaced the 6 utilization features with a constant fit on the training set, did both (frontier anchor only), or removed the frontier (\nameref{sec:ablation}). Under Negative Binomial domain-level LOGO-CV, the shifted frontier yielded consensus of 0.94 and MAE of 1.07, compared with 0.85 and 1.45 for unanchored estimation using all 6 features (\textit{SI Appendix}, Table~\ref{tab:si-ablation}). Restoring the EVT statistic alone reduced MAE to 0.60 and placed 21/25 systems within a factor of 3. Restoring the utilization features alone reduced MAE to 0.39. With both components restored, consensus was 0.98 and MAE was 0.32, with paired bootstrap 95\% intervals above 0 for the MAE increase from removing either component or both. Under domain-level LOGO-CV, Paired One-Sided Wilcoxon Signed-Rank Tests across 15 estimator-by-domain comparisons supported a decline in consensus only after removal of the EVT statistic alone or the frontier (Holm-adjusted $p < 0.001$ for both, $p = 0.738$ for utilization features exclusion, and $p = 0.330$ for the shifted frontier; \textit{SI Appendix}, Table~\ref{tab:si-superiority}). The tests supported higher MAE, RMSE, and GMME for all 4 component ablations (all Holm-adjusted $p < 0.001$). In all 12 combinations of GLM and resampling regime, the shifted frontier had lower MAE than unanchored estimation, and SCT-FAR had the lowest MAE of the tested formulations (\textit{SI Appendix}, Tables~\ref{tab:si-ablation}--\ref{tab:si-ablation-complete}). Under Negative Binomial $5$-Fold-CV, removing the EVT statistic increased MAE by less than 0.01 and reduced RMSE from 0.44 to 0.41. A common shift of each system's frontier therefore retained much of the agreement across disciplines, while EVT calibration and learned utilization reduced operating rate error.
 
-\subsection*{Decomposition Under Substitution}
+\subsection*{Degradation Under Substitution}
 \label{sub-sec:substitution}
-SCT-FAR outperformed direct estimation from the same graph and process measurements (Fig.~\ref{fig:ablation}a). Feature match offset used the same 21 graph invariants and 7 process signatures to estimate the expected operating rate directly (\nameref{sec:ablation}). Both stages of the offset were fit at the median. The EVT statistic entered as a utilization coordinate, and the resulting estimates were uncapped. Under Negative Binomial domain-level LOGO-CV, estimation-observation consensus was 0.98 using SCT-FAR, 0.83 using feature match offset, and 0.85 under unanchored estimation (\textit{SI Appendix}, Table~\ref{tab:si-ablation}). The corresponding MAE values were 0.32, 1.42, and 1.45, and GMME values were 1.47, 4.61, and 4.71, respectively. SCT-FAR had higher consensus and lower MAE, RMSE, and GMME than feature match offset in all 12 combinations of GLM and resampling regime (\textit{SI Appendix}, Table~\ref{tab:si-ablation-complete}). The comparison held the input measurements fixed while testing the complete frontier-anchored formulation. SCT-FAR's advantage over feature match offset therefore came from anchoring to the frontier and not just the information gain given by the inputs.
+SCT-FAR outperformed direct estimation from the same graph and process measurements (Fig.~\ref{fig:ablation}a). Feature match offset used the same 21 graph invariants and 7 process signatures to estimate the expected operating rate directly (\nameref{sec:ablation}). Both stages of the offset were fit at the median. The EVT statistic entered as a utilization coordinate, and the resulting estimates were uncapped. Under Negative Binomial domain-level LOGO-CV, estimation-observation consensus was 0.98 using SCT-FAR, 0.83 using feature match offset, and 0.85 under unanchored estimation (\textit{SI Appendix}, Table~\ref{tab:si-ablation}). The corresponding MAE values were 0.32, 1.42, and 1.45, and GMME values were 1.47, 4.61, and 4.72, respectively. SCT-FAR had higher consensus and lower MAE, RMSE, and GMME than feature match offset in all 12 combinations of GLM and resampling regime (\textit{SI Appendix}, Table~\ref{tab:si-ablation-complete}). The comparison held the input measurements fixed while testing the complete frontier-anchored formulation. SCT-FAR's advantage over feature match offset therefore came from anchoring to the frontier and not just the information gain given by the inputs.
 
 Prediction quality also depended on which frontier was assigned to each system (Fig.~\ref{fig:ablation}a). Arbitrary ceiling replaced the system-specific frontiers with a common constant above all training maxima. Under frontier remap, SCT-FAR was refit for 30 reassignments in which each system received another system's frontier. Under Negative Binomial domain-level LOGO-CV, consensus fell to 0.88 for arbitrary ceiling and 0.61 for frontier remap. MAE was 1.38 and 2.95, respectively, and GMME rose to 4.38 and 26.92. Reassigning the frontiers produced higher MAE than omitting them in 11 of the 12 combinations of GLM and resampling regime (\textit{SI Appendix}, Table~\ref{tab:si-ablation-complete}). The exception was Poisson domain-level LOGO-CV, where MAE was 3.18 with reassignment and 3.26 with the frontier omitted. Under domain-level LOGO-CV, paired superiority tests favored SCT-FAR over all 3 substitutions in all 4 metrics (all Holm-adjusted $p < 0.001$; \textit{SI Appendix}, Table~\ref{tab:si-superiority}). Using the systems' own frontiers yielded higher consensus and lower error than either substitute across all 3 GLMs and 4 resampling regimes (\textit{SI Appendix}, Table~\ref{tab:si-ablation-complete}). Arbitrary ceiling and frontier remap therefore served as negative controls that indicated the estimates depended on each system's own frontier.
 
 \subsection*{Persistence Under Temporal Separation}
 \label{sub-sec:temporal}
-Frontier anchoring retained its advantage when process measurements preceded the target window (Fig.~\ref{fig:ablation}b; \textit{SI Appendix}, Table~\ref{tab:si-temporal}). Each rate series was divided chronologically at 25\%, 50\%, or 75\% of its intervals. The prior window supplied the process signatures, EVT statistic, and frontier training maxima, while the later window supplied the expected operating rate (\nameref{sec:temporal}). Graph invariants spanned both windows. At the 50\% division under domain-level LOGO-CV, anchoring increased Negative Binomial consensus from 0.81 to 0.95. MAE was 0.58 using SCT-FAR, compared with 0.32 in the full series and 1.51 under unanchored estimation in the divided series. A carry-forward reference that reused each system's own prior-window rate, which was not an SCT-FAR input, had MAE of 0.47 (\textit{SI Appendix}, Table~\ref{tab:si-temporal-tests}). Anchoring also reduced GMME from 5.01 to 1.89 and raised the number of systems within a factor of 3 from 11/25 to 21/25. At this division and resampling regime, paired bootstrap 95\% intervals excluded 0 for the differences in all 4 metrics in all 3 GLMs. After adjustment across the 12 division-by-regime comparisons, paired superiority tests at this setting supported SCT-FAR over unanchored estimation in MAE, RMSE, and GMME (all Holm-adjusted $p = 0.001$), but not in consensus (Holm-adjusted $p = 0.081$; \textit{SI Appendix}, Table~\ref{tab:si-temporal-tests}). SCT-FAR outperformed unanchored estimation in all 4 metrics across all 36 combinations of temporal division, GLM, and resampling regime. Across all 12 comparisons, superiority was supported for consensus in none and for MAE, RMSE, and GMME in all 12 (all Holm-adjusted $p \leq 0.002$; \textit{SI Appendix}, Table~\ref{tab:si-support}). Refitting SCT-FAR without the frontier cap changed 0 of the 25 estimates in each of the 36 combinations (\textit{SI Appendix}, Table~\ref{tab:si-temporal}). The advantage over unanchored estimation therefore persisted when process inputs and target rates came from disjoint windows.
+Frontier anchoring retained its advantage when process measurements preceded the target window (Fig.~\ref{fig:ablation}b; \textit{SI Appendix}, Table~\ref{tab:si-temporal}). Each rate series was divided chronologically at 25\%, 50\%, or 75\% of its intervals. The prior window supplied the process signatures, EVT statistic, and frontier training maxima, while the later window supplied the expected operating rate (\nameref{sec:temporal}). Graph invariants spanned both windows. At the 50\% division under domain-level LOGO-CV, anchoring increased Negative Binomial consensus from 0.81 to 0.95. MAE was 0.58 using SCT-FAR, compared with 0.32 in the full series and 1.51 under unanchored estimation in the divided series. Anchoring also reduced GMME from 5.00 to 1.89 and raised the number of systems within a factor of 3 from 11/25 to 21/25. At this division and resampling regime, paired bootstrap 95\% intervals excluded 0 for the differences in all 4 metrics in all 3 GLMs. After adjustment across the 12 division-by-regime comparisons, paired superiority tests at this setting supported SCT-FAR over unanchored estimation in MAE, RMSE, and GMME (all Holm-adjusted $p = 0.001$), but not in consensus (Holm-adjusted $p = 0.081$; \textit{SI Appendix}, Table~\ref{tab:si-temporal-tests}). SCT-FAR outperformed unanchored estimation in all 4 metrics across all 36 combinations of temporal division, GLM, and resampling regime. Across all 12 comparisons, superiority was supported for consensus in none and for MAE, RMSE, and GMME in all 12 (all Holm-adjusted $p \leq 0.002$; \textit{SI Appendix}, Table~\ref{tab:si-support}). Refitting SCT-FAR without the frontier cap changed 0 of the 25 estimates in each of the 36 combinations (\textit{SI Appendix}, Table~\ref{tab:si-temporal}). The advantage over unanchored estimation therefore persisted when process inputs and target rates came from disjoint windows.
 
 %% fig 5
 \begin{figure}[H]
@@ -490,7 +490,7 @@ Generalization was evaluated using 4 resampling regimes: domain-level LOGO-CV, d
 
 Within each outer and inner fold, the standardizers for $x$, $z$, and $u$ (Eq.~\ref{eq:standardize}), both estimators $f_C(\cdot)$ and $f_R(\cdot)$, the process centering mean $\mu_R$ (Eq.~\ref{eq:frontier}), the dispersion parameters, and the coefficients of the learned utilization (Eq.~\ref{eq:learned-utilization}) were fit \textit{exclusively} on the training set. Estimators were freshly cloned on every fold. Frontier estimates for inner validation systems were produced by frontiers trained on the inner training systems. At inference time, a withheld system supplied its graph invariants $x$, process signatures $z$, and series length $L$. Its expected rate $\bar{r}$, total count $M$, and maximum rate $r_{\max}$ did not enter standardization, frontier estimation, penalty selection, or coefficient estimation. Recall that $y$ and $y^*$ were log-transformed, which does not require parameter fitting. Information from out-of-sample targets did not enter model training during cross-validation.
 
-Process signatures of a withheld system were computed from the same rate series as its expected rate. The frontier's process stage received all 7 process signatures. The EVT statistic and learned utilization received only utilization features without count scale. Feature match offset (\nameref{sec:ablation}) and temporal separation (\nameref{sec:temporal}) evaluated this dependence.
+Process signatures of a withheld system were computed from the same rate series as its expected rate. The frontier's process stage received all 7 process signatures. The EVT statistic and learned utilization received only utilization features without count-scale. Feature match offset (\nameref{sec:ablation}) and temporal separation (\nameref{sec:temporal}) evaluated this dependence.
 
 \subsection*{Component Ablation and Substitution}
 \phantomsection
@@ -788,7 +788,7 @@ Domain & System & $L$ & $M$ & $\bar{r}$ & $r_{\max}$ & $\bar{r}/r_{\max}$ (\%) &
 Earth \& Physical Sciences & \textbf{\textit{gwosc}} & 201 & 244 & 1.21 & 3 & 40.46 & 0.79 & 1.39 \\
  & \textbf{\textit{river}} & 109 & 280 & 2.57 & 9 & 28.54 & 1.27 & 2.30 \\
  & \textbf{\textit{rain}} & 38 & 310 & 8.16 & 46 & 17.73 & 2.21 & 3.85 \\
- & \textbf{\textit{auger}} & 4{,}871 & 81{,}155 & 16.66 & 66 & 25.24 & 2.87 & 4.20 \\
+ & \textbf{\textit{auger}} & 4{,}871 & 81{,}075 & 16.64 & 66 & 25.22 & 2.87 & 4.20 \\
  & \textbf{\textit{seismic}} & 364 & 137{,}897 & 378.84 & 1{,}129 & 33.56 & 5.94 & 7.03 \\
 \addlinespace
 Life Sciences \& Medicine & \textbf{\textit{celegans}} & 18 & 39 & 2.17 & 8 & 27.08 & 1.15 & 2.20 \\
@@ -840,16 +840,16 @@ Domain & System & $y$ & $\widehat{y}^{*}$ & $e$ & $\tilde{y}$ & SCT-FAR & Unanch
 Earth \& Physical Sciences & \textbf{\textit{gwosc}} & 0.79 & 10.76 & 0.86 & 9.11 & 1.45 & 1.21 & 2.70 & 1.94 \\
  & \textbf{\textit{river}} & 1.27 & 10.79 & 1.16 & 8.36 & 1.89 & 3.58 & 2.20 & 13.58 \\
  & \textbf{\textit{rain}} & 2.21 & 11.68 & 1.35 & 8.11 & 1.89 & 1.69 & 1.46 & 1.84 \\
- & \textbf{\textit{auger}} & 2.87 & 12.83 & 1.65 & 8.31 & 3.05 & 4.97 & 1.21 & 8.61 \\
+ & \textbf{\textit{auger}} & 2.87 & 12.83 & 1.65 & 8.31 & 3.05 & 4.97 & 1.21 & 8.63 \\
  & \textbf{\textit{seismic}} & 5.94 & 13.59 & 0.55 & 7.10 & 5.93 & 7.63 & 1.01 & 5.44 \\
 \addlinespace
 Life Sciences \& Medicine & \textbf{\textit{celegans}} & 1.15 & 10.76 & 1.08 & 8.52 & 1.78 & 2.98 & 2.26 & 8.62 \\
- & \textbf{\textit{faers}} & 1.52 & 11.07 & 1.53 & 8.01 & 1.96 & 7.09 & 1.72 & 337.19 \\
+ & \textbf{\textit{faers}} & 1.52 & 11.07 & 1.53 & 8.01 & 1.97 & 7.09 & 1.72 & 337.21 \\
  & \textbf{\textit{epilepsy}} & 1.60 & 11.14 & 1.42 & 8.11 & 1.41 & 1.84 & 1.28 & 1.34 \\
  & \textbf{\textit{chickenpox}} & 4.72 & 14.13 & 1.25 & 8.16 & 5.06 & 5.14 & 1.41 & 1.53 \\
  & \textbf{\textit{crop}} & 5.08 & 14.45 & 1.54 & 7.84 & 4.63 & 3.27 & 1.58 & 6.26 \\
 \addlinespace
-Technology \& Information & \textbf{\textit{college}} & 5.74 & 13.60 & 1.81 & 6.05 & 6.11 & 6.08 & 1.45 & 1.40 \\
+Technology \& Information & \textbf{\textit{college}} & 5.74 & 13.60 & 1.81 & 6.05 & 6.11 & 6.08 & 1.45 & 1.41 \\
  & \textbf{\textit{email}} & 6.45 & 13.41 & 1.29 & 5.67 & 6.66 & 6.81 & 1.24 & 1.44 \\
  & \textbf{\textit{jodie}} & 8.53 & 12.85 & 0.31 & 4.01 & 7.75 & 9.13 & 2.19 & 1.81 \\
  & \textbf{\textit{overflow}} & 10.04 & 16.83 & 1.23 & 5.56 & 10.56 & 10.18 & 1.68 & 1.15 \\
@@ -858,7 +858,7 @@ Technology \& Information & \textbf{\textit{college}} & 5.74 & 13.60 & 1.81 & 6.
 Trade \& Institutions & \textbf{\textit{federal}} & 0.87 & 10.72 & 1.31 & 8.54 & 1.42 & 3.71 & 2.25 & 28.63 \\
  & \textbf{\textit{world}} & 1.26 & 11.06 & 1.38 & 8.42 & 1.43 & 3.68 & 1.26 & 15.28 \\
  & \textbf{\textit{bitcoin}} & 3.05 & 13.13 & 1.66 & 8.42 & 3.10 & 6.50 & 1.05 & 33.13 \\
- & \textbf{\textit{amazon}} & 8.18 & 18.69 & 2.07 & 8.43 & 8.13 & 8.92 & 1.05 & 2.08 \\
+ & \textbf{\textit{amazon}} & 8.18 & 18.69 & 2.07 & 8.43 & 8.13 & 8.92 & 1.06 & 2.08 \\
  & \textbf{\textit{mooc}} & 9.53 & 17.44 & 0.48 & 7.44 & 9.45 & 7.92 & 1.08 & 5.01 \\
 \addlinespace
 Transportation \& Infrastructure & \textbf{\textit{windmill}} & 0.64 & 10.60 & 1.84 & 8.12 & 0.35 & 0.98 & 2.12 & 1.88 \\
@@ -886,12 +886,12 @@ Out-of-sample quantities for 25 systems under domain-level LOGO-CV, where each s
 \toprule
 Evaluation & GLM & Estimation & CI & MAE & RMSE & GMME & $\le 2\times$ (\%) & $\le 3\times$ (\%) \\
 \midrule
-Domain (LOGO-CV) & Poisson & SCT-FAR & 0.97 & 0.80 & 0.93 & 2.46 & 40 & 80 \\
- & & Unanchored & 0.60 & 3.26 & 3.90 & 29.75 & 20 & 24 \\
+Domain (LOGO-CV) & Poisson & SCT-FAR & 0.98 & 0.80 & 0.93 & 2.46 & 40 & 80 \\
+ & & Unanchored & 0.60 & 3.26 & 3.91 & 29.76 & 20 & 24 \\
  & Poisson-Tweedie & SCT-FAR & 0.98 & 0.32 & 0.38 & 1.47 & 76 & 100 \\
  & & Unanchored & 0.82 & 1.46 & 1.99 & 4.71 & 32 & 44 \\
  & Negative Binomial & SCT-FAR & 0.98 & 0.32 & 0.38 & 1.47 & 76 & 100 \\
- & & Unanchored & 0.85 & 1.45 & 1.95 & 4.71 & 44 & 56 \\
+ & & Unanchored & 0.85 & 1.45 & 1.95 & 4.72 & 44 & 56 \\
 \addlinespace
 Discipline (LOGO-CV) & Poisson & SCT-FAR & 0.97 & 0.70 & 0.84 & 2.18 & 60 & 76 \\
  & & Unanchored & 0.66 & 3.02 & 3.58 & 23.36 & 8 & 20 \\
@@ -905,7 +905,7 @@ Random ($5$-Fold-CV) & Poisson & SCT-FAR & 0.97 & 0.70 & 0.83 & 2.17 & 48 & 80 \
  & Poisson-Tweedie & SCT-FAR & 0.99 & 0.33 & 0.41 & 1.49 & 76 & 100 \\
  & & Unanchored & 0.87 & 1.49 & 1.90 & 5.07 & 16 & 44 \\
  & Negative Binomial & SCT-FAR & 0.98 & 0.35 & 0.44 & 1.51 & 76 & 96 \\
- & & Unanchored & 0.87 & 1.44 & 1.91 & 4.70 & 36 & 52 \\
+ & & Unanchored & 0.87 & 1.44 & 1.91 & 4.71 & 36 & 52 \\
 \addlinespace
 Random ($10$-Fold-CV) & Poisson & SCT-FAR & 0.97 & 0.78 & 0.92 & 2.38 & 52 & 64 \\
  & & Unanchored & 0.62 & 3.00 & 3.54 & 23.14 & 16 & 16 \\
@@ -1011,12 +1011,12 @@ Dispersion of the observed log-rate $y$ (Eq.~\ref{eq:expected}) and the utilizat
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
 GLM & Coordinate & Mean & SD & Mean & SD & Unanchored & SCT-FAR & \shortstack{Reduction\\(\%)} \\
 \midrule
-Poisson & Number of Edges & 0.77 & 0.24 & $-$0.06 & 0.03 & 0.77 & 0.06 & 92.84 \\
- & Degree Entropy & 0.74 & 0.55 & 0.05 & 0.10 & 0.83 & 0.11 & 87.21 \\
- & Random Walk 3rd Moment & $-$0.30 & 0.13 & 0.00 & 0.01 & 0.30 & 0.01 & 97.18 \\
- & Normalized Successive Difference & $-$0.91 & 0.22 & $-$0.03 & 0.01 & 0.91 & 0.03 & 96.59 \\
+Poisson & Number of Edges & 0.77 & 0.24 & $-$0.05 & 0.03 & 0.77 & 0.05 & 92.85 \\
+ & Degree Entropy & 0.74 & 0.55 & 0.05 & 0.10 & 0.83 & 0.11 & 87.18 \\
+ & Random Walk 3rd Moment & $-$0.30 & 0.13 & 0.00 & 0.01 & 0.30 & 0.01 & 97.14 \\
+ & Normalized Successive Difference & $-$0.91 & 0.22 & $-$0.03 & 0.01 & 0.91 & 0.03 & 96.57 \\
  & Coefficient of Variation & $-$1.08 & 0.54 & $-$0.27 & 0.13 & 1.08 & 0.27 & 74.89 \\
- & Trend Coefficient & 0.07 & 0.06 & $-$0.08 & 0.04 & 0.08 & 0.08 & 2.51 \\
+ & Trend Coefficient & 0.07 & 0.06 & $-$0.08 & 0.04 & 0.08 & 0.08 & 1.99 \\
 \addlinespace
 Poisson-Tweedie & Number of Edges & 1.56 & 0.21 & 0.04 & 0.10 & 1.56 & 0.09 & 94.23 \\
  & Degree Entropy & 1.26 & 0.49 & 0.09 & 0.11 & 1.26 & 0.11 & 91.16 \\
@@ -1030,16 +1030,16 @@ Negative Binomial & Number of Edges & 1.37 & 0.26 & 0.04 & 0.09 & 1.37 & 0.08 & 
  & Random Walk 3rd Moment & $-$0.58 & 0.11 & $-$0.15 & 0.07 & 0.58 & 0.15 & 74.04 \\
  & Normalized Successive Difference & $-$1.12 & 0.19 & $-$0.22 & 0.08 & 1.12 & 0.22 & 80.72 \\
  & Coefficient of Variation & $-$0.88 & 0.18 & $-$0.37 & 0.07 & 0.88 & 0.37 & 58.30 \\
- & Trend Coefficient & $-$0.17 & 0.13 & $-$0.04 & 0.02 & 0.17 & 0.04 & 74.30 \\
+ & Trend Coefficient & $-$0.17 & 0.13 & $-$0.04 & 0.02 & 0.17 & 0.04 & 74.29 \\
 \midrule
 \multicolumn{9}{c}{\textbf{Range of Reduction Across Resampling Regimes (\%)}} \\
 \cmidrule(lr){1-9}
 Evaluation & Folds & \multicolumn{2}{r}{Poisson} & \multicolumn{2}{r}{Poisson-Tweedie} & \multicolumn{2}{r}{Negative Binomial} & \\
 \midrule
-Domain (LOGO-CV) & 5 & \multicolumn{2}{r}{2.51 to 97.18} & \multicolumn{2}{r}{62.28 to 94.23} & \multicolumn{2}{r}{58.30 to 94.15} & \\
-Discipline (LOGO-CV) & 25 & \multicolumn{2}{r}{$-$1.64 to 97.91} & \multicolumn{2}{r}{65.61 to 94.95} & \multicolumn{2}{r}{62.49 to 95.22} & \\
-Random ($5$-Fold-CV) & 5 & \multicolumn{2}{r}{67.63 to 97.39} & \multicolumn{2}{r}{72.52 to 96.13} & \multicolumn{2}{r}{69.91 to 96.92} & \\
-Random ($10$-Fold-CV) & 10 & \multicolumn{2}{r}{31.90 to 98.36} & \multicolumn{2}{r}{66.14 to 95.05} & \multicolumn{2}{r}{62.39 to 94.87} & \\
+Domain (LOGO-CV) & 5 & \multicolumn{2}{r}{1.99 to 97.14} & \multicolumn{2}{r}{62.28 to 94.23} & \multicolumn{2}{r}{58.30 to 94.15} & \\
+Discipline (LOGO-CV) & 25 & \multicolumn{2}{r}{$-$1.75 to 97.95} & \multicolumn{2}{r}{65.61 to 94.95} & \multicolumn{2}{r}{62.49 to 95.22} & \\
+Random ($5$-Fold-CV) & 5 & \multicolumn{2}{r}{67.62 to 97.39} & \multicolumn{2}{r}{72.53 to 96.13} & \multicolumn{2}{r}{69.92 to 96.92} & \\
+Random ($10$-Fold-CV) & 10 & \multicolumn{2}{r}{31.96 to 98.33} & \multicolumn{2}{r}{66.14 to 95.05} & \multicolumn{2}{r}{62.40 to 94.86} & \\
 \bottomrule
 \end{tabularx}
 \par\vspace{12pt}
@@ -1144,11 +1144,11 @@ SCT-FAR & 0.98 [0.94, 1.00] & 0.32 [0.23, 0.40] & --- & 0.38 [0.29, 0.46] & 1.47
 EVT Statistic Exclusion & 0.98 [0.94, 1.00] & 0.39 [0.31, 0.49] & 0.08 [0.04, 0.12] & 0.46 [0.36, 0.55] & 1.60 [1.43, 1.80] \\
 Utilization Features Exclusion & 0.97 [0.92, 0.99] & 0.60 [0.45, 0.77] & 0.28 [0.16, 0.41] & 0.73 [0.53, 0.91] & 1.99 [1.65, 2.44] \\
 Frontier Anchor Only & 0.94 [0.85, 0.98] & 1.07 [0.88, 1.26] & 0.76 [0.58, 0.93] & 1.18 [1.00, 1.36] & 3.27 [2.61, 4.09] \\
-Frontier Exclusion & 0.85 [0.74, 0.94] & 1.45 [0.97, 2.00] & 1.13 [0.65, 1.68] & 1.95 [1.29, 2.61] & 4.71 [2.86, 8.38] \\
+Frontier Exclusion & 0.85 [0.74, 0.94] & 1.45 [0.97, 2.00] & 1.13 [0.65, 1.68] & 1.95 [1.29, 2.61] & 4.72 [2.86, 8.38] \\
 \addlinespace
 \multicolumn{6}{@{}l}{\textbf{Substitution}} \\
 Arbitrary Ceiling & 0.88 [0.74, 0.96] & 1.38 [0.92, 1.92] & 1.06 [0.60, 1.60] & 1.87 [1.22, 2.51] & 4.38 [2.71, 7.66] \\
-Feature Match Offset & 0.83 [0.75, 0.92] & 1.42 [0.91, 1.98] & 1.10 [0.59, 1.69] & 1.97 [1.34, 2.55] & 4.61 [2.72, 8.23] \\
+Feature Match Offset & 0.83 [0.75, 0.92] & 1.42 [0.91, 1.98] & 1.10 [0.58, 1.69] & 1.97 [1.34, 2.55] & 4.61 [2.72, 8.23] \\
 Frontier Remap & 0.61 [0.54, 0.69] & 2.95 [2.58, 3.45] & 2.64 [2.27, 3.13] & 3.83 [3.27, 4.42] & 26.92 [18.65, 54.57] \\
 \bottomrule
 \end{tabularx}
@@ -1245,14 +1245,14 @@ One-Sided Wilcoxon Signed-Rank Tests of SCT-FAR superiority over 7 alternative f
 Formulation & CI & MAE & RMSE & GMME & CI & MAE & RMSE & GMME & CI & MAE & RMSE & GMME \\
 \midrule
 \multicolumn{13}{@{}l}{\textbf{Domain (LOGO-CV)}} \\
-SCT-FAR & 0.97 & 0.80 & 0.93 & 2.46 & 0.98 & 0.32 & 0.38 & 1.47 & 0.98 & 0.32 & 0.38 & 1.47 \\
+SCT-FAR & 0.98 & 0.80 & 0.93 & 2.46 & 0.98 & 0.32 & 0.38 & 1.47 & 0.98 & 0.32 & 0.38 & 1.47 \\
 EVT Statistic Exclusion & 0.95 & 1.02 & 1.15 & 3.07 & 0.98 & 0.40 & 0.46 & 1.62 & 0.98 & 0.39 & 0.46 & 1.60 \\
 Utilization Features Exclusion & 0.95 & 1.10 & 1.26 & 3.39 & 0.98 & 0.82 & 0.95 & 2.53 & 0.97 & 0.60 & 0.73 & 1.99 \\
 Frontier Anchor Only & 0.88 & 1.47 & 1.70 & 4.95 & 0.93 & 1.31 & 1.44 & 4.19 & 0.94 & 1.07 & 1.18 & 3.27 \\
-Frontier Exclusion & 0.60 & 3.26 & 3.90 & 29.75 & 0.82 & 1.46 & 1.99 & 4.71 & 0.85 & 1.45 & 1.95 & 4.71 \\
+Frontier Exclusion & 0.60 & 3.26 & 3.91 & 29.76 & 0.82 & 1.46 & 1.99 & 4.71 & 0.85 & 1.45 & 1.95 & 4.72 \\
 Arbitrary Ceiling & 0.62 & 3.21 & 3.86 & 28.51 & 0.83 & 1.38 & 1.91 & 4.33 & 0.88 & 1.38 & 1.87 & 4.38 \\
 Feature Match Offset & 0.81 & 1.54 & 2.15 & 5.17 & 0.82 & 1.46 & 2.03 & 4.79 & 0.83 & 1.42 & 1.97 & 4.61 \\
-Frontier Remap & 0.50 & 3.18 & 4.20 & 34.17 & 0.61 & 2.80 & 3.65 & 23.52 & 0.61 & 2.95 & 3.83 & 26.92 \\
+Frontier Remap & 0.50 & 3.18 & 4.20 & 34.17 & 0.61 & 2.80 & 3.65 & 23.53 & 0.61 & 2.95 & 3.83 & 26.92 \\
 \addlinespace
 \multicolumn{13}{@{}l}{\textbf{Discipline (LOGO-CV)}} \\
 SCT-FAR & 0.97 & 0.70 & 0.84 & 2.18 & 0.99 & 0.27 & 0.33 & 1.41 & 0.98 & 0.26 & 0.33 & 1.39 \\
@@ -1262,17 +1262,17 @@ Frontier Anchor Only & 0.90 & 1.43 & 1.55 & 4.71 & 0.93 & 1.32 & 1.43 & 4.23 & 0
 Frontier Exclusion & 0.66 & 3.02 & 3.58 & 23.36 & 0.79 & 1.66 & 2.22 & 5.84 & 0.81 & 1.55 & 2.09 & 5.18 \\
 Arbitrary Ceiling & 0.67 & 3.00 & 3.52 & 22.94 & 0.80 & 1.58 & 2.17 & 5.39 & 0.81 & 1.52 & 2.05 & 5.01 \\
 Feature Match Offset & 0.82 & 1.44 & 2.09 & 4.60 & 0.86 & 1.19 & 1.69 & 3.55 & 0.86 & 1.11 & 1.61 & 3.32 \\
-Frontier Remap & 0.55 & 3.12 & 4.12 & 39.80 & 0.59 & 3.13 & 4.03 & 33.70 & 0.59 & 3.30 & 4.23 & 39.74 \\
+Frontier Remap & 0.55 & 3.12 & 4.12 & 39.80 & 0.59 & 3.13 & 4.03 & 33.70 & 0.59 & 3.30 & 4.23 & 39.75 \\
 \addlinespace
 \multicolumn{13}{@{}l}{\textbf{Random ($5$-Fold-CV)}} \\
 SCT-FAR & 0.97 & 0.70 & 0.83 & 2.17 & 0.99 & 0.33 & 0.41 & 1.49 & 0.98 & 0.35 & 0.44 & 1.51 \\
 EVT Statistic Exclusion & 0.94 & 0.94 & 1.08 & 2.79 & 0.98 & 0.40 & 0.47 & 1.61 & 0.99 & 0.35 & 0.41 & 1.53 \\
 Utilization Features Exclusion & 0.97 & 0.98 & 1.10 & 2.97 & 0.97 & 0.77 & 0.86 & 2.38 & 0.97 & 0.58 & 0.71 & 1.93 \\
 Frontier Anchor Only & 0.88 & 1.31 & 1.51 & 4.16 & 0.94 & 1.25 & 1.34 & 3.93 & 0.94 & 1.03 & 1.13 & 3.10 \\
-Frontier Exclusion & 0.67 & 2.90 & 3.36 & 20.67 & 0.87 & 1.49 & 1.90 & 5.07 & 0.87 & 1.44 & 1.91 & 4.70 \\
+Frontier Exclusion & 0.67 & 2.90 & 3.36 & 20.67 & 0.87 & 1.49 & 1.90 & 5.07 & 0.87 & 1.44 & 1.91 & 4.71 \\
 Arbitrary Ceiling & 0.69 & 2.88 & 3.33 & 20.28 & 0.88 & 1.42 & 1.83 & 4.69 & 0.86 & 1.38 & 1.83 & 4.40 \\
 Feature Match Offset & 0.81 & 1.63 & 2.15 & 5.79 & 0.89 & 1.11 & 1.53 & 3.53 & 0.88 & 1.17 & 1.63 & 3.69 \\
-Frontier Remap & 0.52 & 3.08 & 4.00 & 36.79 & 0.58 & 3.15 & 4.03 & 34.96 & 0.57 & 3.41 & 4.31 & 44.48 \\
+Frontier Remap & 0.52 & 3.08 & 4.00 & 36.79 & 0.58 & 3.15 & 4.03 & 34.96 & 0.57 & 3.41 & 4.31 & 44.49 \\
 \addlinespace
 \multicolumn{13}{@{}l}{\textbf{Random ($10$-Fold-CV)}} \\
 SCT-FAR & 0.97 & 0.78 & 0.92 & 2.38 & 0.98 & 0.34 & 0.41 & 1.51 & 0.98 & 0.34 & 0.42 & 1.50 \\
@@ -1280,9 +1280,9 @@ EVT Statistic Exclusion & 0.92 & 1.04 & 1.21 & 3.09 & 0.98 & 0.38 & 0.45 & 1.59 
 Utilization Features Exclusion & 0.96 & 1.11 & 1.21 & 3.39 & 0.97 & 0.83 & 0.92 & 2.53 & 0.97 & 0.58 & 0.73 & 1.93 \\
 Frontier Anchor Only & 0.88 & 1.43 & 1.56 & 4.72 & 0.94 & 1.32 & 1.41 & 4.24 & 0.94 & 1.05 & 1.16 & 3.18 \\
 Frontier Exclusion & 0.62 & 3.00 & 3.54 & 23.14 & 0.76 & 1.74 & 2.36 & 6.46 & 0.80 & 1.56 & 2.13 & 5.29 \\
-Arbitrary Ceiling & 0.63 & 2.96 & 3.47 & 22.24 & 0.79 & 1.59 & 2.19 & 5.53 & 0.82 & 1.52 & 2.08 & 5.12 \\
+Arbitrary Ceiling & 0.63 & 2.96 & 3.47 & 22.25 & 0.79 & 1.59 & 2.19 & 5.53 & 0.82 & 1.52 & 2.08 & 5.12 \\
 Feature Match Offset & 0.74 & 1.72 & 2.39 & 6.20 & 0.85 & 1.20 & 1.69 & 3.66 & 0.85 & 1.14 & 1.63 & 3.43 \\
-Frontier Remap & 0.51 & 3.18 & 4.20 & 38.59 & 0.58 & 3.11 & 4.06 & 32.30 & 0.58 & 3.27 & 4.24 & 38.48 \\
+Frontier Remap & 0.51 & 3.18 & 4.21 & 38.59 & 0.58 & 3.11 & 4.06 & 32.30 & 0.58 & 3.27 & 4.24 & 38.49 \\
 \bottomrule
 \end{tabularx}
 \par\vspace{12pt}
@@ -1307,22 +1307,22 @@ Out-of-sample point estimates for SCT-FAR and 7 alternative formulations across 
 Evaluation & Estimation & CI & MAE & RMSE & GMME & CI & MAE & RMSE & GMME & CI & MAE & RMSE & GMME \\
 \midrule
 \multicolumn{14}{@{}l}{\textbf{Prior Window 25\%}} \\
-Domain (LOGO-CV) & SCT-FAR & 0.94 & 1.13 & 1.36 & 3.46 & 0.95 & 0.55 & 0.88 & 1.83 & 0.95 & 0.58 & 0.90 & 1.86 \\
+Domain (LOGO-CV) & SCT-FAR & 0.94 & 1.13 & 1.36 & 3.46 & 0.95 & 0.54 & 0.88 & 1.81 & 0.95 & 0.58 & 0.90 & 1.86 \\
  & Unanchored & 0.53 & 3.82 & 4.51 & 52.52 & 0.79 & 1.76 & 2.12 & 6.50 & 0.82 & 1.69 & 2.05 & 6.08 \\
 Discipline (LOGO-CV) & SCT-FAR & 0.94 & 1.00 & 1.28 & 3.02 & 0.94 & 0.60 & 0.89 & 1.94 & 0.94 & 0.63 & 0.94 & 2.00 \\
  & Unanchored & 0.60 & 3.81 & 4.34 & 52.12 & 0.84 & 1.58 & 2.03 & 5.41 & 0.84 & 1.61 & 2.06 & 5.58 \\
 Random ($5$-Fold-CV) & SCT-FAR & 0.94 & 0.99 & 1.26 & 2.98 & 0.95 & 0.60 & 0.89 & 1.98 & 0.94 & 0.64 & 0.92 & 2.04 \\
- & Unanchored & 0.54 & 3.80 & 4.35 & 51.19 & 0.85 & 1.63 & 2.03 & 5.71 & 0.84 & 1.58 & 2.01 & 5.32 \\
+ & Unanchored & 0.54 & 3.80 & 4.35 & 51.18 & 0.85 & 1.63 & 2.03 & 5.71 & 0.84 & 1.58 & 2.01 & 5.32 \\
 Random ($10$-Fold-CV) & SCT-FAR & 0.93 & 0.99 & 1.27 & 2.96 & 0.94 & 0.56 & 0.87 & 1.88 & 0.94 & 0.63 & 0.94 & 2.02 \\
- & Unanchored & 0.55 & 3.78 & 4.34 & 50.29 & 0.77 & 1.74 & 2.23 & 6.33 & 0.75 & 1.86 & 2.37 & 7.23 \\
+ & Unanchored & 0.55 & 3.78 & 4.34 & 50.28 & 0.77 & 1.74 & 2.23 & 6.33 & 0.75 & 1.86 & 2.37 & 7.23 \\
 \addlinespace
 \multicolumn{14}{@{}l}{\textbf{Prior Window 50\%}} \\
 Domain (LOGO-CV) & SCT-FAR & 0.95 & 0.70 & 0.94 & 2.16 & 0.96 & 0.55 & 0.79 & 1.83 & 0.95 & 0.58 & 0.81 & 1.89 \\
- & Unanchored & 0.57 & 4.05 & 4.61 & 65.94 & 0.82 & 1.52 & 1.95 & 5.02 & 0.81 & 1.51 & 1.98 & 5.01 \\
-Discipline (LOGO-CV) & SCT-FAR & 0.95 & 0.74 & 0.94 & 2.20 & 0.95 & 0.57 & 0.82 & 1.86 & 0.95 & 0.60 & 0.87 & 1.93 \\
- & Unanchored & 0.64 & 4.15 & 4.43 & 72.93 & 0.81 & 1.58 & 2.00 & 5.41 & 0.80 & 1.48 & 1.97 & 4.83 \\
+ & Unanchored & 0.57 & 4.05 & 4.61 & 65.97 & 0.82 & 1.52 & 1.94 & 5.02 & 0.81 & 1.51 & 1.98 & 5.00 \\
+Discipline (LOGO-CV) & SCT-FAR & 0.95 & 0.73 & 0.94 & 2.19 & 0.95 & 0.57 & 0.82 & 1.86 & 0.95 & 0.60 & 0.87 & 1.93 \\
+ & Unanchored & 0.64 & 4.15 & 4.43 & 72.92 & 0.81 & 1.57 & 2.00 & 5.41 & 0.80 & 1.48 & 1.97 & 4.83 \\
 Random ($5$-Fold-CV) & SCT-FAR & 0.95 & 0.90 & 1.14 & 2.67 & 0.95 & 0.60 & 0.88 & 1.94 & 0.95 & 0.63 & 0.93 & 2.00 \\
- & Unanchored & 0.61 & 3.80 & 4.18 & 51.25 & 0.83 & 1.42 & 1.86 & 4.58 & 0.82 & 1.42 & 1.86 & 4.54 \\
+ & Unanchored & 0.61 & 3.80 & 4.17 & 51.24 & 0.83 & 1.42 & 1.86 & 4.58 & 0.82 & 1.42 & 1.86 & 4.54 \\
 Random ($10$-Fold-CV) & SCT-FAR & 0.95 & 0.76 & 0.94 & 2.28 & 0.95 & 0.60 & 0.82 & 1.94 & 0.95 & 0.63 & 0.88 & 2.00 \\
  & Unanchored & 0.60 & 4.04 & 4.38 & 65.28 & 0.84 & 1.48 & 1.94 & 4.83 & 0.82 & 1.45 & 1.92 & 4.71 \\
 \addlinespace
@@ -1332,7 +1332,7 @@ Domain (LOGO-CV) & SCT-FAR & 0.95 & 1.02 & 1.24 & 3.06 & 0.96 & 0.66 & 0.90 & 2.
 Discipline (LOGO-CV) & SCT-FAR & 0.94 & 1.20 & 1.37 & 3.67 & 0.96 & 0.61 & 0.84 & 2.00 & 0.95 & 0.66 & 0.97 & 2.11 \\
  & Unanchored & 0.69 & 3.49 & 3.88 & 37.79 & 0.77 & 1.77 & 2.23 & 6.62 & 0.77 & 1.60 & 2.14 & 5.47 \\
 Random ($5$-Fold-CV) & SCT-FAR & 0.95 & 1.10 & 1.32 & 3.28 & 0.95 & 0.63 & 0.91 & 2.04 & 0.96 & 0.66 & 0.97 & 2.09 \\
- & Unanchored & 0.68 & 3.48 & 3.92 & 37.30 & 0.82 & 1.52 & 1.96 & 5.11 & 0.84 & 1.47 & 1.98 & 4.73 \\
+ & Unanchored & 0.68 & 3.48 & 3.92 & 37.31 & 0.82 & 1.52 & 1.96 & 5.11 & 0.84 & 1.47 & 1.98 & 4.73 \\
 Random ($10$-Fold-CV) & SCT-FAR & 0.95 & 1.07 & 1.27 & 3.17 & 0.96 & 0.62 & 0.85 & 2.01 & 0.95 & 0.64 & 0.92 & 2.07 \\
  & Unanchored & 0.68 & 3.62 & 4.04 & 42.99 & 0.78 & 1.78 & 2.32 & 6.69 & 0.79 & 1.62 & 2.22 & 5.60 \\
 \bottomrule
@@ -1359,13 +1359,13 @@ Out-of-sample point estimates using SCT-FAR and unanchored estimation across 3 t
 GLM & Estimation & \shortstack{CI\\{[95\% Interval]}} & \shortstack{MAE\\{[95\% Interval]}} & \shortstack{RMSE\\{[95\% Interval]}} & \shortstack{GMME\\{[95\% Interval]}} & \shortstack{$\le 2\times$\\(\%)} & \shortstack{$\le 3\times$\\(\%)} \\
 \midrule
 Poisson & SCT-FAR & 0.95 [0.86, 0.98] & 0.70 [0.48, 0.96] & 0.94 [0.62, 1.28] & 2.16 [1.71, 2.81] & 56 & 72 \\
-  & Unanchored & 0.57 [0.43, 0.75] & 4.05 [3.16, 4.90] & 4.61 [3.82, 5.33] & 65.94 [26.05, 161.41] & 16 & 16 \\
+  & Unanchored & 0.57 [0.43, 0.75] & 4.05 [3.16, 4.90] & 4.61 [3.83, 5.33] & 65.97 [26.06, 161.44] & 16 & 16 \\
 \addlinespace
 Poisson-Tweedie & SCT-FAR & 0.96 [0.89, 0.99] & 0.55 [0.34, 0.78] & 0.79 [0.50, 1.06] & 1.83 [1.46, 2.34] & 68 & 84 \\
-  & Unanchored & 0.82 [0.72, 0.91] & 1.52 [1.08, 2.01] & 1.95 [1.41, 2.43] & 5.02 [3.20, 8.19] & 28 & 44 \\
+  & Unanchored & 0.82 [0.72, 0.91] & 1.52 [1.07, 2.01] & 1.94 [1.41, 2.43] & 5.02 [3.20, 8.19] & 28 & 44 \\
 \addlinespace
 Negative Binomial & SCT-FAR & 0.95 [0.88, 0.99] & 0.58 [0.37, 0.82] & 0.81 [0.52, 1.09] & 1.89 [1.51, 2.43] & 68 & 84 \\
-  & Unanchored & 0.81 [0.70, 0.94] & 1.51 [1.04, 2.02] & 1.98 [1.47, 2.44] & 5.01 [3.09, 8.43] & 32 & 44 \\
+  & Unanchored & 0.81 [0.70, 0.94] & 1.51 [1.04, 2.02] & 1.98 [1.47, 2.44] & 5.00 [3.09, 8.43] & 32 & 44 \\
 \addlinespace
 Reference & Carry-Forward & 0.96 & 0.47 & 0.78 & 1.69 & --- & --- \\
 \midrule
@@ -1431,7 +1431,7 @@ Substitution & Arbitrary Ceiling & CI & 4 & 0.053 & 0.075 & 4 & 4 & 0.007 \\
   & Frontier Remap & CI & 4 & 0.223 & 0.250 & 4 & 4 & $<0.001$ \\
   &  & MAE & 4 & 2.43 & 2.64 & 4 & 4 & $<0.001$ \\
   &  & RMSE & 4 & 2.97 & 3.42 & 4 & 4 & $<0.001$ \\
-  &  & GMME & 4 & 38.14 & 56.09 & 4 & 4 & $<0.001$ \\
+  &  & GMME & 4 & 38.16 & 56.09 & 4 & 4 & $<0.001$ \\
 \addlinespace
 Temporal & Frontier Exclusion & CI & 12 & 0.045 & 0.129 & 12 & 0 & 0.253 \\
   &  & MAE & 12 & 1.35 & 1.97 & 12 & 12 & 0.002 \\
@@ -1487,12 +1487,13 @@ Reference & Carry-Forward & None & Later rate estimated as $\ln(1 + \bar{r}_A)$ 
 All formulations use the original training folds, 3 GLMs, 4 resampling regimes, and nested penalty selection from $\lambda \in \{1, 2, 5, 10\}$ by inner $4$-Fold-CV (\nameref{sec:utilization}). Offsets enter the logarithmic link with unit coefficient, and the cap is the upper limit placed on $\ln \widehat{r}$ (\nameref{sec:far}). $\widehat{y}^{*}$ is the frontier estimate (Eq.~\ref{eq:frontier}), out-of-sample for withheld and inner validation systems and in-sample for training systems, and $e$ the EVT statistic (Eq.~\ref{eq:evt}). Frontier Exclusion is unanchored estimation, which is also evaluated in every temporal division. The arbitrary ceiling is computed separately within each outer and inner training set. Feature Match Offset trains the two-stage formulation on the same 21 graph invariants and 7 process signatures to target $y$, and appends the EVT statistic to $u$ as a 7th coordinate prior to standardization. Frontier Remap samples permutations uniformly subject to $\pi(i) \ne i$ for all 25 systems from a generator with seed 42, and each system retains its own $e$ and $u'$. Temporal divisions require at least 3 intervals in each window and hold graph invariants static, where subscript $A$ denotes quantities computed from the prior window. The 50\% division under domain-level LOGO-CV is the primary temporal setting. Inference uses the 15 paired estimator-by-domain cells (3 GLM estimators $\times$ 5 broad domains); metric aggregation, margins, and Holm comparison sets are specified across test summaries (Tables~\ref{tab:si-transfer-equivalence}, \ref{tab:si-superiority}, \ref{tab:si-temporal-tests}, and \ref{tab:si-support}).
 \end{minipage}
 \end{table}
-
 \clearpage
+
+%% notes
 \subsection*{Note S1: Corpus Processing Conventions}
 \phantomsection
 \label{sec:si-note-processing}
-The \textbf{\textit{federal}} series excluded awards with non-positive amounts or start dates outside 2011-01-01 to 2024-12-31. Zero speeds were treated as missing in the \textbf{\textit{metrla}} series (8.1\% of readings) and as readings in the \textbf{\textit{pemsbay}} series (0.003\% of readings). The \textbf{\textit{montevideo}} series excluded the first 4 hours lost to loader lag as well as the final 20 hours of the 744-hour source that did not complete a day.
+The \textbf{\textit{federal}} series excluded awards with non-positive amounts or start dates outside 2011-01-01 to 2024-12-31. Zero speeds were treated as missing in the \textbf{\textit{metrla}} series (8.1\% of readings) and as readings in the \textbf{\textit{pemsbay}} series (0.003\% of readings). The \textbf{\textit{montevideo}} series excluded the first 4 hours lost to loader lag as well as the final 20 hours of the 744-hour source that did not complete a day. The \textbf{\textit{auger}} series excluded 80 records that repeated an event identifier and GPS timestamp within or across the source summary tables.
 
 GPS timestamps in the \textbf{\textit{auger}} and \textbf{\textit{gwosc}} series were converted to UTC without leap-second correction. Applying it would have moved 19 \textbf{\textit{auger}} events and no \textbf{\textit{gwosc}} events to another day. The \textbf{\textit{crop}} network retained 12 nodes and 30 edges from studies whose visits were missing dates. Identical matches of country names to lending metadata left 23 regional aggregates and spelling variants isolated in the \textbf{\textit{world}} network.
 
