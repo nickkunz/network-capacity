@@ -73,7 +73,7 @@ The repository follows the structure below:
 
     The repository includes the encoded corpus `data/main.csv` and 2 of the 25 systems (`amazon` and `idling`) in `data/processed`, `data/falsified`, and `data/perturbed` as examples.
     
-    The complete data used in the papers are archived on figshare (DOI: [TBD](https://doi.org/TBD)). Download the archive and extract it into the `data` folder to reproduce the reported results.
+    The complete data used in the papers are archived at: [10.6084/m9.figshare.35235892](https://doi.org/10.6084/m9.figshare.35235892). Download the archive and extract it into the `data` folder to reproduce the reported results.
 
     Alternatively, regenerate the data from the project folder.
     ```bash
