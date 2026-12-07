@@ -438,7 +438,7 @@ All margins $\delta$ were empirically derived based on interquartile ranges (IQR
 
 Rank-biserial effect sizes were computed as $r = (W_{+} - W_{-})/(W_{+} + W_{-})$ from nonzero, unshifted paired differences \citep{ref71}. Here $W_{+}$ and $W_{-}$ are the sums of ranks of absolute differences with positive and negative signs, respectively, with average ranks for ties.
 
-Full-corpus consensus tests were descriptive (Fig.~\ref{fig:consensus}). Each estimator's predictions were averaged across training seeds. For stochastic perturbations, realizations were paired before computing estimation-observation and pairwise model CI. Pairwise model consensus was the median CI across the 36 distinct estimator pairs. Original data fits were frozen for evaluation on the highest intensity perturbed corpora and the falsified corpora. Ablations were refit on the full original corpus.
+Full-corpus consensus tests were descriptive (Fig.~\ref{fig:consensus}). Each estimator's predictions were averaged across training seeds. For stochastic perturbations, realizations were paired before computing estimation-observation and pairwise model CI. Pairwise model consensus was the median CI across the 36 distinct estimator pairs. Original data fits were frozen for evaluation on the perturbed corpora at the highest tested intensity and the falsified corpora. Ablations were refit on the full original corpus.
 
 %% implementation
 \subsection*{Implementation and Reproducibility}
@@ -455,9 +455,10 @@ All stochastic procedures started from random seed 42 with repeat indices applie
 \texttt{PyTorch 2.9.0} deterministic algorithms were executed in warn-only mode and execution defaulted to CUDA when GPU resources were available and CPU otherwise. Results reproduced with the code repository, corpus, and environment specifications are subject to floating-point imprecision.
 
 \section*{Data, Materials, and Software Availability}
-\label{sec:data}
-\label{sec:code}
-The corpus was collated from publicly available data sources (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). The records and scripts, along with the notebooks that reproduce every figure and table are distributed with the source code repository at \url{https://github.com/nickkunz/network-capacity}.
+\label{sec:data-code}
+The corpus was collated from publicly available data sources (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). The records are archived at: \url{https://doi.org/10.6084/m9.figshare.35235892}. 
+
+The scripts and notebooks that reproduce every result, figure, and table are distributed with the source code repository at: \url{https://github.com/nickkunz/network-capacity}.
 
 \section*{Acknowledgments}
 \label{sec:acknowledge}
