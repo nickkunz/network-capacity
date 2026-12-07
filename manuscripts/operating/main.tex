@@ -515,7 +515,7 @@ Paired differences were summarized by their median. All comparisons used One-Sid
 
 For a margin $\delta > 0$, resampling equivalence used TOST~\citep{ref47} of $H_{01}: \theta \le -\delta$ and $H_{02}: \theta \ge \delta$, with paired differences computed as comparison regime minus domain-level LOGO-CV. Equivalence required rejection of both nulls with the TOST $p$-value taken as the larger of the 2 one-sided values \citep{ref78}. Margins were empirically derived as the IQR across the 3 GLM-level means under domain-level LOGO-CV, rounded up to 2 decimal places to keep every margin positive ($\delta_{\mathrm{CI}} = 0.01$, $\delta_{\mathrm{MAE}} = 0.25$, $\delta_{\mathrm{RMSE}} = 0.26$, and $\delta_{\mathrm{GMME}} = 0.57$). Margins therefore reflected the dispersion between GLMs.
 
-Component ablation, substitution, and temporal separation tested superiority of SCT-FAR over each alternative. Paired differences were such that positive values favored SCT-FAR. That is, SCT-FAR minus alternative for CI, and alternative minus SCT-FAR for MAE, RMSE, and GMME. Each test assessed $H_0: \theta \le 0$ versus $H_1: \theta > 0$. Superiority required rejection of the null and a positive median paired difference.
+Component ablation, substitution, and temporal separation tested superiority of SCT-FAR over each alternative. Paired differences were such that positive values favored SCT-FAR. That is, they were SCT-FAR minus alternative for CI and alternative minus SCT-FAR for MAE, RMSE, and GMME. Each test assessed $H_0: \theta \le 0$ versus $H_1: \theta > 0$. Superiority required rejection of the null and a positive median paired difference.
 
 Holm-Bonferroni adjustments (Holm-adjusted $p$, denoted $p_{\mathrm H}$) \citep{ref46} used a significance threshold of 0.05 separately for each metric within 4 comparison sets: 3 resampling regimes, 7 alternative formulations under domain-level LOGO-CV, all 28 combinations of alternative formulation and resampling regime, and all 12 combinations of temporal division and resampling regime. The primary temporal setting was adjusted within the 12 temporal comparisons.
 
@@ -540,9 +540,10 @@ All stochastic procedures started from random seed 42 with repeat indices applie
 All estimators are deterministic given their training sets and seeds. Results reproduced with the code repository, corpus, and environment specifications are subject to floating-point imprecision.
 
 \section*{Data, Materials, and Software Availability}
-\label{sec:data}
-\label{sec:code}
-The corpus was collated from publicly available data sources (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). The records and scripts, along with the notebooks that reproduce every figure and table are distributed with the source code repository at \url{https://github.com/nickkunz/network-capacity}.
+\label{sec:data-code}
+The corpus was collated from publicly available data sources (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). The records are archived at: \url{https://doi.org/10.6084/m9.figshare.35235892}. 
+
+The scripts and notebooks that reproduce every result, figure, and table are distributed with the source code repository at: \url{https://github.com/nickkunz/network-capacity}.
 
 \section*{Acknowledgments}
 \label{sec:acknowledge}
