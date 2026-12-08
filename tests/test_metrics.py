@@ -366,7 +366,7 @@ class WindmillEventTests(unittest.TestCase):
 
 class SpecMarginalDeltaTests(unittest.TestCase):
 
-    def test_spec_marginal_delta_floors_to_decimal(self) -> None:
+    def test_spec_marginal_delta_rounds_up_to_decimal(self) -> None:
         results = pd.DataFrame(
             {
                 "reference": ["baseline", "baseline"],
@@ -393,8 +393,8 @@ class SpecMarginalDeltaTests(unittest.TestCase):
             decimals = 2,
         )
 
-        self.assertEqual(ei_margin, 0.10)
-        self.assertEqual(ci_margin, 0.10)
+        self.assertEqual(ei_margin, 0.11)
+        self.assertEqual(ci_margin, 0.11)
 
 
 class PerturbationStatisticsTests(unittest.TestCase):

@@ -332,9 +332,9 @@ class TransferFigureTests(unittest.TestCase):
                 self.assertEqual(first = mcolors.to_hex(c = guide.get_color()).upper(), second = "#8A8A8A")
 
             ## verify delta tick labels in grey italic with matching panel text size
-            delta_texts = {text.get_text(): text for text in ax.texts if text.get_text() in {"+δ", "-δ"}}
+            delta_texts = {text.get_text(): text for text in ax.texts if text.get_text() in {"+δ", "−δ"}}
             self.assertIn(member = "+δ", container = delta_texts)
-            self.assertIn(member = "-δ", container = delta_texts)
+            self.assertIn(member = "−δ", container = delta_texts)
             for text_artist in delta_texts.values():
                 self.assertEqual(first = mcolors.to_hex(c = text_artist.get_color()).upper(), second = "#8A8A8A")
                 self.assertEqual(first = text_artist.get_fontstyle(), second = "italic")

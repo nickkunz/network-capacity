@@ -39,6 +39,7 @@
 \usepackage[none]{hyphenat}
 
 \graphicspath{{figures/}}
+\captionsetup[figure]{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,name=Fig.}
 
 %% doc settings
 \hyphenchar\font=-1 % suppress hyphenation
@@ -58,7 +59,9 @@
     colorlinks=true,
     linkcolor=red,
     urlcolor=red,
-    citecolor=red
+    citecolor=red,
+    pdftitle={A General Capacity Frontier of Complex Networks},
+    pdfauthor={Nicholas Kunz, H. Oliver Gao}
 }
 
 %% figs
@@ -135,7 +138,7 @@
 %% page nums
 \pagestyle{fancy}
 \fancyhf{}
-\fancyfoot[C]{Pg. \thepage \space of \pageref*{LastPage}}
+\fancyfoot[C]{Pg. \thepage \space of \pageref*{MainLastPage}}
 \renewcommand{\headrulewidth}{0pt}
 
 %% begin doc
@@ -156,7 +159,7 @@
 %% abstract
 \begin{abstract}
 \noindent
-    From cells to cities, ecosystems to economies, complex networks exhibit peak intensities that define their empirical limit. Estimating these limits traditionally requires domain-specific knowledge. We demonstrate that a wide range of complex networks share a capacity frontier that constrains these maxima. We formalize this regularity by proposing Structural Capacity Theory (SCT) for Network Substrate Structured Systems (N3S). These systems couple a fixed network substrate with an observable dynamical process. The frontier is learned from a vector representation of the network substrate and modulated log-additively by a vector representation of the dynamical process. Across maximum rates that spanned more than 5 orders of magnitude (${\sim}$440,000$\times$), frontiers trained on one set of domains reliably bound maxima of entirely different ones without observing their peak intensities or simulating their dynamics. Independent learning paradigms converge on consistent upper bounds. Frontier performance is stable under perturbation, yet degrades under deliberate falsification, with no performance gain under ablation. These findings support the capacity frontier as a generalizable constraint that describes how network structure bounds dynamical processes across otherwise unrelated systems.
+    From cells to cities, ecosystems to economies, complex networks exhibit peak intensities that define their empirical limits. Estimating these limits traditionally requires domain-specific knowledge. We demonstrate that a wide range of complex networks share a capacity frontier that constrains these maxima. We formalize this regularity by proposing Structural Capacity Theory (SCT) for Network Substrate Structured Systems (N3S). These systems couple a fixed network substrate with an observable dynamical process. The frontier is learned from a vector representation of the network substrate and modulated log-additively by a vector representation of the dynamical process. Across maximum rates that span more than 5 orders of magnitude (${\sim}$440,000$\times$), frontiers trained on one set of domains reliably bound maxima of entirely different ones without observing their peak intensities or simulating their dynamics. Independent learning paradigms converge on consistent upper bounds. Frontier performance is largely stable under perturbation, yet degrades under deliberate falsification, with no performance gain under ablation. These findings support the capacity frontier as a generalizable constraint that describes how network structure bounds dynamical processes across otherwise unrelated systems.
 \end{abstract}
 
 %% classifications and keywords
@@ -182,13 +185,13 @@
 \label{sec:intro}
 Maxima are fundamental features of complex networks. Understanding them is important because they often mark where critical thresholds are met that cause material changes in network behavior \citep{ref01, ref02, ref16, ref33, ref34}. For example, a regulatory network that exceeds its threshold of localized molecular activity changes regimes \citep{ref25,ref02}. A transportation network that exceeds its carrying capacity changes behavior primarily by congestion, not by design \citep{ref03,ref04}. Although it is known that network maxima can affect network behavior, understanding \textit{how} traditionally requires domain-specific knowledge \citep{ref02,ref03}. Whether or not network maxima have a common regularity across domains is still an open question \citep{ref13,ref14,ref15}. Addressing it requires a shared basis of comparison.
 
-In the previous examples, network structure formed the basis on which a dynamical process occurred \citep{ref02, ref03, ref04, ref05, ref15, ref33}. Size, connectivity, spectral organization, and other topological characteristics constrain network throughput \citep{ref07,ref08,ref28,ref35}, propagation \citep{ref09,ref10,ref30}, synchronization \citep{ref11}, controllability \citep{ref27}, and spatial transport \citep{ref32}. The same network substrate can have different limits depending on the observational definition, activity attribution, temporal aggregation, and measurement regime \citep{ref06,ref26,ref12}. Conversely, structurally distinct substrates and dynamical processes can exhibit comparable limits under shared measurement conventions and operational definitions \citep{ref17,ref18,ref24,ref15}. In both cases, maxima reflect the network substrate and the dynamical process by which observations are attributed, generated, and measured.
+In the previous examples, network structure forms the basis on which a dynamical process occurs \citep{ref02, ref03, ref04, ref05, ref15, ref33}. Size, connectivity, spectral organization, and other topological characteristics constrain network throughput \citep{ref07,ref08,ref28,ref35}, propagation \citep{ref09,ref10,ref30}, synchronization \citep{ref11}, controllability \citep{ref27}, and spatial transport \citep{ref32}. The same network substrate can have different limits depending on the observational definition, activity attribution, temporal aggregation, and measurement regime \citep{ref06,ref26,ref12}. Conversely, structurally distinct substrates and dynamical processes can exhibit comparable limits under shared measurement conventions and operational definitions \citep{ref17,ref18,ref24,ref15}. In both cases, maxima reflect the network substrate and the dynamical process by which observations are attributed, generated, and measured.
 
 We propose Network Substrate Structured Systems (N3S) as a class of systems for which this coupling can be evaluated. An N3S is defined by a fixed network substrate, an observable dynamical process that corresponds to that substrate, and a measurable maximum rate that corresponds to that dynamical process (Fig.~\ref{fig:concept}). Membership is determined from the observations a given system naturally provides so that the scope of the theory is fixed before it is tested. Structural Capacity Theory (SCT) proposes that maxima from any N3S are comparable when represented in a shared coordinate system, and within that representation, maxima are constrained by a common capacity frontier.
 
-We estimate the capacity frontier as a covariate-dependent upper envelope \citep{ref103,ref111}. Typical network activity can be captured by central tendencies, but the area of interest is the ceiling, so the estimators are trained as such \citep{ref19,ref20,ref21,ref22,ref23,ref31,ref29}. The system's network substrate $G$ and dynamical process $S$ are encoded as graph invariants $x$ and process signatures $z$, and standardized to $x'$ and $z'$, respectively. The capacity frontier $F(x', z') = f_C(x') + f_R(z')$ (Eq.~\eqref{eq:frontier}) log-additively bounds the log-transformed maximum rate $y^* = \ln(1 + r_{\max})$ (Eq.~\eqref{eq:maximum}). The frontier is strictly empirical. It permits a small fraction of observations to cross it and carries no claim of analytical containment.
+We estimate the capacity frontier as a covariate-dependent upper envelope \citep{ref103,ref111}. Typical network activity can be captured by central tendencies, but the area of interest is the ceiling, so the estimators are trained as such \citep{ref19,ref20,ref21,ref22,ref23,ref31,ref29}. Each system's network substrate $G$ and dynamical process $S$ are encoded as graph invariants $x$ and process signatures $z$, and standardized to $x'$ and $z'$, respectively. The capacity frontier $F(x', z') = f_C(x') + f_R(z')$ (Eq.~\ref{eq:frontier}) log-additively bounds the log-transformed maximum rate $y^* = \ln(1 + r_{\max})$ (Eq.~\ref{eq:maximum}). The frontier is strictly empirical. It permits a small fraction of observations to cross it and carries no claim of analytical containment.
 
-We evaluate whether this formulation supports a transferable, consistent, stable, falsifiable, and decomposable capacity frontier. We found a frontier that bounded maxima from out-of-sample systems using Leave-One-Group-Out Cross-Validation (LOGO-CV) and repeated $k$-Fold Cross-Validation ($k$-Fold-CV) with equivalent performance. Independent estimators from 3 distinct learning paradigms predicted consistent frontier values. Perturbations to network substrates, graph invariants, dynamical processes, and process signatures preserved frontier performance. By contrast, 3 falsification procedures that deliberately destroyed the representation–target correspondence degraded frontier performance, which retraining could not recover. Finally, ablations that tested simpler and more complex alternative formulations did not meaningfully improve the performance of the frontier.
+We evaluate whether this formulation supports a transferable, consistent, stable, falsifiable, and decomposable capacity frontier. We found a frontier that bounded maxima from out-of-sample systems using Leave-One-Group-Out Cross-Validation (LOGO-CV) and repeated $k$-Fold Cross-Validation ($k$-Fold-CV) with equivalent performance. Across 3 distinct learning paradigms, 9 independent estimators predicted consistent frontier values. Frontier efficiency was preserved under 12 perturbations to network substrates, graph invariants, dynamical processes, and process signatures, and consensus under 11. By contrast, 3 falsification procedures that deliberately destroyed the representation–target correspondence degraded frontier performance, which retraining could not recover. Finally, 4 ablations that tested simpler and more complex alternative formulations did not meaningfully improve the performance of the frontier.
 
 
 %% fig 1
@@ -196,7 +199,7 @@ We evaluate whether this formulation supports a transferable, consistent, stable
 \centering
 \includegraphics[width=\linewidth]{fig1.pdf}
 \caption{
-    \textbf{Conceptual representation of Structural Capacity Theory (SCT).} Schematic illustration of Network Substrate Structured Systems (N3S). The network substrate $G$ (blue graph, bottom) is encoded as a standardized vector $x'$ on the structural plane. The dynamical process $S$ (pink markers, top) produces observations attributed to network substrate elements and encoded as a standardized vector $z'$ on the dynamics plane. The curved manifold (purple surface, middle) represents the capacity frontier $F(x', z') = f_C(x') + f_R(z')$, where the learned structural component $f_C(x')$ is modulated log-additively by the learned process component $f_R(z')$ to estimate capacity frontier values $\widehat{y}^*$ (gold points, middle).
+    Conceptual representation of Structural Capacity Theory (SCT). Schematic illustration of Network Substrate Structured Systems (N3S). The network substrate $G$ (blue graph, bottom) is encoded as a standardized vector $x'$ on the structural plane. The dynamical process $S$ (pink markers, top) produces observations attributed to network substrate elements and encoded as a standardized vector $z'$ on the dynamics plane. The curved manifold (purple surface, middle) represents the capacity frontier $F(x', z') = f_C(x') + f_R(z')$, where the learned structural component $f_C(x')$ is modulated log-additively by the learned process component $f_R(z')$ to estimate capacity frontier values $\widehat{y}^*$ (gold points, middle).
 }
 \label{fig:concept}
 \end{figure}
@@ -211,99 +214,98 @@ We evaluate whether this formulation supports a transferable, consistent, stable
 \label{sub-sec:shared}
 Encoding all systems as paired network substrate and dynamical process vectors placed unrelated phenomena within a shared coordinate system (Fig.~\ref{fig:concept}; \textit{SI Appendix}, Table~\ref{tab:si-corpus}). The corpus of 25 systems contained 5 broad domains: Earth \& Physical Sciences, Life Sciences \& Medicine, Technology \& Information, Trade \& Institutions, and Transportation \& Infrastructure. Each of the 5 broad domains contained 5 individual disciplines. Their measurements did not share units before encoding. Maximum rates ranged from 3 to 1,323,743 observations per day that spanned more than 5 orders of magnitude (${\sim}$440,000$\times$). The network substrate vector $x$ admitted 21 graph invariants (\textit{SI Appendix}, Table~\ref{tab:si-features}). The dynamical process vector $z$ admitted 7 process signatures (\textit{SI Appendix}, Table~\ref{tab:si-signatures}). Both vectors were selected under prespecified criteria and standardized to $x'$ and $z'$, respectively (\nameref{sec:encoding}). This encoding recast every system with the same number of dimensions despite large differences in substance, scale, and dynamics. It made the diverse corpus of 25 systems directly comparable.
 
-Within this shared representation, the capacity frontier bounded maxima across the corpus (\textit{SI Appendix}, Table~\ref{tab:si-transfer}). Under repeated $k$-Fold-CV, the frontier was fit on each training set and evaluated on the corresponding test set (\nameref{sec:resampling}). Each test was repeated 30 times to reduce dependence on any single seeded fold. Frontier performance was reported as medians across estimators after averaging them over test folds and repetitions. Under repeated $5$-Fold-CV and repeated $10$-Fold-CV, frontier efficiency was 0.77 and 0.76, respectively. Frontier efficiency was measured using the Efficiency Index (EI) --- the bounded $[0, 1]$ geometric mean of the non-violation rate and two bounded metrics that decreased with violation magnitude and slack relative to the evaluated target scale (\nameref{sec:performance-metrics},~Eq.~\eqref{eq:ei}). There were infrequent frontier violations, low violation magnitude, and consistent slack. Under repeated $5$-Fold-CV, the violation rate was 0.02, mean violation magnitude 0.06, and the mean slack 6.86 log units. Under repeated $10$-Fold-CV, the corresponding values were 0.01, 0.02, and 6.87 log units, respectively. 
-Thus, the shared representation supported a common capacity frontier.
+Within this shared representation, the capacity frontier bounded maxima across the corpus (\textit{SI Appendix}, Table~\ref{tab:si-transfer}). Under repeated $k$-Fold-CV, the frontier was fit on each training set and evaluated on the corresponding test set (\nameref{sec:resampling}). Each test was repeated 30 times to reduce dependence on any single seeded fold. Frontier performance was reported as medians across estimators after averaging them over test folds and repetitions. Under repeated $5$-Fold-CV and repeated $10$-Fold-CV, frontier efficiency was 0.77 and 0.75, respectively. Frontier efficiency was measured using the Efficiency Index (EI) --- the bounded $[0, 1]$ geometric mean of the non-violation rate and 2 bounded metrics that decrease with violation magnitude and slack relative to the evaluated target scale (\nameref{sec:performance-metrics},~Eq.~\ref{eq:ei}). There were infrequent frontier violations, low violation magnitude, and consistent slack. Under repeated $5$-Fold-CV, the violation rate was 0.02, mean violation magnitude 0.06, and mean slack 6.85 log units. Under repeated $10$-Fold-CV, the corresponding values were 0.01, 0.03, and 6.88 log units, respectively. The shared representation therefore supported a common capacity frontier.
 
 \subsection*{Transfer Across Domains}
 \label{sub-sec:transfer}
-A capacity frontier trained without a given domain constrained the maxima of that domain’s disciplines (\textit{SI Appendix}, Table~\ref{tab:si-transfer}). Under domain-level LOGO-CV, the frontier was trained on 4 of the 5 broad domains and evaluated on the 5 individual disciplines in the withheld domain. Frontier efficiency was 0.75, ranging from 0.70 to 0.91 (Fig.~\ref{fig:transfer}a). The violation rate was 0.04, mean violation magnitude 0.08, and mean slack 6.86 log units. Estimation-observation consensus was 0.84, ranging from 0.77 to 0.92 across the same evaluations (Fig.~\ref{fig:transfer}b). Estimation-observation consensus was measured using the Consensus Index (CI) --- the bounded $[0, 1]$ geometric mean of global rank agreement, high-capacity overlap, and non-linear dependence (\nameref{sec:performance-metrics},~Eq.~\eqref{eq:ci}). Each withheld discipline supplied its own graph invariants, process signatures, and maximum rate. It tested domain transfer by out-of-sample training, not prediction in the absence of observation. This established generalization across the tested domains.
+A capacity frontier trained without a given domain constrained the maxima of that domain’s disciplines (\textit{SI Appendix}, Table~\ref{tab:si-transfer}). Under domain-level LOGO-CV, the frontier was trained on 4 of the 5 broad domains and evaluated on the 5 individual disciplines in the withheld domain. Frontier efficiency was 0.75, ranging from 0.70 to 0.91 (Fig.~\ref{fig:transfer}a). The violation rate was 0.04, mean violation magnitude 0.08, and mean slack 6.89 log units. Estimation-observation consensus was 0.84, ranging from 0.77 to 0.90 across the same evaluations (Fig.~\ref{fig:transfer}b). Estimation-observation consensus was measured using the Consensus Index (CI) --- the bounded $[0, 1]$ geometric mean of global rank agreement, high-capacity overlap, and non-linear dependence (\nameref{sec:performance-metrics},~Eq.~\ref{eq:ci}). Each withheld discipline supplied its own graph invariants, process signatures, and maximum rate. It tested domain transfer by out-of-sample training in order to establish generalization.
 
-A capacity frontier trained without a given discipline also bounded that discipline’s maxima. Withholding a single discipline tested generalization similarly to domain-level LOGO-CV, but at a higher resolution. Under discipline-level LOGO-CV, the frontier was trained on 24 of the 25 disciplines and evaluated on the one that was withheld, effectively Leave-One-Out Cross-Validation (LOO-CV). In this resampling regime, frontier efficiency was 0.73, ranging from 0.52 to 0.90 across disciplines. The violation rate was 0.00, mean violation magnitude 0.00, and mean slack 6.12 log units. Estimation-observation consensus was 0.82 based on out-of-sample predictions pooled within each of the 5 broad domains, ranging from 0.77 to 0.92 across domains. Violations were less common and smaller than under domain-level LOGO-CV. The experiment could not determine whether these differences reflected denser coverage of the coordinate system by in-sample disciplines or differences in test set size and metric aggregation. Nevertheless, the frontier generalized to out-of-sample disciplines similarly to out-of-sample domains.
-
-The capacity frontier achieved equivalent frontier performance across resampling regimes. Using the repeated $k$-Fold-CV results (\nameref{sub-sec:shared}), paired differences in frontier performance between domain-level LOGO-CV and repeated $k$-Fold-CV were tested across disciplines within the 5 broad domains (Fig.~\ref{fig:transfer}c). Paired differences were computed by subtracting domain-level LOGO-CV results from those contained in the comparative resampling regime, where negative values indicated lower performance. Median paired differences in frontier efficiency were 0.00 for all resampling regimes. Median paired differences in estimation-observation consensus were at most 0.01 in magnitude under the same evaluation. Paired Wilcoxon Two One-Sided Tests (TOST) across 45 estimator-by-domain comparisons supported equivalence (\nameref{sec:si-stat-conventions}) within their empirically derived margins ($\delta_{\mathrm{EI}} = 0.02$ and $\delta_{\mathrm{CI}} = 0.11$, all Holm-adjusted $p < 0.001$; \textit{SI Appendix}, Table~\ref{tab:si-transfer-equivalence}). Withholding broad domains and individual disciplines preserved frontier performance when compared to repeated random resampling. Therefore, domain generalization did not depend on any single tested resampling regime.
-
-\subsection*{Consensus Across Paradigms}
-\label{sub-sec:consensus}
-The capacity frontier was consistent across learning paradigms (Fig.~\ref{fig:consensus}). There were 9 independent estimators across 3 distinct learning paradigms, all of which broadly agreed on their predicted frontier values. The learning paradigms were linear parametric, non-linear ensemble, and neural networks (\nameref{sec:frontier-learning}). All models were trained on the same vectors $x'$ and $z'$ while the estimators differed in functional form, regularization, and optimization. Each test was repeated 30 times to reduce sensitivity to parameter initialization and optimization stochasticity. Predicted frontier values were averaged across repetitions. Pairwise model consensus across all 36 pairs of seed-averaged predictions was 0.90 (Fig.~\ref{fig:consensus}a). A geometric mean this close to 1 simultaneously required high rank agreement, top-weighted overlap, and statistical dependence, such that no single component could carry the outcome. Rescaled Spearman rank correlation ($\rho_s^{+}$), Rank-Biased Overlap (RBO), and distance correlation ($\mathrm{dCor}$) were 0.95, 0.86, and 0.91, respectively. The agreement was evaluated on in-sample analyses using full-corpus fits. Consensus across the tested learning paradigms indicated that the frontier was unlikely an artifact of inductive bias (Fig.~\ref{fig:consensus}b).
+A capacity frontier trained without a given discipline also bounded that discipline’s maxima. Withholding a single discipline tested generalization similarly to domain-level LOGO-CV, but at a finer resolution. Under discipline-level LOGO-CV, the frontier was trained on 24 of the 25 disciplines and evaluated on the one that was withheld, effectively Leave-One-Out Cross-Validation (LOO-CV). In this resampling regime, frontier efficiency was 0.73, ranging from 0.52 to 0.90 across disciplines. The violation rate was 0.00, mean violation magnitude 0.00, and mean slack 6.15 log units. Estimation-observation consensus was 0.82 based on out-of-sample predictions pooled within each of the 5 broad domains, ranging from 0.77 to 0.93 across domains. Violations were less common and smaller than under domain-level LOGO-CV. The experiment could not determine whether these differences reflected denser coverage of the coordinate system by in-sample disciplines or differences in test set size and metric aggregation. Nevertheless, the frontier generalized to out-of-sample disciplines similarly to out-of-sample domains.
 
 %% fig 2
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{fig2.pdf}
 \caption{
-    \textbf{Generalization of the capacity frontier.} Domain-level LOGO-CV across 25 systems in 5 broad domains. \textbf{a}. Estimated versus observed log-maxima for each withheld domain. Discipline medians (domain-color markers) fall along domain offsets (domain-color dashed lines) relative to equality (diagonal gray dashed line). Green shading illustrates estimates at or above log-maxima. \textbf{b}. Estimation-observation consensus profiles within withheld domains. Step traces and markers exhibit observed log-maxima (black trace, bottom) and median model estimates (domain-color trace, top), with disciplines ordered by observed maximum and profiles scaled to the unit interval. \textbf{c}. Paired differences in frontier efficiency between repeated $k$-Fold-CV and domain-level LOGO-CV. Markers with vertical intervals exhibit discipline medians and interquartile ranges across models (domain-color intervals), dashed horizontal lines exhibit domain medians (domain-color dashed lines), and the horizontal shading is the equivalence margin ($\pm\delta_{\mathrm{EI}}$, green shaded band). Annotations report (\textbf{a}) domain EI, (\textbf{b}) domain CI, and (\textbf{c}) domain $\Delta\mathrm{EI}$.
+    Generalization of the capacity frontier. Domain-level LOGO-CV across 25 systems in 5 broad domains. \textbf{a}. Observed versus estimated log-maxima for each withheld domain. Discipline medians (domain-color markers) fall along domain medians (domain-color dashed lines) relative to equality (diagonal gray dashed line). Green shading illustrates estimates at or above log-maxima. \textbf{b}. Estimation-observation consensus profiles within withheld domains. Step traces and markers exhibit observed log-maxima (black trace, bottom) and median model estimates (domain-color trace, top), with disciplines ordered by observed maximum and profiles scaled to the unit interval. \textbf{c}. Paired differences in frontier efficiency per discipline between repeated $k$-Fold-CV and domain-level LOGO-CV. Markers with vertical intervals exhibit discipline medians and interquartile ranges across estimators and random resampling regimes (domain-color intervals), dashed horizontal lines exhibit domain medians across disciplines (domain-color dashed lines), and the horizontal shading is the equivalence margin ($\pm\delta_{\mathrm{EI}}$, green shaded band). Annotations report (\textbf{a}) domain EI, (\textbf{b}) domain CI, and (\textbf{c}) domain $\Delta\mathrm{EI}$.
 }
 \label{fig:transfer}
 \end{figure}
-
-
-%% stress tests
-\subsection*{Stable Under Perturbation}
-\label{sub-sec:perturb}
-The capacity frontier was stable under perturbation (Fig.~\ref{fig:tests}a, Fig.~\ref{fig:tests}b; \textit{SI Appendix}, Tables~\ref{tab:si-perturb} and \ref{tab:si-protocol}). There were 12 perturbation procedures that introduced controlled modifications to the vectors $x'$ and $z'$ while preserving the target $y^*$ across 4 categories: network substrates, graph invariants, dynamical processes, and process signatures (\nameref{sec:stress}). Under domain-level LOGO-CV, the frontier was trained on the original data, the model frozen, then evaluated on the perturbed data in the withheld domain. Each test was repeated 30 times and averaged across repetitions to reduce sensitivity to perturbation realization and estimator initialization. Paired differences were computed by subtracting the original results from the perturbed ones across 45 estimator-by-domain comparisons, where negative values indicated lower performance. At the highest tested intensity, median paired differences in frontier efficiency ranged from $-0.02$ to $+0.01$. Median paired differences in estimation-observation consensus were 0.00 for all network and invariant perturbations. Median paired differences in consensus were $-0.11$ for process bootstrapping, $-0.02$ for process scaling, and $-0.06$ for process smoothing. Signature jitter, noise, and subset produced median consensus differences of $-0.01$, $-0.01$, and $-0.04$, respectively. Paired Wilcoxon TOST across 45 estimator-by-domain comparisons supported equivalence for all 12 perturbations within their empirically derived margins ($\delta_{\mathrm{EI}} = 0.08$ and $\delta_{\mathrm{CI}} = 0.14$, all Holm-adjusted $p \leq 0.028$; \textit{SI Appendix}, Table~\ref{tab:si-perturb}). Response curves across normalized perturbation intensities were descriptive, where only the highest perturbation intensity was formally tested. Nevertheless, the frontier could withstand structural modifications, process distortions, and feature noise while remaining reliable.
-
-\subsection*{Degradation Under Falsification}
-\label{sub-sec:falsify}
-The capacity frontier predictably degraded under falsification (Fig.~\ref{fig:tests}c; \textit{SI Appendix}, Tables~\ref{tab:si-falsify} and \ref{tab:si-protocol}). There were 3 falsification procedures that deliberately destroyed the correspondence between the vectors $x'$ and $z'$ and the target $y^*$ in distinct ways: target permutation, random generation, and vector generation (\nameref{sec:stress}). Under domain-level LOGO-CV, the frontier was evaluated by freezing the models after training on the original data, and separately after retraining on the falsified data. Each test was repeated 30 times and averaged across repetitions to reduce sensitivity to estimator initialization and training stochasticity. Paired differences were computed by subtracting the original results from the falsified ones across 45 estimator-by-domain comparisons, where negative values indicated lower performance. Under the frozen model, median paired differences in frontier efficiency were $-0.02$ for target permutation, $-0.04$ for random generation, and $-0.03$ for vector generation. After retraining, median paired differences in frontier efficiency were $-0.09$, $-0.02$, and $-0.03$, respectively. Median paired differences in estimation-observation consensus were $-0.29$, $-0.28$, and $-0.21$ when frozen, and $-0.24$, $-0.18$, and $-0.31$ after retraining, respectively. Paired One-Sided Wilcoxon Signed-Rank Tests supported lower efficiency and lower consensus across all 12 comparisons (all Holm-adjusted $p \le 0.013$ for EI and $p < 0.001$ for CI; \textit{SI Appendix}, Table~\ref{tab:si-falsify}). The falsified corpora served as negative controls that indicated the frontier depended on a true representation–target correspondence.
-
-\subsection*{Parsimony Under Ablation}
-\label{sub-sec:ablate}
-No alternative capacity frontier formulation meaningfully outperformed the log-additive decomposition (Fig.~\ref{fig:tests}d; \textit{SI Appendix}, Tables~\ref{tab:si-ablation} and \ref{tab:si-protocol}). The 4 alternative specifications contained simple ablations: invariants only and signatures only, and complex ablations: joint features and interaction terms (\nameref{sec:stress}). Invariants only trained the frontier as $F(x')$ alone, while signatures only used $F(z')$ alone. Joint features concatenated both vectors into a single-stage fit $F([x', z'])$, while interaction terms augmented the log-additive decomposition as $F(x', z', h')$ with pairwise products $x_j z_k$. Under domain-level LOGO-CV, ablations were fit on each training set and evaluated on the corresponding test set. Each test was repeated 30 times and averaged across repetitions to reduce sensitivity to estimator initialization and training stochasticity. Paired differences were computed by subtracting the original results from the ablated ones across 45 estimator-by-domain comparisons, where negative values indicated lower performance. Median paired differences in frontier efficiency were $-0.02$ for joint features, and $-0.01$ for invariants only, signatures only, and interaction terms. Median paired differences in estimation-observation consensus were $-0.20$ for invariants only, $-0.08$ for signatures only, $-0.27$ for joint features, and $-0.10$ for interaction terms. Paired One-Sided Wilcoxon Signed-Rank Tests supported non-inferiority of the log-additive decomposition to all 4 alternatives in both metrics within their empirically derived margins ($\delta_{\mathrm{EI}} = 0.08$ and $\delta_{\mathrm{CI}} = 0.14$, all Holm-adjusted $p < 0.001$; \textit{SI Appendix}, Table~\ref{tab:si-ablation}). In a separate domain-level LOGO-CV comparison, process signatures predicted the signed residuals of the structural component more accurately than graph invariants did (\nameref{sec:stress}). The median paired reduction in Mean Absolute Error (MAE) was 0.52 log units across 45 estimator-by-domain comparisons (Paired One-Sided Wilcoxon Signed-Rank Test, $p = 0.026$; \textit{SI Appendix}, Table~\ref{tab:si-ablation}). These tests limited alternatives and supported the log-additive decomposition as the parsimonious formulation of the frontier.
 
 %% fig 3
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{fig3.pdf}
 \caption{
-    \textbf{Learning paradigm and estimation-observation consensus.} 9 estimators across 3 distinct learning paradigms agree on full-corpus fits. \textbf{a}. Median estimation-observation consensus $(\widehat{y}^*, y^*)$ by median pairwise model consensus $(\widehat{y}^*_i, \widehat{y}^*_j)$. Numbered points (black markers, white text) label the tests: (1) original, (2) perturbed, (3) falsified, and (4) ablated. Shaded rectangles span coordinate-wise ranges of learning paradigm medians for the original and perturbed conditions (dashed polygon, green) and falsified and ablated conditions (dashed polygon, yellow). \textbf{b}. Median pairwise model consensus $(\widehat{y}^*_i, \widehat{y}^*_j)$ across learning paradigms for each test in \textbf{a} with paradigm agreement along the diagonal axes.
+    Learning paradigm and estimation-observation consensus. Agreement among 9 estimators across 3 distinct learning paradigms on full-corpus fits. \textbf{a}. Median estimation-observation consensus $(\widehat{y}^*, y^*)$ by median pairwise model consensus $(\widehat{y}^*_i, \widehat{y}^*_j)$. Numbered points (black markers, white text) label the tests: (1) original, (2) perturbed, (3) falsified, and (4) ablated. Shaded rectangles span coordinate-wise ranges of learning paradigm medians for the original and perturbed conditions (dashed rectangle, green) and falsified and ablated conditions (dashed rectangle, pale green). \textbf{b}. Median pairwise model consensus $(\widehat{y}^*_i, \widehat{y}^*_j)$ across learning paradigms for each test in \textbf{a} with paradigm agreement along the diagonal axes.
 }
 \label{fig:consensus}
 \end{figure}
 
+The capacity frontier achieved equivalent performance across resampling regimes. Using the repeated $k$-Fold-CV results (\nameref{sub-sec:shared}), paired differences in frontier performance between domain-level LOGO-CV and the other 3 resampling regimes were tested within the 5 broad domains (Fig.~\ref{fig:transfer}c). Paired differences were computed by subtracting domain-level LOGO-CV results from those of each comparative regime, where negative values indicate lower performance. Median paired differences in frontier efficiency were 0.00 for all resampling regimes. Median paired differences in estimation-observation consensus were at most 0.01 in magnitude under the same evaluation. Paired Wilcoxon Two One-Sided Tests (TOST) across 45 estimator-by-domain comparisons supported equivalence (\nameref{sec:si-stat-conventions}) within their empirically derived margins ($\delta_{\mathrm{EI}} = 0.03$ and $\delta_{\mathrm{CI}} = 0.12$, all Holm-adjusted $p < 0.001$; \textit{SI Appendix}, Table~\ref{tab:si-transfer-equivalence}). Withholding broad domains and individual disciplines preserved frontier performance when compared to repeated random resampling. Domain generalization therefore did not depend on any single tested resampling regime.
+
+\subsection*{Consensus Across Paradigms}
+\label{sub-sec:consensus}
+The capacity frontier was consistent across learning paradigms (Fig.~\ref{fig:consensus}). There were 9 independent estimators across 3 distinct learning paradigms, all of which broadly agreed on their predicted frontier values. The learning paradigms were linear parametric, non-linear ensemble, and neural networks (\nameref{sec:frontier-learning}). All estimators were trained on the same vectors $x'$ and $z'$ but differed in functional form, regularization, and optimization. Each test was repeated 30 times to reduce sensitivity to parameter initialization and optimization stochasticity. Predicted frontier values were averaged across repetitions. Median pairwise model consensus across all 36 pairs of seed-averaged predictions was 0.90 (Fig.~\ref{fig:consensus}a). A geometric mean this close to 1 simultaneously requires high rank agreement, top-weighted overlap, and statistical dependence, such that no single component can carry the outcome. Rescaled Spearman rank correlation ($\rho_s^{+}$), Rank-Biased Overlap (RBO), and distance correlation ($\mathrm{dCor}$) were 0.94, 0.86, and 0.91, respectively. Median pairwise model consensus was 0.86 under perturbation at the highest tested intensity, 0.70 under frozen falsification, and 0.59 under ablation (Fig.~\ref{fig:consensus}a). The agreement was evaluated on in-sample analyses using full-corpus fits. Consensus across the tested learning paradigms indicated that the frontier was unlikely an artifact of inductive bias (Fig.~\ref{fig:consensus}b).
+
+%% stress tests
+\subsection*{Stable Under Perturbation}
+\label{sub-sec:perturb}
+The capacity frontier was largely stable under perturbation (Fig.~\ref{fig:tests}a and b; \textit{SI Appendix}, Tables~\ref{tab:si-perturb} and \ref{tab:si-protocol}). There were 12 perturbation procedures that introduced controlled modifications to the vectors $x'$ and $z'$ while preserving the target $y^*$ across 4 categories: network substrates, graph invariants, dynamical processes, and process signatures (\nameref{sec:stress}). Under domain-level LOGO-CV, the frontier was trained on the original data, frozen, and then evaluated on the perturbed data in the withheld domain. Each test was repeated 30 times and averaged across repetitions to reduce sensitivity to perturbation realization and estimator initialization. Paired differences were computed by subtracting the original results from the perturbed ones across 45 estimator-by-domain comparisons, where negative values indicate lower performance. At the highest tested intensity, median paired differences in frontier efficiency ranged from $-0.02$ to $+0.01$. Median paired differences in estimation-observation consensus were 0.00 for all network and invariant perturbations. Median paired differences in consensus were $-0.11$ for process bootstrapping, $-0.01$ for process scaling, and $-0.07$ for process smoothing. Signature jitter, noise, and subset produced median consensus differences of $-0.01$, $-0.02$, and $-0.05$, respectively. Paired Wilcoxon TOST across 45 estimator-by-domain comparisons supported equivalence for all 12 perturbations in frontier efficiency and for 11 of 12 in consensus within their empirically derived margins ($\delta_{\mathrm{EI}} = 0.09$ and $\delta_{\mathrm{CI}} = 0.13$, Holm-adjusted $p \leq 0.020$ for the 23 supported comparisons; \textit{SI Appendix}, Table~\ref{tab:si-perturb}). Response curves across normalized perturbation intensities were descriptive, where only the highest perturbation intensity was formally tested. Nevertheless, the frontier largely withstood structural modifications and feature noise.
+
+\subsection*{Degradation Under Falsification}
+\label{sub-sec:falsify}
+The capacity frontier predictably degraded under falsification (Fig.~\ref{fig:tests}c; \textit{SI Appendix}, Tables~\ref{tab:si-protocol} and \ref{tab:si-falsify}). There were 3 falsification procedures that deliberately destroyed the correspondence between the vectors $x'$ and $z'$ and the target $y^*$ in distinct ways: target permutation, random generation, and vector generation (\nameref{sec:stress}). Under domain-level LOGO-CV, the frontier was evaluated by freezing the models after training on the original data, and separately after retraining on the falsified data. Each test was repeated 30 times and averaged across repetitions to reduce sensitivity to estimator initialization and training stochasticity. Paired differences were computed by subtracting the original results from the falsified ones across 45 estimator-by-domain comparisons, where negative values indicate lower performance. Under the frozen model, median paired differences in frontier efficiency were $-0.02$ for target permutation, $-0.04$ for random generation, and $-0.03$ for vector generation. After retraining, median paired differences in frontier efficiency were $-0.09$, $-0.02$, and $-0.03$, respectively. Median paired differences in estimation-observation consensus were $-0.29$, $-0.28$, and $-0.21$ when frozen, and $-0.24$, $-0.19$, and $-0.31$ after retraining, respectively. Paired One-Sided Wilcoxon Signed-Rank Tests supported lower efficiency and lower consensus for all 3 procedures, both frozen and after retraining (all Holm-adjusted $p \le 0.013$ for EI and $p < 0.001$ for CI; \textit{SI Appendix}, Table~\ref{tab:si-falsify}). The falsified corpora served as negative controls that indicated the frontier depended on a true representation–target correspondence.
+
+%% fig 4
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{fig4.pdf}
 \caption{
-    \textbf{Stress tests of the capacity frontier.} Paired shifts across 45 estimator-by-domain comparisons under domain-level LOGO-CV, computed as test condition minus original condition or alternative formulations minus log-additive decomposition. \textbf{a}. Response curves across normalized intensity for 12 perturbations in 4 categories with $\Delta\mathrm{EI}$ above and $\Delta\mathrm{CI}$ below. Blue lines and shaded bands exhibit medians and IQR, respectively. \textbf{b}. Paired shifts at highest tested perturbation intensity. \textbf{c}. Falsification shifts under frozen and retrain frontiers for 3 falsification procedures. The red quadrant marks joint degradation ($\Delta\mathrm{EI} < 0$, $\Delta\mathrm{CI} < 0$). \textbf{d}. Simple (Invariants Only, Signatures Only) and Complex (Joint Features, Interaction Terms) alternative formulations compared with the log-additive decomposition. In \textbf{b--d}, faint points exhibit individual comparisons and solid points exhibit coordinate-wise medians connected to the origin. Green regions (\textbf{a}, \textbf{b}) mark perturbation equivalence margins ($\delta_{\mathrm{EI}} = 0.08$, $\delta_{\mathrm{CI}} = 0.14$), and the yellow region (\textbf{d}) marks the ablation non-inferiority margin ($\delta_{\mathrm{EI}} = 0.08$, $\delta_{\mathrm{CI}} = 0.14$).
+    Stress tests of the capacity frontier. Paired shifts across 45 estimator-by-domain comparisons under domain-level LOGO-CV, computed as test condition minus original condition or alternative formulations minus log-additive decomposition. \textbf{a}. Response curves across normalized intensity for 12 perturbations in 4 categories with $\Delta\mathrm{EI}$ above and $\Delta\mathrm{CI}$ below. Blue lines and shaded bands exhibit medians and interquartile ranges (IQR), respectively. \textbf{b}. $\Delta\mathrm{EI}$ by $\Delta\mathrm{CI}$ at the highest tested perturbation intensity. \textbf{c}. Falsification shifts under frozen and retrained frontiers for 3 falsification procedures. The red quadrant marks joint degradation ($\Delta\mathrm{EI} < 0$, $\Delta\mathrm{CI} < 0$). \textbf{d}. Simple (Invariants Only, Signatures Only) and Complex (Joint Features, Interaction Terms) alternative formulations compared with the log-additive decomposition. In \textbf{b--d}, which share these axes, faint points exhibit individual comparisons and solid points exhibit coordinate-wise medians connected to the origin. Green regions (\textbf{a}, \textbf{b}) mark perturbation equivalence margins ($\delta_{\mathrm{EI}} = 0.09$, $\delta_{\mathrm{CI}} = 0.13$), and the yellow region (\textbf{d}) marks the ablation non-inferiority margin ($\delta_{\mathrm{EI}} = 0.09$, $\delta_{\mathrm{CI}} = 0.13$). Annotations report (\textbf{b--d}) median $\Delta\mathrm{EI}$ and $\Delta\mathrm{CI}$ pooled within each subpanel.
 }
 \label{fig:tests}
 \end{figure}
+
+\subsection*{Parsimony Under Ablation}
+\label{sub-sec:ablate}
+No alternative capacity frontier formulation meaningfully outperformed the log-additive decomposition (Fig.~\ref{fig:tests}d; \textit{SI Appendix}, Tables~\ref{tab:si-protocol} and \ref{tab:si-ablation}). The 4 alternative formulations contained simple ablations: invariants only and signatures only, and complex ablations: joint features and interaction terms (\nameref{sec:stress}). Invariants only trained the frontier as $F(x')$ alone, while signatures only used $F(z')$ alone. Joint features concatenated both vectors into a single-stage fit $F([x', z'])$, while interaction terms augmented the log-additive decomposition as $F(x', z', h')$ with pairwise products $x_j z_k$. Under domain-level LOGO-CV, ablations were fit on each training set and evaluated on the corresponding test set. Each test was repeated 30 times and averaged across repetitions to reduce sensitivity to estimator initialization and training stochasticity. Paired differences were computed by subtracting the original results from the ablated ones across 45 estimator-by-domain comparisons, where negative values indicate lower performance. Median paired differences in frontier efficiency were $-0.02$ for joint features, and $-0.01$ for invariants only, signatures only, and interaction terms. Median paired differences in estimation-observation consensus were $-0.20$ for invariants only, $-0.10$ for signatures only, $-0.29$ for joint features, and $-0.09$ for interaction terms. Paired One-Sided Wilcoxon Signed-Rank Tests supported non-inferiority of the log-additive decomposition to all 4 alternatives in both metrics within their empirically derived margins ($\delta_{\mathrm{EI}} = 0.09$ and $\delta_{\mathrm{CI}} = 0.13$, all Holm-adjusted $p < 0.001$; \textit{SI Appendix}, Table~\ref{tab:si-ablation}). In a separate domain-level LOGO-CV comparison, process signatures predicted the signed residuals of the structural component more accurately than graph invariants did (\nameref{sec:stress}). The median paired reduction in Mean Absolute Error (MAE) was 0.56 log units across 45 estimator-by-domain comparisons (Paired One-Sided Wilcoxon Signed-Rank Test, $p = 0.023$; \textit{SI Appendix}, Table~\ref{tab:si-ablation}). These tests therefore supported the log-additive decomposition as the parsimonious formulation of the frontier.
 
 %% discussion
 \section*{Discussion}
 \label{sec:discussion}
 
-The capacity frontier constrains maxima across disciplinary boundaries. A frontier with either a broad domain or individual discipline withheld from training bounded maximum rates that spanned more than 5 orders of magnitude (${\sim}$440,000$\times$) with performance comparable to repeated random resampling. Information from one system was therefore useful for estimating maxima in another despite differences in subject, size, scale, units, and dynamics. These comparisons provide a basis for asking which constraints are shared across systems and which depend on domain specificity. Capacity estimation can therefore use empirical evidence beyond a system’s own substantive boundary.
+The capacity frontier constrains maxima across disciplinary boundaries. A frontier with either a broad domain or individual discipline withheld from training bounded maximum rates that spanned more than 5 orders of magnitude (${\sim}$440,000$\times$) with performance comparable to repeated random resampling. Information from one system was useful for estimating maxima in another despite differences in substance, size, scale, units, and dynamics. These comparisons provide a basis for asking which constraints are shared across systems and which depend on domain specificity. Capacity estimation can therefore use empirical evidence beyond a system’s own substantive boundary.
 
-A model of a system's dynamical process is not a requirement of the capacity frontier. Graph invariants and process signatures support capacity estimation without training domain-specific models or simulating their dynamics. Domain-specific models are still important for causal explanation and intervention, but SCT provides a standard benchmark as a complement. Interpreting this benchmark requires additional inquiry, as the reported slack lay nearly 3 orders of magnitude (${\sim}$950$\times$) higher than the maximum rate. This gap may reflect a loose envelope, unequal observation windows, differences in measurements, or a combination of them. Although the meaning of the slack remains unclear, the frontier still reliably bounds maxima without a traditional model of the underlying dynamics.
+A model of a system's dynamical process is not a requirement of the capacity frontier. Graph invariants and process signatures support capacity estimation without training domain-specific models or simulating their dynamics. Domain-specific models are still important for causal explanation and intervention, but SCT provides a standard benchmark as a complement. Interpreting this benchmark requires additional inquiry, as the frontier lay nearly 3 orders of magnitude above the maximum rate under domain-level LOGO-CV. This gap may reflect a loose envelope, unequal observation windows, differences in measurements, or a combination of them. Although the meaning of the slack remains unclear, the frontier still reliably bounds maxima without a traditional model of the underlying dynamics.
 
 Selective stability demonstrates why the capacity frontier is informative. Perturbations at the highest tested intensity generally preserved the frontier's original performance. Falsifications that deliberately destroyed the representation–target correspondence degraded frontier performance, which was unrecoverable even after retraining. Consensus among learning paradigms was relatively high and comparatively similar between the original and perturbed conditions. Only after falsification and ablation did the model consensus between learning paradigms degrade. This supports the frontier as a non-spurious object, distinguishable from a fragile upper envelope.
 
-The capacity frontier is jointly determined and decomposable. Process signatures predicted the residuals of the structural component more accurately than graph invariants, while removing either component or combining them without log-additivity did not improve frontier performance or consensus among estimators. The results support the log-additive frontier decomposition, but leave its exhaustiveness unresolved. All findings were conditioned on the 25 tested systems, 21 graph invariants, 7 process signatures, 9 learned estimators, the frontier decomposition, and the daily temporal aggregation. Broader corpora, different representations, more diverse learning paradigms, and alternative temporal scales all provide direct tests of SCT.
+The capacity frontier is jointly determined and decomposable. Process signatures predicted the residuals of the structural component more accurately than graph invariants, while removing either component, combining them without log-additivity, or augmenting them with interaction terms did not improve frontier efficiency or estimation-observation consensus. The results support the log-additive frontier decomposition, but leave its exhaustiveness unresolved. All findings are conditioned on the 25 tested systems, 21 graph invariants, 7 process signatures, 9 learned estimators, the frontier decomposition, and the daily temporal aggregation. Broader corpora, different representations, more diverse learning paradigms, and alternative temporal scales all provide direct tests of SCT.
 
 %% methods
 \section*{Materials and Methods}
 \label{sec:methods}
 
 \subsection*{N3S Definition}
-Within SCT, an N3S contains a fixed network substrate $G$, an observable dynamical process $S$, and a measurable maximum rate $r_{\max}$. The network substrate contains finite elements with relational or attribution structure. The dynamical process is a time-indexed sequence of observed events or reconstructed events from published schedules. Each event is attributable or relates to one or more elements of the network substrate. A given measurement convention converts the sequence into a rate series. Membership requires records for all 3 components. Operational recastings are fixed across all reported evaluations. Systems without an identifiable substrate or with only aggregate observations lacking substrate attribution are excluded from analyses (\textit{SI Appendix}, Table~\ref{tab:si-corpus}).
+Within SCT, an N3S contains a fixed network substrate $G$, an observable dynamical process $S$, and a measurable maximum rate $r_{\max}$. The network substrate contains finite elements with relational or attribution structure. The dynamical process is a time-indexed sequence of observed events or reconstructed events from published schedules. Each event is attributable or relates to one or more elements of the network substrate. A given measurement convention converts the sequence into a rate series. Membership requires records for all 3 components. Operational recastings were fixed across all reported evaluations. Systems without an identifiable substrate or with only aggregate observations lacking substrate attribution were excluded from analyses (\textit{SI Appendix}, Table~\ref{tab:si-corpus}).
 
 \subsection*{Data and Corpus Composition}
-The corpus contained 25 systems across 5 broad domains: Earth \& Physical Sciences, Life Sciences \& Medicine, Technology \& Information, Trade \& Institutions, and Transportation \& Infrastructure. Each of the 5 broad domains contained 5 individual disciplines (\textit{SI Appendix}, Table~\ref{tab:si-corpus} and \hyperref[sec:si-note-processing]{Note~S2}). Network substrates ranged from 5 to 10,356,390 nodes and from 10 to 7,220,486,175 edges. Maximum rates ranged from 3 to 1,323,743 observations per day. Observation windows ranged from 30 to 8,014 days. Measurements shared no units prior to encoding. Each system contributed exactly one record containing its graph invariants $x$, process signatures $z$, and maximum rate $r_{\max}$.
+The corpus contained 25 systems across 5 broad domains: Earth \& Physical Sciences, Life Sciences \& Medicine, Technology \& Information, Trade \& Institutions, and Transportation \& Infrastructure. Each of the 5 broad domains contained 5 individual disciplines (\textit{SI Appendix}, Table~\ref{tab:si-corpus} and \hyperref[sec:si-note-processing]{Note~S1}). Network substrates ranged from 5 to 10,356,390 nodes and from 10 to 7,220,486,175 edges. Maximum rates ranged from 3 to 1,323,743 observations per day. Observation windows ranged from 30 to 8,014 days. Measurements shared no units prior to encoding. Each system contributed exactly one record containing its graph invariants $x$, process signatures $z$, and maximum rate $r_{\max}$.
 
 \subsection*{Network Substrate Construction}
-Network substrates were represented as static, unweighted, and undirected graphs. They were strictly held fixed across their observation windows. Nodes represented units. Edges represented native connections between nodes or constructed associations. Directed and weighted edges were converted to undirected and unweighted edges. Multi-edges and self-loops were removed. Isolated nodes were retained. Each network substrate was formally defined as a simple graph $G$:
+Network substrates were represented as static, unweighted, and undirected graphs. They were strictly held fixed across their observation windows. Nodes represented units. Edges represented native connections between nodes or constructed associations. Directed and weighted edges were converted to undirected and unweighted edges. Multi-edges and self-loops were removed. Isolated nodes were retained. Each network substrate is formally defined as a simple graph $G$:
 \begin{equation}
     G \;=\; (V, E),
     \qquad
     E \subseteq \binom{V}{2}
 \label{eq:graph}
 \end{equation}
-Let $\mathcal{O}$ denote the observations from which the dynamical process $S$ was constructed. An attribution map assigned each observation $o \in \mathcal{O}$ a nonempty set $a(o) \subseteq V \cup E$, where $V$ and $E$ denote the node and edge sets, respectively. Interaction logs formed unions of observed pairs or complete bipartite graphs over documented entity types. There were 4 network substrates (college, email, mooc, overflow) defined as complete bipartite graphs $K_{m,n}$ by sizes $m$ and $n$ (\textit{SI Appendix}, \hyperref[sec:si-note-bipartite]{Note~S1}). Each $G$ served as the fixed network substrate to which observations of the system's dynamical process were attributed.
+Let $\mathcal{O}$ denote the observations from which the dynamical process $S$ was constructed. An attribution map assigned each observation $o \in \mathcal{O}$ a nonempty set $a(o) \subseteq V \cup E$, where $V$ and $E$ denote the node and edge sets, respectively. Interaction logs formed unions of observed pairs or complete bipartite graphs over documented entity types. There were 4 network substrates (\textbf{\textit{college}}, \textbf{\textit{email}}, \textbf{\textit{mooc}}, \textbf{\textit{overflow}}) defined as complete bipartite graphs $K_{m,n}$ by sizes $m$ and $n$ (\textit{SI Appendix}, \hyperref[sec:si-note-bipartite]{Note~S2}). Each $G$ served as the fixed network substrate to which observations of the system's dynamical process were attributed.
 
 \subsection*{Dynamical Process Construction}
 Dynamical processes were constructed from empirical observations.
-For continuous records, measurements were discretized using system-specific thresholds (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). Event counts were aggregated into uniform daily intervals using UTC timestamps or consecutive 24-hour periods. Note the exception of 1 system (celegans) where developmental transitions were reconstructed from published timings using a 30-day dauer duration. Each dynamical process was formally defined as a chronologically ordered discrete daily rate series $S$:
+For continuous records, measurements were discretized using system-specific thresholds (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). Event counts were aggregated into uniform daily intervals using UTC timestamps or consecutive 24-hour periods. Note the exception of 1 system (\textbf{\textit{celegans}}) where developmental transitions were reconstructed from published timings using a 30-day dauer duration. Each dynamical process is formally defined as a chronologically ordered discrete daily rate series $S$:
 \begin{equation}
     S \;=\; \left\{ r_{t} \right\}_{t \in T},
     \qquad
@@ -312,18 +314,17 @@ For continuous records, measurements were discretized using system-specific thre
     \Delta t \;=\; 1\ \mathrm{day}\ (24\ \mathrm{hours})
     \label{eq:series}
 \end{equation}
-
-where $n_{t}$ is the event count in interval $t$ and $T$ is the chronologically ordered set of intervals. The number of included intervals was $L = \lvert T \rvert$, with series mean $\bar{r} = L^{-1}\sum_{t \in T} r_t$. Source conventions determined interval inclusion. For 19 systems, $T$ contained only days with at least one recorded event. There were 5 systems that supplied regular snapshots aggregated into consecutive daily intervals, including zero-event days (metrla, pemsbay, montevideo, windmill, and wiki) and 1 system (chickenpox) that computed a daily-average rate at each weekly report date. Each $S$ served as the realization of the system's dynamical process across its observation window.
+where $n_{t}$ is the event count in interval $t$ and $T$ is the chronologically ordered set of intervals. The number of included intervals is $L = \lvert T \rvert$, with series mean $\bar{r} = L^{-1}\sum_{t \in T} r_t$. Source conventions determined interval inclusion. For 19 systems, $T$ contained only days with at least one recorded event. There were 5 systems (\textbf{\textit{metrla}}, \textbf{\textit{pemsbay}}, \textbf{\textit{montevideo}}, \textbf{\textit{windmill}}, and \textbf{\textit{wiki}}) that supplied regular snapshots aggregated into consecutive daily intervals, including zero-event days, and 1 system (\textbf{\textit{chickenpox}}) that computed a daily-average rate at each weekly report date. Each $S$ served as the realization of the system's dynamical process across its observation window.
 
 \subsection*{Maximum Rate Target}
-The target value for each system was the log-transformed maximum rate realized across its observation window. The log-transformation compressed the range of maxima. For each rate series $S$ on interval set $T$ (Eq.~\eqref{eq:series}), the maximum rate $r_{\max}$ and log-transformed maximum rate target $y^*$ are formally defined as:
+The target value for each system was the log-transformed maximum rate realized across its observation window. The log-transformation compresses the range of maxima. For each rate series $S$ on interval set $T$ (Eq.~\ref{eq:series}), the maximum rate $r_{\max}$ and log-transformed maximum rate target $y^*$ are formally defined as:
 \begin{equation}
     y^{*} \;=\; \ln\!\left(1 + r_{\max}\right),
     \qquad
     r_{\max} \;=\; \max_{t \in T} r_t
 \label{eq:maximum}
 \end{equation}
-Maxima can grow with observation window length \citep{ref58,ref59,ref60}. Observation windows varied across sources and were held at their recorded durations. All frontiers remained conditional on their recorded observational windows (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). Each $y^*$ served as the target bounded by the capacity frontier across its observation window.
+Maxima can grow with observation window length \citep{ref58,ref59,ref60}. Observation windows varied across sources and were held at their recorded durations. All frontiers remained conditional on their recorded observation windows (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). Each $y^*$ served as the target bounded by the capacity frontier across its observation window.
 
 \subsection*{Encoding and Standardization}
 \label{sec:encoding}
@@ -332,7 +333,7 @@ Each network substrate was encoded using 21 graph invariants across 5 categories
     x \;=\; \phi(G) \;=\; (x_1, x_2, \ldots, x_{21}) \;\in\; \mathbb{R}^{21}
 \label{eq:invariants}
 \end{equation}
-For the 4 complete bipartite substrates (college, email, mooc, overflow), invariants were evaluated using exact analytical expressions for $K_{m,n}$ to avoid instantiating billions of edges.
+For the 4 complete bipartite substrates (\textbf{\textit{college}}, \textbf{\textit{email}}, \textbf{\textit{mooc}}, \textbf{\textit{overflow}}), invariants were evaluated using exact analytical expressions for $K_{m,n}$ to avoid instantiating billions of edges.
 
 Each dynamical process was encoded using 7 process signatures across 5 categories: dependence, dispersion, volatility, trend, and asymmetry. The mapping $S \to z$ is formally defined as:
 \begin{equation}
@@ -340,7 +341,7 @@ Each dynamical process was encoded using 7 process signatures across 5 categorie
 \label{eq:signatures}
 \end{equation}
 
-$x$ and $z$ were centered by in-sample means and scaled by in-sample population standard deviations, with 0 standard deviations replaced by 1. The standardized vectors are formally defined as:
+Each coordinate of $x$ and $z$ was centered by in-sample means and scaled by in-sample population standard deviations, with 0 standard deviations replaced by 1. The standardized vectors are formally defined as:
 \begin{equation}
 x' \;=\; \frac{x - \mu_x}{\sigma_x},
 \qquad
@@ -359,17 +360,15 @@ The capacity frontier was learned through a two-stage log-additive formulation. 
 \widehat{y}^* = F(x', z') = f_C(x'; \tau_C) + f_R(z'; \tau_R)
 \label{eq:frontier}
 \end{equation}
-
 where log-transformed maximum rates are bounded by this envelope ($y^* \leq \widehat{y}^*$), subject to slack and potential violations.
-\clearpage
 
-Stage 1 trained the structural component $f_C(x'; \tau_C)$ to target $y^{*}$ via asymmetric regression at $\tau_C = 0.99$. It placed the learned function near the upper envelope given the graph invariants \citep{ref29}. Stage 2 trained the process component $f_R(z'; \tau_R)$ to the signed slack $y^{*} - f_C(x'; \tau_C)$ at $\tau_R = 0.50$. Subtracting the process stage's training mean $\mu_R$ fixed its additive offset \citep{ref67}, resulting in the centered contribution $f_R(z'; \tau_R)$ while leaving $f_C(x'; \tau_C)$ unchanged. Summing both stages yielded the frontier estimate $\widehat{y}^*$. $\tau$ denotes the active stage's asymmetry level $\tau_C$ (stage 1) and $\tau_R$ (stage 2).
+Stage 1 trained the structural component $f_C(x'; \tau_C)$ to target $y^{*}$ via asymmetric regression at $\tau_C = 0.99$. It placed the learned function near the upper envelope given the graph invariants \citep{ref29}. Stage 2 trained the process component $f_R(z'; \tau_R)$ to the signed residual $y^{*} - f_C(x'; \tau_C)$ at $\tau_R = 0.50$. Subtracting the process stage's training mean $\mu_R$ fixed its additive offset \citep{ref67}, resulting in the centered contribution $f_R(z'; \tau_R)$ while leaving $f_C(x'; \tau_C)$ unchanged. Summing both stages resulted in the frontier estimate $\widehat{y}^*$. $\tau$ denotes the active stage's asymmetry level $\tau_C$ (stage 1) and $\tau_R$ (stage 2).
 
 The linear parametric paradigm included linear quantile regression \citep{ref22} minimizing mean pinball loss with $\ell_1$-penalized slopes ($\alpha = 0.1$), unpenalized intercepts in both stages, and the \texttt{HiGHS 1.8.0} solver. Linear Asymmetric Weighted Least Squares (LAWS) minimized $(2n)^{-1}\sum_{i=1}^{n} w_i e_i^2 + \alpha\lVert\beta\rVert_1$ ($\alpha = 0.1$), with $w_i = \tau$ for $e_i \ge 0$ and $1-\tau$ otherwise \citep{ref36}. Here $e_i$ is the active stage's observed training response minus its prediction, $n$ the training sample size, and $\beta$ the slope vector. Cyclic coordinate descent used zero initial slopes, tolerance $10^{-4}$, and at most 1,000 passes \citep{ref76}. LAWS used an unpenalized stage 1 intercept initialized at the target mean and no stage 2 intercept. The concave-envelope regressor fitted a stage-specific linear quantile score ($\alpha = 0.1$) and interpolated the concave upper envelope of target values with constant extrapolation beyond endpoints.
 
-The non-linear ensemble paradigm included a quantile random forest with 100 fully grown bootstrap trees, squared-error splits, a minimum leaf size of 1, and all predictors eligible at each split \citep{ref37}. Forest predictions were quantiles of the fitted conditional target distribution. Gradient-boosted quantile regression minimized pinball loss using 100 trees with maximum depth 3, learning rate 0.1, and the full training sample \citep{ref38}. XGBoost minimized pinball loss with histogram tree construction, 100 trees, maximum depth 6, learning rate 0.3, an $\ell_2$ penalty $\lambda = 1$, and full row and feature sampling \citep{ref39}. Each estimator used the quantile assigned to the active stage.
+The non-linear ensemble paradigm included a quantile random forest with 100 fully grown bootstrap trees, squared-error splits, a minimum leaf size of 1, and all predictors eligible at each split \citep{ref37}. Forest predictions are quantiles of the fitted conditional target distribution. Gradient-boosted quantile regression minimized pinball loss using 100 trees with maximum depth 3, learning rate 0.1, and the full training sample \citep{ref38}. XGBoost minimized pinball loss with histogram tree construction, 100 trees, maximum depth 6, learning rate 0.3, an $\ell_2$ penalty $\lambda = 1$, and full row and feature sampling \citep{ref39}. Each estimator used the quantile assigned to the active stage.
 
-The neural network paradigm included an MLP with pinball loss, an MLP with expectile loss, and an input-convex network with pinball loss \citep{ref40}. Non-input weights in the convex network were made non-negative through absolute values. All networks used hidden layers of 8 and 4 units, ReLU activations \citep{ref80}, dropout of 0.1 \citep{ref77}, and output biases initialized at the active stage's training quantile. Full-batch AdamW optimization used learning rate 0.1, weight decay 0.01, gradient-norm clipping at 5.0, and 1,000 epochs \citep{ref41}. Each stage's predictions were clipped to its own training target range before process centering and summation.
+The neural network paradigm included a multilayer perceptron (MLP) with pinball loss, an MLP with expectile loss, and an input-convex network with pinball loss \citep{ref40}. Non-input weights in the convex network were made non-negative through absolute values. All networks used hidden layers of 8 and 4 units, ReLU activations \citep{ref80}, dropout of 0.1 \citep{ref77}, and output biases initialized at the active stage's training quantile. Full-batch AdamW optimization used learning rate 0.1, weight decay 0.01, gradient-norm clipping at 5.0, and 1,000 epochs \citep{ref41}. Each stage's predictions were clipped to its own training target range before process centering and summation.
 
 \subsection*{Performance Metrics}
 \phantomsection
@@ -385,7 +384,6 @@ Frontier efficiency was measured using the Efficiency Index (EI). EI is the geom
     \label{eq:ei}
 \end{equation}
 For $n$ evaluated systems with observed targets $y_i^{*}$ and predicted values $\widehat{y}_i^{*}$, let $\mathcal{V} = \{i : y_i^{*} > \widehat{y}_i^{*}\}$ denote the violators. The Violation Rate (VR) is the fraction of evaluated systems exceeding their predictions, $\mathrm{VR} = \lvert \mathcal{V} \rvert/n$. The Mean Violation (MV) is the mean exceedance among violators, $\mathrm{MV} = \big(\sum_{i \in \mathcal{V}} (y_i^{*} - \widehat{y}_i^{*})\big)/\lvert \mathcal{V} \rvert$ (0 when $\lvert \mathcal{V} \rvert = 0$). The Mean Slack (MS) is the mean non-negative gap between $\widehat{y}_i^{*}$ and $y_i^{*}$ across all evaluated systems, $\mathrm{MS} = n^{-1}\sum_{i=1}^{n} \max(\widehat{y}_i^{*} - y_i^{*}, 0)$. MV and MS are normalized by the sample mean absolute target $\overline{\lvert y^{*} \rvert} = n^{-1}\sum_{i=1}^{n} \lvert y_i^{*} \rvert$. For numerical stability, $10^{-10}$ was added to the normalization denominator and used as a floor for $1 - \mathrm{VR}$. MV and MS are expressed in natural-log units. Note that EI = 1 under perfect frontier efficiency, which requires no violations and no slack (VR = MV = MS = 0).
-\clearpage
 
 Frontier consensus was measured using the Consensus Index (CI). CI is the geometric mean of rescaled Spearman rank correlation $\rho_s^{+} = (1 + \rho_s)/2$ \citep{ref42}, top-weighted Rank-Biased Overlap (RBO) \citep{ref43}, and distance correlation ($\mathrm{dCor}$) \citep{ref44}, formally defined as:
 \begin{equation}
@@ -395,75 +393,78 @@ Frontier consensus was measured using the Consensus Index (CI). CI is the geomet
 \Big]^{1/3} \in [0, 1]
 \label{eq:ci}
 \end{equation}
-$\rho_s$ used average ranks for ties and was set to 0 when either vector was constant, yielding $\rho_s^{+} = 0.5$. RBO evaluated descending rankings with persistence $p_{\mathrm{RBO}} = 0.9$. Ties were resolved by ascending input index. RBO used tail extrapolation from agreement at the last evaluated depth. $\mathrm{dCor}$ used the biased V-statistic sample estimator with Euclidean-distance exponent 1 and 0 for a constant vector. All CI components were clipped $[0, 1]$ against floating point imprecision. CI measured estimation-observation consensus between predicted values $\widehat{y}^*$ and observed targets $y^*$ as well as pairwise model consensus between predicted values $\widehat{y}^*_i$ and $\widehat{y}^*_j$ from distinct estimators $i \neq j$. Note that CI = 1 under perfect frontier consensus, which requires that all 3 components be in perfect agreement ($\rho_s^{+} = \mathrm{RBO} = \mathrm{dCor} = 1$).
+$\rho_s$ used average ranks for ties and was set to 0 when either vector was constant, resulting in $\rho_s^{+} = 0.5$. RBO evaluated descending rankings with persistence $p_{\mathrm{RBO}} = 0.9$. Ties were resolved by ascending input index. RBO used tail extrapolation from agreement at the last evaluated depth. $\mathrm{dCor}$ used the biased V-statistic sample estimator with Euclidean-distance exponent 1 and 0 for a constant vector. All CI components were clipped to $[0, 1]$ against floating-point imprecision. CI measured estimation-observation consensus between predicted values $\widehat{y}^*$ and observed targets $y^*$ as well as pairwise model consensus between predicted values $\widehat{y}^*_i$ and $\widehat{y}^*_j$ from distinct estimators $i \neq j$. Note that CI = 1 under perfect frontier consensus, which requires that all 3 components be in perfect agreement ($\rho_s^{+} = \mathrm{RBO} = \mathrm{dCor} = 1$).
 
-EI and CI serve as paired metrics designed to measure complementary aspects of frontier performance. EI measures boundary containment and envelope tightness by penalizing violations and excessive slack. CI measures system-specific fidelity by measuring monotonic ordering, top-capacity overlap, and statistical dependence. Critically, neither metric is sufficient in isolation. An arbitrarily high and uninformative constant frontier above all observations can achieve a noteworthy EI despite its slack, yet degrades consensus. Conversely, an uncalibrated ranking can achieve high CI while failing to bound the data. A valid capacity frontier must simultaneously demonstrate containment and fidelity.
+EI and CI serve as paired metrics designed to measure complementary aspects of frontier performance. EI measures boundary containment and envelope tightness by penalizing violations and excessive slack. CI measures system-specific fidelity by capturing monotonic ordering, top-capacity overlap, and statistical dependence. Critically, neither metric is sufficient in isolation. An arbitrarily high and uninformative constant frontier above all observations can achieve a noteworthy EI despite its slack, yet degrades consensus. Conversely, an uncalibrated ranking can achieve high CI while failing to bound the data. A valid capacity frontier must simultaneously demonstrate containment and fidelity.
 
 \subsection*{Resampling and Leakage Control}
 \phantomsection
 \label{sec:resampling}
-Generalization was evaluated using 4 resampling regimes: repeated $5$-Fold-CV, repeated $10$-Fold-CV, domain-level LOGO-CV, and discipline-level LOGO-CV. Repeated $k$-Fold-CV used random reshuffling over 30 repetitions \citep{ref73}. Domain-level LOGO-CV withheld 1 of the 5 broad domains for each domain. Discipline-level LOGO-CV withheld 1 of the 25 disciplines for each discipline \citep{ref68,ref69,ref70,ref74,ref107}. LOGO-CV folds were deterministic. Repetitions were drawn across training seeds $42 + b$ for $b = 0, \ldots, 29$.
+Generalization was evaluated using 4 resampling regimes: domain-level LOGO-CV, discipline-level LOGO-CV, and repeated $5$-Fold-CV and $10$-Fold-CV \citep{ref146}. Domain-level LOGO-CV withheld 1 of the 5 broad domains for each domain. Discipline-level LOGO-CV withheld 1 of the 25 disciplines for each discipline \citep{ref68,ref69,ref70,ref74,ref107,ref172}. LOGO-CV folds were deterministic. Repeated $k$-Fold-CV used random reshuffling over 30 repetitions \citep{ref73}. Repetitions were drawn across training seeds $42 + b$ for $b = 0, \ldots, 29$.
 
-Within each fold, standardizers for $x$ and $z$ (Eq.~\eqref{eq:standardize}), both estimators $f_C(\cdot)$ and $f_R(\cdot)$, and the process centering mean $\mu_R$ (Eq.~\eqref{eq:frontier}) were fit \textit{exclusively} on the training set. Estimators were freshly cloned on every fold. At inference time, models $f_C(x')$ and $f_R(z')$ had no access to the target $y^*$ or raw rate series $S$. Recall that $y^*$ was log-transformed, which did not require parameter fitting. Therefore, information from out-of-sample systems did not enter standardization and model training on the original corpus during cross-validation.
+Within each fold, standardizers for $x$ and $z$ (Eq.~\ref{eq:standardize}), both estimators $f_C(\cdot)$ and $f_R(\cdot)$, and the process centering mean $\mu_R$ (Eq.~\ref{eq:frontier}) were fit \textit{exclusively} on the training set. Estimators were freshly cloned on every fold. At inference time, models $f_C(x')$ and $f_R(z')$ had no access to the target $y^*$ or raw rate series $S$. Recall that $y^*$ was log-transformed, which does not require parameter fitting. Information from out-of-sample systems did not enter standardization or model training on the original corpus during cross-validation.
 
 Falsified negative-control corpora were generated from the full corpus, and feature-wise sample standard deviations for additive-noise perturbations were computed across the full corpus before cross-validation. These corpus-wide operations specified the negative controls and scales related to additive noise. Across all cross-validated stress tests, standardizers and estimators were fit \textit{exclusively} on the corresponding training set.
 
 \subsection*{Perturbation, Falsification, Ablation}
 \phantomsection
 \label{sec:stress}
-Network substrate perturbations at intensity $\epsilon$ modified $G = (V, E)$ (Eq.~\eqref{eq:graph}) across prespecified parameter grids and protocols (\textit{SI Appendix}, Table~\ref{tab:si-protocol}). Rewiring used $\widetilde{G} = \mathcal{R}_q(G)$, where $\mathcal{R}_q$ performed $q = \max(1, \lfloor \epsilon\lvert E \rvert \rfloor)$ degree-preserving trials on a simple graph \citep{ref56}. Densification used $\widetilde{G} = (V, \widetilde{E})$, where $\widetilde{E} \supset E$ added $\min\{\lfloor \epsilon\lvert E \rvert \rfloor, \binom{\lvert V \rvert}{2} - \lvert E \rvert\}$ edges sampled uniformly without replacement from $\binom{V}{2} \setminus E$ \citep{ref106}. Node removal used the induced subgraph $\widetilde{G} = G[V \setminus U]$, where $U$ was sampled uniformly without replacement from $V$ and $\lvert U \rvert = \lfloor \epsilon\lvert V \rvert \rfloor$ \citep{ref104,ref105}. Graph invariants were recomputed as $\widetilde{x} = \phi(\widetilde{G})$ (Eq.~\eqref{eq:invariants}). For the 4 complete bipartite substrates, node removal used exact closed-form invariants. Rewiring and densification used deterministic approximations (\textit{SI Appendix}, \hyperref[sec:si-note-bipartite]{Note~S1}).
+Network substrate perturbations at intensity $\epsilon$ modified $G = (V, E)$ (Eq.~\ref{eq:graph}) across prespecified parameter grids and protocols (\textit{SI Appendix}, Table~\ref{tab:si-protocol}). Rewiring used $\widetilde{G} = \mathcal{R}_q(G)$, where $\mathcal{R}_q$ performed $q = \max(1, \lfloor \epsilon\lvert E \rvert \rfloor)$ degree-preserving trials on a simple graph \citep{ref56}. Densification used $\widetilde{G} = (V, \widetilde{E})$, where $\widetilde{E} \supset E$ added $\min\{\lfloor \epsilon\lvert E \rvert \rfloor, \binom{\lvert V \rvert}{2} - \lvert E \rvert\}$ edges sampled uniformly without replacement from $\binom{V}{2} \setminus E$ \citep{ref106}. Node removal used the induced subgraph $\widetilde{G} = G[V \setminus U]$, where $U$ was sampled uniformly without replacement from $V$ and $\lvert U \rvert = \lfloor \epsilon\lvert V \rvert \rfloor$ \citep{ref104,ref105}. Graph invariants were recomputed as $\widetilde{x} = \phi(\widetilde{G})$ (Eq.~\ref{eq:invariants}). For the 4 complete bipartite substrates, node removal used exact closed-form invariants. Rewiring and densification used deterministic approximations (\textit{SI Appendix}, \hyperref[sec:si-note-bipartite]{Note~S2}).
 
-Dynamical process perturbations modified the rate series through power-law scaling, trailing-mean smoothing, and bootstrapping. For these expressions, $r_{\ell}$ denotes the rate at chronological position $\ell = 1, \ldots, L$, where $L = \lvert T \rvert$. Scaling used $\widetilde{r}_{\ell} = (r_{\ell} + 1)^{\gamma} - 1$. Smoothing used $\widetilde{r}_{\ell} = (\sum_{\ell'=\max(1,\ell-w+1)}^{\ell} r_{\ell'})/\min(w,\ell)$, shortening the $w$-interval window at the beginning of the series. Both methods were deterministic. Bootstrapping drew independent indices $I_{\ell} \sim \operatorname{Unif}\{1, \ldots, L\}$ for $\ell = 1, \ldots, k$ \citep{ref75}, with $k = \max(1, \operatorname{round}(\epsilon L))$ and halves rounded to even. The first $k$ intervals were $\widetilde{r}_{\ell} = r_{I_{\ell}}$ for $\ell \le k$. The remaining intervals were $\widetilde{r}_{\ell} = r_{I_{J_{\ell}}}$ for $\ell > k$, with independent $J_{\ell} \sim \operatorname{Unif}\{1, \ldots, k\}$. Process signatures were recomputed as $\widetilde{z} = \psi(\widetilde{S})$ (Eq.~\eqref{eq:signatures}), where $\widetilde{S}$ was the modified series. All perturbations retained the original targets.
+Dynamical process perturbations modified the rate series through power-law scaling, trailing-mean smoothing, and bootstrapping. For these expressions, $r_{\ell}$ denotes the rate at chronological position $\ell = 1, \ldots, L$, where $L = \lvert T \rvert$. Scaling used $\widetilde{r}_{\ell} = (r_{\ell} + 1)^{\gamma} - 1$. Smoothing used $\widetilde{r}_{\ell} = (\sum_{\ell'=\max(1,\ell-w+1)}^{\ell} r_{\ell'})/\min(w,\ell)$, shortening the $w$-interval window at the beginning of the series. Both methods are deterministic. Bootstrapping drew independent indices $I_{\ell} \sim \operatorname{Unif}\{1, \ldots, L\}$ for $\ell = 1, \ldots, k$ \citep{ref75}, with $k = \max(1, \operatorname{round}(\epsilon L))$ and halves rounded to even. The first $k$ intervals were $\widetilde{r}_{\ell} = r_{I_{\ell}}$ for $\ell \le k$. The remaining intervals were $\widetilde{r}_{\ell} = r_{I_{J_{\ell}}}$ for $\ell > k$, with independent $J_{\ell} \sim \operatorname{Unif}\{1, \ldots, k\}$. Process signatures were recomputed as $\widetilde{z} = \psi(\widetilde{S})$ (Eq.~\ref{eq:signatures}), where $\widetilde{S}$ was the modified series. All perturbations retained the original targets.
 
 Graph invariants and process signatures were also perturbed at intensity $\epsilon$ through additive noise, multiplicative jitter, and coordinate subsetting. These methods were applied separately to $x$ and $z$ prior to standardization. For either vector $v \in \{x, z\}$, additive noise used $\widetilde{v}_j = v_j + \xi_j$, with $\xi_j \sim \mathcal{N}(0, (\epsilon\sigma_j)^2)$ and $\sigma_j$ the corpus-wide sample standard deviation of coordinate $j$. Jitter used $\widetilde{v}_j = \max\{v_j(1 + \eta_j), 0\}$ for originally non-negative $v_j$ and $\widetilde{v}_j = v_j(1 + \eta_j)$ otherwise, with $\eta_j \sim \mathcal{N}(0, \epsilon^2)$. Subsetting used $\widetilde{v}_j = v_j\mathbf{1}[j \in \mathcal{J}]$, where $\mathcal{J}$ was a uniformly sampled subset of retained coordinates with $\lvert \mathcal{J} \rvert = \lfloor (1 - \epsilon)\dim(v) \rfloor$, $\dim(x) = 21$, and $\dim(z) = 7$. Each system used the same seed within a realization, sharing coordinate-wise noise and jitter draws and the retained subset across systems.
 
-The 3 falsification procedures deliberately destroyed the mapping $(x', z') \to y^*$. Let $i = 1, \ldots, 25$ index systems and $D_i$ denote their broad domains. Target permutation used $\widetilde{y}_i^{*} = y_{\pi(i)}^{*}$, where $\pi$ was a permutation satisfying $D_{\pi(i)} \ne D_i$, preserving each system's original $x$ and $z$ and the target's marginal distribution. For either raw vector $v \in \{x, z\}$, random generation independently sampled $\widetilde{v}_{ij} \sim \mathcal{U}(a_j, b_j)$, where $a_j = \min_h v_{hj}$ and $b_j = \max_h v_{hj}$ across the corpus. Vector generation resampled empirical coordinates with replacement \citep{ref75} and added Gaussian noise as $\widetilde{v}_{ij} = v_{B_{ij},j} + \xi_{ij}$, with independent $B_{ij} \sim \operatorname{Unif}\{1, \ldots, 25\}$ and $\xi_{ij} \sim \mathcal{N}(0, \nu_j^2)$. Here $\nu_j$ was the coordinate's corpus-wide population standard deviation, floored at $10^{-10}$. Both feature-generation procedures retained each system's original target.
+The 3 falsification procedures deliberately destroyed the mapping $(x', z') \to y^*$. Let $i = 1, \ldots, 25$ index systems and $D_i$ denote their broad domains. Target permutation used $\widetilde{y}_i^{*} = y_{\pi(i)}^{*}$, where $\pi$ was a permutation satisfying $D_{\pi(i)} \ne D_i$, preserving each system's original $x$ and $z$ and the target's marginal distribution. For either raw vector $v \in \{x, z\}$, random generation independently sampled $\widetilde{v}_{ij} \sim \mathcal{U}(a_j, b_j)$, where $a_j = \min_h v_{hj}$ and $b_j = \max_h v_{hj}$ across the corpus. Vector generation resampled empirical coordinates with replacement \citep{ref75} and added Gaussian noise as $\widetilde{v}_{ij} = v_{B_{ij},j} + \xi_{ij}$, with independent $B_{ij} \sim \operatorname{Unif}\{1, \ldots, 25\}$ and $\xi_{ij} \sim \mathcal{N}(0, \nu_j^2)$. Here $\nu_j$ was the coordinate's corpus-wide population standard deviation floored at $10^{-10}$. Both feature-generation procedures retained each system's original target.
 
-The 4 ablations compared alternative specifications with the log-additive decomposition using the original training folds and standard estimator protocols. Invariants only used $F_{\mathrm{Inv}}(x') = f_{\mathrm{Inv}}(x'; \tau_C)$. Signatures only used $F_{\mathrm{Sig}}(z') = f_{\mathrm{Sig}}(z'; \tau_C)$. Joint features used $F_{\mathrm{Joint}}(x', z') = f_{\mathrm{Joint}}([x', z']; \tau_C)$, where brackets denote vector concatenation. These ablations used single-stage fits at $\tau_C = 0.99$. Interaction terms formed a 147-coordinate vector $h = {(x_j z_k)}_{j=1,\ldots,21\,;\,k=1,\ldots,7}$ from raw coordinates and standardized it within each training fold to $h'$. The alternative frontier was $F_{\mathrm{Int}}(x', z', h') = f_{C,\mathrm{Int}}(x'; \tau_C) + f_{R,\mathrm{Int}}([z', h']; \tau_R)$, with both stages refit and $f_{R,\mathrm{Int}}$ centered (Eq.~\eqref{eq:frontier}).
+The 4 ablations compared alternative formulations with the log-additive decomposition using the original training folds and standard estimator protocols. Invariants only used $F_{\mathrm{Inv}}(x') = f_{\mathrm{Inv}}(x'; \tau_C)$. Signatures only used $F_{\mathrm{Sig}}(z') = f_{\mathrm{Sig}}(z'; \tau_C)$. Joint features used $F_{\mathrm{Joint}}(x', z') = f_{\mathrm{Joint}}([x', z']; \tau_C)$, where brackets denote vector concatenation. These ablations used single-stage fits at $\tau_C = 0.99$. Interaction terms formed a 147-coordinate vector $h = {(x_j z_k)}_{j=1,\ldots,21\,;\,k=1,\ldots,7}$ from raw coordinates and standardized it within each training fold to $h'$. The alternative frontier was $F_{\mathrm{Int}}(x', z', h') = f_{C,\mathrm{Int}}(x'; \tau_C) + f_{R,\mathrm{Int}}([z', h']; \tau_R)$, with both stages refit and $f_{R,\mathrm{Int}}$ centered (Eq.~\ref{eq:frontier}).
 
-Residual attribution tested whether process signatures or graph invariants better explained the signed slack $y^{*} - f_C(x'; \tau_C)$ left by the structural stage. Under domain-level LOGO-CV, the slack of each training system was estimated out-of-sample by inner LOGO-CV within the training set. The process-stage estimator was then trained at $\tau_R$ to predict this slack from either $z'$ or $x'$ and centered by its training mean (Eq.~\eqref{eq:frontier}). Predictions were averaged across 30 repetitions. The Mean Absolute Error (MAE) between observed and reconstructed log-maxima was computed within each withheld domain, which equaled the MAE of the predicted slack.
+Residual attribution tested whether process signatures or graph invariants better explained the signed residual $y^{*} - f_C(x'; \tau_C)$ left by the structural stage. Under domain-level LOGO-CV, the residual of each training system was estimated out-of-sample by inner LOGO-CV within the training set. The process-stage estimator was then trained at $\tau_R$ to predict this residual from either $z'$ or $x'$ and centered by its training mean (Eq.~\ref{eq:frontier}). Predictions were averaged across 30 repetitions. The Mean Absolute Error (MAE) between observed and reconstructed log-maxima was computed within each withheld domain, which equals the MAE of the predicted residual.
 
 \subsection*{Evaluation and Statistical Inference}
 \phantomsection
 \label{sec:si-stat-conventions}
 Inference used 45 estimator-by-domain comparisons summarized over 30 repetitions. Within each domain, EI was computed using seed-averaged predictions for resampling equivalence and falsification. Perturbation and ablation used repetition means in both the original and tested conditions. CI used seed-averaged predictions except for stochastic perturbations, where metrics were averaged after computing each paired training seed and realization.
 
-Paired differences $\Delta\mathrm{EI}$ and $\Delta\mathrm{CI}$ were computed as test comparison minus baseline and summarized by their median. Baselines were domain-level LOGO-CV for resampling equivalence, the original condition for perturbation and falsification, and the log-additive decomposition for ablation. All comparisons used One-Sided Wilcoxon Signed-Rank Tests \citep{ref45}, assuming symmetric paired-difference distributions with location parameter $\theta$. Inference was conditional on the given panel whose shared estimators and cross-validation folds induced dependence that may affect $p$-value calibration.
+Paired differences $\Delta\mathrm{EI}$ and $\Delta\mathrm{CI}$ were computed as test comparison minus reference and summarized by their median. References were domain-level LOGO-CV for resampling equivalence, the original condition for perturbation and falsification, and the log-additive decomposition for ablation. All comparisons used One-Sided Wilcoxon Signed-Rank Tests \citep{ref45}, assuming symmetric paired-difference distributions with location parameter $\theta$. Inference was conditional on the given panel whose shared estimators and cross-validation folds induced dependence that may affect $p$-value calibration.
 
 For a margin $\delta > 0$, resampling equivalence and perturbation stability used TOST~\citep{ref47} of $H_{01}: \theta \le -\delta$ and $H_{02}: \theta \ge \delta$. Equivalence required rejection of both nulls with the TOST $p$-value taken as the larger of the 2 one-sided values. Falsification tested degradation ($H_0: \theta \ge 0$ versus $H_1: \theta < 0$). Ablation tested non-inferiority of the log-additive decomposition to each alternative \citep{ref78} ($H_0: \theta \ge \delta$ versus $H_1: \theta < \delta$). Residual attribution tested lower MAE using process signatures than graph invariants ($H_0: \theta \le 0$ versus $H_1: \theta > 0$), with paired differences computed as graph invariants minus process signatures.
+\pagebreak
 
-All margins $\delta$ were empirically derived based on interquartile ranges (IQR) rounded down to 2 decimal places (\textit{SI Appendix}, Tables~\ref{tab:si-transfer-equivalence}--\ref{tab:si-perturb} and \ref{tab:si-ablation}). Holm-Bonferroni adjustments (Holm-adjusted $p$, denoted $p_{\mathrm H}$) \citep{ref46} used a significance threshold of $\alpha = 0.05$ separately for EI and CI within 5 families: resampling, perturbation, falsification, simple ablations, and complex ablations. Residual attribution contained 1 comparison and was unadjusted.
+All margins $\delta$ were empirically derived based on interquartile ranges (IQR) rounded up to 2 decimal places (\textit{SI Appendix}, Tables~\ref{tab:si-transfer-equivalence}--\ref{tab:si-perturb} and \ref{tab:si-ablation}). Holm-Bonferroni adjustments (Holm-adjusted $p$, denoted $p_{\mathrm H}$) \citep{ref46} used a significance threshold of 0.05 separately for EI and CI within 5 families: resampling, perturbation, falsification, simple ablations, and complex ablations. Residual attribution contained 1 comparison and was unadjusted.
 
 Rank-biserial effect sizes were computed as $r = (W_{+} - W_{-})/(W_{+} + W_{-})$ from nonzero, unshifted paired differences \citep{ref71}. Here $W_{+}$ and $W_{-}$ are the sums of ranks of absolute differences with positive and negative signs, respectively, with average ranks for ties.
 
-Full-corpus consensus tests were descriptive (Fig.~\ref{fig:consensus}). Each estimator's predictions were averaged across training seeds. For stochastic perturbations, realizations were paired before computing estimation-observation and pairwise model CI. Pairwise model consensus was the median CI across the 36 distinct estimator pairs. Original data fits were frozen for evaluation on the highest intensity perturbed corpora and the falsified corpora. Ablations were refit on the full original corpus.
+Full-corpus consensus tests were descriptive (Fig.~\ref{fig:consensus}). Each estimator's predictions were averaged across training seeds. For stochastic perturbations, realizations were paired before computing estimation-observation and pairwise model CI. Pairwise model consensus was the median CI across the 36 distinct estimator pairs. Original data fits were frozen for evaluation on the perturbed corpora at the highest tested intensity and the falsified corpora. Ablations were refit on the full original corpus.
 
 %% implementation
 \subsection*{Implementation and Reproducibility}
 \label{sub-sec:imp-rep}
 
-All analyses were implemented in \texttt{Python 3.11.9} \citep{ref86,ref102}. All dependency versions were pinned in the repository's \texttt{requirements.txt}. Graphs, processes, and encodings used \texttt{python-igraph 1.0.0} \citep{ref48,ref93}, \texttt{NumPy 2.3.5} \citep{ref81,ref96}, \texttt{SciPy 1.16.3} \citep{ref82,ref97}, and \texttt{pandas 3.0.0} \citep{ref83,ref84}. Urban street network construction used \texttt{networkx 3.5} \citep{ref91,ref98} and \texttt{OSMnx 2.0.6} \citep{ref118,ref119}.
+All analyses were implemented in \texttt{Python 3.11.9} \citep{ref86,ref102}. All dependency versions are pinned in the repository's \texttt{requirements.txt}. Graphs, processes, and encodings used \texttt{python-igraph 1.0.0} \citep{ref48,ref93}, \texttt{NumPy 2.3.5} \citep{ref81,ref96}, \texttt{SciPy 1.16.3} \citep{ref82,ref97}, and \texttt{pandas 3.0.0} \citep{ref83,ref84}. Urban street network construction used \texttt{NetworkX 3.5} \citep{ref91,ref98} and \texttt{OSMnx 2.0.6} \citep{ref118,ref119}.
 
-Public dataset retrieval was conducted using \texttt{requests 2.32.5} \citep{ref120}. Temporal graph datasets were loaded using \texttt{torch-geometric 2.7.0} \citep{ref89,ref99} and \texttt{torch\_geometric\_temporal 0.56.2} \citep{ref90,ref100}. Observational records for gravitational wave and meteorological systems were retrieved using \texttt{gwosc 0.8.1} and \texttt{meteostat 1.7.6}, respectively \citep{ref116,ref117}.
+Public dataset retrieval was conducted using \texttt{requests 2.32.5} \citep{ref120}. Temporal graph datasets were loaded using \texttt{torch-geometric 2.7.0} \citep{ref89,ref99} and \texttt{torch-geometric-temporal 0.56.2} \citep{ref90,ref100}. Observational records for gravitational wave and meteorological systems were retrieved using \texttt{gwosc 0.8.1} and \texttt{meteostat 1.7.6}, respectively \citep{ref116,ref117}.
 
 Estimators used \texttt{scikit-learn 1.8.0} \citep{ref72,ref94}, \texttt{sklearn-quantile 0.1.1} \citep{ref87}, \texttt{XGBoost 3.1.1} \citep{ref39,ref95}, and \texttt{PyTorch 2.9.0} \citep{ref85,ref115}. Distance correlation was computed using \texttt{dcor 0.7} \citep{ref88}, and scientific figures were generated with \texttt{matplotlib 3.9.2} \citep{ref92,ref101}. Unspecified settings followed library defaults.
 
 All stochastic procedures started from random seed 42 with repeat indices applied as fixed numerical offsets. Random permutations, cross-validation folds, and perturbation realizations originated from seeded generators. 
 
 \texttt{PyTorch 2.9.0} deterministic algorithms were executed in warn-only mode and execution defaulted to CUDA when GPU resources were available and CPU otherwise. Results reproduced with the code repository, corpus, and environment specifications are subject to floating-point imprecision.
+\pagebreak
 
 \section*{Data, Materials, and Software Availability}
-\label{sec:data}
-\label{sec:code}
-The corpus was collated from publicly available data sources (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). The records, scripts, along with the notebooks that reproduce every figure and table are distributed with the source code repository at: \url{https://github.com/nickkunz/network-capacity}.
+\label{sec:data-code}
+The corpus was collated from publicly available data sources (\textit{SI Appendix}, Table~\ref{tab:si-corpus}). The records are archived at: \url{https://doi.org/10.6084/m9.figshare.35235892}. 
+
+The scripts and notebooks that reproduce every result, figure, and table are distributed with the source code repository at: \url{https://github.com/nickkunz/network-capacity}.
 
 \section*{Acknowledgments}
 \label{sec:acknowledge}
-We would like to thank F. Parise, W. Xu, N. de Santi, and S. Visvesvaran for their early feedback, discussions, and encouragement. This work was supported by Cornell Systems Engineering and Gao Labs.
+We would like to thank F. Parise, W. Xu, S. Visvesvaran, and N. de Santi for their early feedback and encouragement. This work was supported by Cornell Systems Engineering and Gao Labs.
 
 \section*{Author Contributions}
 \label{sec:authors}
-N. Kunz initiated and developed the concept, methods, implementation, testing, documentation, and manuscript. H. O. Gao initiated and supervised the development of the investigation and manuscript. The authors have agreed to the submitted version of this manuscript.
+N. Kunz initiated and developed the concept, methods, implementation, testing, documentation, and manuscript. H. O. Gao initiated and supervised the development of the investigation and manuscript.
 
 \section*{Competing Interest Statement}
 \label{sec:competing}
@@ -473,8 +474,13 @@ The authors declare no competing interest.
 \newpage
 \bibliographystyle{ref}
 \bibliography{ref}
+\label{MainLastPage}
 
+%% si pagination
 \clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{S\arabic{page}}
+\fancyfoot[C]{Pg. \thepage \space of \pageref*{LastPage}}
 \begingroup
 \renewcommand{\tablename}{Table}
 \renewcommand{\thetable}{S\arabic{table}}
@@ -563,12 +569,12 @@ Cassada \& Russell (\ref{src:S12}) and Golden \& Riddle (\ref{src:S13}). & Timin
     >{\raggedright\arraybackslash}p{\dimexpr.08\linewidth-2\tabcolsep\relax}
     >{\raggedright\arraybackslash}p{\dimexpr.105\linewidth-2\tabcolsep\relax}
     >{\raggedright\arraybackslash}p{\dimexpr.135\linewidth-2\tabcolsep\relax}@{}}
-\multicolumn{10}{@{}l@{}}{\textbf{Table~\ref{tab:si-corpus}.} Corpus composition and provenance \textit{(continued).}}\\[4pt]
+\multicolumn{10}{@{}l@{}}{\textbf{Table~\ref{tab:si-corpus}.} Corpus composition, definitions, sources, and date provenance \textit{(continued).}}\\[4pt]
 \toprule
 \textbf{System} & \textbf{Domain} & \textbf{Discipline} & \textbf{Nodes} & \textbf{Edges} & \textbf{Event} & \textbf{Target} & \textbf{Time (Days)} & \textbf{Source} & \textbf{Notes} \\
 \midrule
 \endfirsthead
-\multicolumn{10}{@{}l@{}}{\textbf{Table~\ref{tab:si-corpus}.} Corpus composition and provenance \textit{(continued).}}\\[4pt]
+\multicolumn{10}{@{}l@{}}{\textbf{Table~\ref{tab:si-corpus}.} Corpus composition, definitions, sources, and date provenance \textit{(continued).}}\\[4pt]
 \toprule
 \textbf{System} & \textbf{Domain} & \textbf{Discipline} & \textbf{Nodes} & \textbf{Edges} & \textbf{Event} & \textbf{Target} & \textbf{Time (Days)} & \textbf{Source} & \textbf{Notes} \\
 \midrule
@@ -581,7 +587,7 @@ Cassada \& Russell (\ref{src:S12}) and Golden \& Riddle (\ref{src:S13}). & Timin
 \textbf{\textit{crop}} & Life Sciences \& Medicine & Ecology &
 Crops and pollinator taxa. & Observed crop--pollinator interactions. &
 Daily flower-visitor census visits from primary study records. & Maximum daily census visits $r_{\max} = 1{,}266$, $y^* = 7.144$. & 2004-05-07 to 2012-05-29 ($n = 2{,}945$). &
-CropPol repository (Rader et al. primary census records) (\ref{src:S14}, \ref{src:S15}). & Database article published 2022. Observations span 2004--2012. \\
+CropPol repository, Rader et al. primary census records (\ref{src:S14}, \ref{src:S15}). & Database article published 2022. Observations span 2004--2012. \\
 \addlinespace[5pt]
 \textbf{\textit{chickenpox}} & Life Sciences \& Medicine & Epidemiology &
 Hungarian counties. & County adjacency from the Chickenpox dataset. &
@@ -661,226 +667,25 @@ PyTorch Geometric Temporal Windmill\allowbreak Output\allowbreak Large (\ref{src
 \textbf{\textit{metrla}} & Transportation \& Infrastructure & Traffic &
 METR-LA loop detectors. & Detector adjacency from METR-LA snapshots. &
 Onset of congestion (raw speed at or below the detector-wise 1st percentile). & Maximum daily congestion onsets $r_{\max} = 675$, $y^* = 6.516$. & 2012-03-01 to 2012-06-27 ($n = 119$). &
-PyTorch Geometric Temporal METRLA (\ref{src:S16}) (\ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2012. \\
+PyTorch Geometric Temporal METR-LA (\ref{src:S16}, \ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2012. \\
 \addlinespace[5pt]
 \textbf{\textit{pemsbay}} & Transportation \& Infrastructure & Traffic II &
 PEMS-BAY loop detectors. & Detector adjacency from PEMS-BAY snapshots. &
 Onset of congestion (raw speed at or below the detector-wise 1st percentile). & Maximum daily congestion onsets $r_{\max} = 634$, $y^* = 6.454$. & 2017-01-01 to 2017-06-29 ($n = 180$). &
-PyTorch Geometric Temporal PEMS-BAY (\ref{src:S16}) (\ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2017. \\
+PyTorch Geometric Temporal PEMS-BAY (\ref{src:S16}, \ref{src:S31}). & Benchmark article published 2018 and loader article 2021. Sensor observations are from 2017. \\
 \addlinespace[5pt]
 \textbf{\textit{montevideo}} & Transportation \& Infrastructure & Ridership &
 Montevideo bus stops. & Stop adjacency from MontevideoBus snapshots. &
 Stop-hours with standardized inflow above the global 99th percentile. & Maximum daily exceedance stop-hours $r_{\max} = 256$, $y^* = 5.549$. & Days 0--29 ($n = 30$). &
-PyTorch Geometric Temporal MontevideoBus (\ref{src:S16}) (\ref{src:S32}). & Data recorded in October 2020. Loader article published 2021. Dates represented as relative days. \\
+PyTorch Geometric Temporal MontevideoBus (\ref{src:S16}, \ref{src:S32}). & Data recorded in October 2020. Loader article published 2021. Dates represented as relative days. \\
 \end{longtable}
 \par\smallskip
 \begin{minipage}{\linewidth}
 \footnotesize
-Each row represents one N3S, with observations aggregated to $r_t$ (Eq.~\eqref{eq:series}) and targets $r_{\max}$ and $y^* = \ln(1 + r_{\max})$ (Eq.~\eqref{eq:maximum}). Metrla, pemsbay, montevideo, windmill, and wiki provide complete daily series, including zero-event days. Chickenpox provides weekly county totals, summed and divided by 7, with one daily-average value per report date; the other 24 systems use daily event counts. The remaining 19 series include only days with recorded events. Windows follow native recording periods, expressed as dates or relative day indices; $n$ is the inclusive span in days, not necessarily the series length $L$. The 7 API systems (gwosc, river, seismic, rain, faers, federal, and world) also use fixed script query dates, with end cutoffs in the source notes. Durations were not standardized, and maxima remain conditional on their windows. Observation dates differ from source release or publication dates; source notes specify versions and relative-date conventions. Additional processing conventions are provided in the supplement (\hyperref[sec:si-note-processing]{Note~S2}). Citations S1--S32 refer to the SI sources (\nameref{sec:si-sources}).
+Each row represents one N3S, with observations aggregated to $r_t$ (Eq.~\ref{eq:series}) and targets $r_{\max}$ and $y^* = \ln(1 + r_{\max})$ (Eq.~\ref{eq:maximum}). The \textbf{\textit{metrla}}, \textbf{\textit{pemsbay}}, \textbf{\textit{montevideo}}, \textbf{\textit{windmill}}, and \textbf{\textit{wiki}} systems provide complete daily series, including zero-event days. The \textbf{\textit{chickenpox}} system provides weekly county totals, summed and divided by 7, with one daily-average value per report date; the other 24 systems use daily event counts. The remaining 19 series include only days with recorded events. Windows follow native recording periods, expressed as dates or relative day indices; $n$ is the inclusive span in days, not necessarily the series length $L$. The 7 API systems (\textbf{\textit{gwosc}}, \textbf{\textit{river}}, \textbf{\textit{seismic}}, \textbf{\textit{rain}}, \textbf{\textit{faers}}, \textbf{\textit{federal}}, and \textbf{\textit{world}}) also use fixed script query dates, with end cutoffs in the source notes. Durations were not standardized, and maxima remain conditional on their windows. Observation dates differ from source release or publication dates; source notes specify versions and relative-date conventions. Additional processing conventions are provided in the supplement (\hyperref[sec:si-note-processing]{Note~S1}). Citations S1--S32 refer to the SI sources (\nameref{sec:si-sources}).
 \end{minipage}
 \endgroup
 \end{landscape}
-
-\clearpage
-\begin{table}[H]
-\centering
-\footnotesize
-\captionsetup{position=top,skip=12pt}
-\caption{Domain transfer and baseline frontier performance.}
-\label{tab:si-transfer}
-\begin{tabularx}{\linewidth}{@{}lXrrrr@{}}
-\toprule
-Evaluation & Method & Median EI [Q1--Q3] & VR & MV & MS \\
-\midrule
-Transfer & Domain (LOGO-CV) & 0.75 [0.74--0.77] & 0.04 & 0.08 & 6.86 \\
- & Discipline (LOGO-CV) & 0.73 [0.72--0.76] & 0.00 & 0.00 & 6.12 \\
-\addlinespace
-Baseline & Random ($5$-Fold-CV) & 0.77 [0.76--0.78] & 0.02 & 0.06 & 6.86 \\
- & Random ($10$-Fold-CV) & 0.76 [0.75--0.78] & 0.01 & 0.02 & 6.87 \\
-\bottomrule
-\end{tabularx}
-\par\vspace{12pt}
-\begin{minipage}{\linewidth}
-\footnotesize
-Entries are medians of estimator-level means over folds or groups and 30 repeats (seeds 42--71), with quartiles across 9 estimators in brackets. Groups, folds, repeats, and estimators are equally weighted. LOGO-CV folds are fixed across repeats; random folds are reshuffled. EI denotes the Efficiency Index (\nameref{sec:performance-metrics},~Eq.~\eqref{eq:ei}), VR the violation rate, MV the mean exceedance among within-fold violators (0 if none), and MS the mean non-negative slack across evaluated systems. MV and MS use natural-log target units. Descriptive summaries only.
-\end{minipage}
-\end{table}
-
-\begin{table}[H]
-\centering
-\footnotesize
-\captionsetup{position=top,skip=12pt}
-\caption{Equivalence of resampling regimes to domain-level LOGO-CV.}
-\label{tab:si-transfer-equivalence}
-\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
-\toprule
-\multicolumn{7}{c}{\textbf{Domain Transfer Equivalence}} \\
-\cmidrule(lr){1-7}
-Evaluation & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
-\midrule
-Discipline (LOGO-CV) & 0.00 & -0.08 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($5$-Fold-CV) & 0.00 & 0.40 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($10$-Fold-CV) & 0.00 & 0.24 & $<0.001$ & $<0.001$ & *** & Yes \\
-\midrule
-\multicolumn{7}{c}{\textbf{Estimation-Observation Consensus Equivalence}} \\
-\cmidrule(lr){1-7}
-Evaluation & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
-\midrule
-Discipline (LOGO-CV) & 0.00 & -0.14 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($5$-Fold-CV) & -0.01 & -0.32 & $<0.001$ & $<0.001$ & *** & Yes \\
-Random ($10$-Fold-CV) & 0.00 & -0.34 & $<0.001$ & $<0.001$ & *** & Yes \\
-\bottomrule
-\end{tabularx}
-\par\vspace{12pt}
-\begin{minipage}{\linewidth}
-\footnotesize
-Each contrast uses 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains). Out-of-sample predictions were averaged over 30 seeds (42--71) before computing EI and CI within the same 5 broad domains for every regime. EI and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\eqref{eq:ei} and~\eqref{eq:ci}). Shifts are medians of paired differences (test comparison $-$ domain-level LOGO-CV), not differences of marginal medians. Rank-biserial $r$ uses nonzero, unshifted differences with average ranks for ties; positive values favor the comparison regime. TOST uses paired One-Sided Wilcoxon Signed-Rank Tests on $\Delta+\delta$ and $\Delta-\delta$, assuming a symmetric paired-difference distribution with location $\theta$. The nulls are $\theta\leq-\delta$ and $\theta\geq\delta$; unadjusted $p$ is the larger of the two one-sided values. Margins $\delta_{\mathrm{EI}} = 0.02$ and $\delta_{\mathrm{CI}} = 0.11$ are IQRs across the 9 reference estimator-level means after equal averaging across domains, floored to 2 decimals. Raw differences with magnitude $<10^{-10}$ were zeroed before shifting. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zeros after shifting. $p_{\mathrm H}$ is Holm-adjusted across the 3 regime comparisons separately for EI and CI. Eq. requires rejection of both nulls at $p_{\mathrm H}<0.05$. Shared estimators, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:si-stat-conventions}).
-\end{minipage}
-\end{table}
-
-\clearpage
-\begin{table}[H]
-\centering
-\footnotesize
-\captionsetup{position=top,skip=12pt}
-\caption{Perturbation effects under the highest test intensity.}
-\label{tab:si-perturb}
-\setlength{\tabcolsep}{2pt}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrrrr@{}}
-\toprule
-\multicolumn{8}{c}{\textbf{Domain Transfer}} \\
-\cmidrule(lr){1-8}
-Perturbation & Method & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
-\midrule
-Network & Densify & 0.00 & -0.40 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Rewire & 0.00 & -0.23 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Sample & 0.00 & -0.35 & $<0.001$ & $<0.001$ & *** & Yes \\
-\addlinespace
-Invariants & Jitter & 0.00 & -0.45 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Noise & 0.00 & -0.60 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Subset & 0.00 & 0.05 & $<0.001$ & $<0.001$ & *** & Yes \\
-\addlinespace
-Process & Bootstrapping & 0.01 & 0.33 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Scaling & -0.01 & -0.45 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Smoothing & -0.02 & -0.75 & $<0.001$ & $<0.001$ & *** & Yes \\
-\addlinespace
-Signatures & Jitter & 0.00 & -0.31 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Noise & 0.00 & -0.44 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Subset & -0.01 & -0.61 & $<0.001$ & $<0.001$ & *** & Yes \\
-\midrule
-\multicolumn{8}{c}{\textbf{Estimation-Observation Consensus}} \\
-\cmidrule(lr){1-8}
-Perturbation & Method & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
-\midrule
-Network & Densify & 0.00 & -0.47 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Rewire & 0.00 & -0.43 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Sample & 0.00 & -0.58 & $<0.001$ & $<0.001$ & *** & Yes \\
-\addlinespace
-Invariants & Jitter & 0.00 & -0.44 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Noise & 0.00 & -0.42 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Subset & 0.00 & -0.41 & $<0.001$ & $<0.001$ & *** & Yes \\
-\addlinespace
-Process & Bootstrapping & -0.11 & -0.82 & 0.028 & 0.028 & * & Yes \\
- & Scaling & -0.02 & -0.23 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Smoothing & -0.06 & -0.73 & 0.002 & 0.003 & ** & Yes \\
-\addlinespace
-Signatures & Jitter & -0.01 & -0.29 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Noise & -0.01 & -0.68 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Subset & -0.04 & -0.82 & $<0.001$ & $<0.001$ & *** & Yes \\
-\bottomrule
-\end{tabularx}
-\par\vspace{12pt}
-\begin{minipage}{\linewidth}
-\footnotesize
-Frozen domain-level LOGO-CV retains original-data training fits and uses 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains), summarized over 30 seeds (42--71). EI is averaged over repetitions in both conditions. CI is computed from seed-averaged predictions for the original and deterministic conditions, but averaged over paired seed--realization metrics for stochastic perturbations. EI and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\eqref{eq:ei} and~\eqref{eq:ci}). Thus aggregation order can contribute to stochastic CI shifts. Shifts are medians of paired differences (perturbed $-$ original). Rank-biserial $r$ uses nonzero, unshifted differences with average ranks for ties; positive values favor perturbation. Only each method's most severe tested setting is included (Table~\ref{tab:si-protocol}); Sample denotes node removal. Original maximum targets are retained. TOST uses paired One-Sided Wilcoxon Signed-Rank Tests on $\Delta+\delta$ and $\Delta-\delta$, assuming a symmetric paired-difference distribution with location $\theta$. The nulls are $\theta\leq-\delta$ and $\theta\geq\delta$; unadjusted $p$ is the larger of the two one-sided values. Margins $\delta_{\mathrm{EI}} = 0.08$ and $\delta_{\mathrm{CI}} = 0.14$ are IQRs across the 45 original-condition cells, floored to 2 decimals. Raw differences with magnitude $<10^{-10}$ were zeroed before shifting. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zeros after shifting. $p_{\mathrm H}$ is Holm-adjusted across the 12 methods separately for EI and CI. Eq. requires rejection of both nulls at $p_{\mathrm H}<0.05$. Shared estimators, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:si-stat-conventions}).
-\end{minipage}
-\end{table}
-
-\clearpage
-\begin{table}[H]
-\centering
-\footnotesize
-\captionsetup{position=top,skip=12pt}
-\caption{Falsification effects under frozen and retrained frontiers.}
-\label{tab:si-falsify}
-\setlength{\tabcolsep}{2pt}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrrrr@{}}
-\toprule
-\multicolumn{8}{c}{\textbf{Domain Transfer}} \\
-\cmidrule(lr){1-8}
-Falsification & Method & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Diff. \\
-\midrule
-Frozen & Target Permutation & -0.02 & -0.38 & 0.013 & 0.013 & * & Yes \\
- & Random Generation & -0.04 & -0.91 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Vector Generation & -0.03 & -0.74 & $<0.001$ & $<0.001$ & *** & Yes \\
-\addlinespace
-Retrain & Target Permutation & -0.09 & -0.53 & $<0.001$ & 0.001 & ** & Yes \\
- & Random Generation & -0.02 & -0.59 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Vector Generation & -0.03 & -0.57 & $<0.001$ & $<0.001$ & *** & Yes \\
-\midrule
-\multicolumn{8}{c}{\textbf{Estimation-Observation Consensus}} \\
-\cmidrule(lr){1-8}
-Falsification & Method & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Diff. \\
-\midrule
-Frozen & Target Permutation & -0.29 & -0.97 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Random Generation & -0.28 & -0.91 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Vector Generation & -0.21 & -0.88 & $<0.001$ & $<0.001$ & *** & Yes \\
-\addlinespace
-Retrain & Target Permutation & -0.24 & -0.99 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Random Generation & -0.18 & -0.94 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Vector Generation & -0.31 & -0.97 & $<0.001$ & $<0.001$ & *** & Yes \\
-\bottomrule
-\end{tabularx}
-\par\vspace{12pt}
-\begin{minipage}{\linewidth}
-\footnotesize
-Each domain-level LOGO-CV contrast uses 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains). Predictions are averaged over 30 model-fitting seeds (42--71) before computing EI and CI within each domain. EI and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\eqref{eq:ei} and~\eqref{eq:ci}). Each falsified corpus was generated once with seed 42; model-fitting repeats are not independent negative-control corpora. Frozen frontiers retain original-data training fits, while retrained frontiers refit standardizers and estimators on the falsified training folds. Shifts are medians of paired differences (falsified $-$ original), with negative values favoring the original condition. Rank-biserial $r$ uses nonzero, unshifted differences with average ranks for ties. One-Sided Wilcoxon Signed-Rank Tests assess $H_0:\theta\geq0$ versus $H_1:\theta<0$, assuming a symmetric paired-difference distribution with location $\theta$. Raw differences with magnitude $<10^{-10}$ were zeroed. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zero differences. $p$ is unadjusted; $p_{\mathrm H}$ is Holm-adjusted across the 6 method-by-frontier comparisons separately for EI and CI. Diff. requires $p_{\mathrm H}<0.05$ and a negative median shift, supporting inferiority to the original condition. Shared estimators, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:si-stat-conventions}).
-\end{minipage}
-\end{table}
-
-\clearpage
-\begin{table}[H]
-\centering
-\footnotesize
-\captionsetup{position=top,skip=12pt}
-\caption{Non-inferiority of the log-additive decomposition to alternative formulations and residual attribution.}
-\label{tab:si-ablation}
-\setlength{\tabcolsep}{2pt}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrrrr@{}}
-\toprule
-\multicolumn{8}{c}{\textbf{Domain Transfer}} \\
-\cmidrule(lr){1-8}
-Ablation & Method & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & NI. \\
-\midrule
-Simple & Invariants Only & -0.01 & -0.77 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Signatures Only & -0.01 & -0.21 & $<0.001$ & $<0.001$ & *** & Yes \\
-\addlinespace
-Complex & Joint Features & -0.02 & -0.55 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Interaction Terms & -0.01 & -0.46 & $<0.001$ & $<0.001$ & *** & Yes \\
-\midrule
-\multicolumn{8}{c}{\textbf{Estimation-Observation Consensus}} \\
-\cmidrule(lr){1-8}
-Ablation & Method & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & NI. \\
-\midrule
-Simple & Invariants Only & -0.20 & -0.86 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Signatures Only & -0.08 & -0.55 & $<0.001$ & $<0.001$ & *** & Yes \\
-\addlinespace
-Complex & Joint Features & -0.27 & -0.67 & $<0.001$ & $<0.001$ & *** & Yes \\
- & Interaction Terms & -0.10 & -0.65 & $<0.001$ & $<0.001$ & *** & Yes \\
-\midrule
-\multicolumn{8}{c}{\textbf{Residual Attribution}} \\
-\cmidrule(lr){1-8}
-Comparison & Method & \shortstack{Median\\$\Delta\mathrm{MAE}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Sp. \\
-\midrule
-Residual & Signatures vs.\ Invariants & 0.52 & 0.33 & 0.026 & 0.026 & * & Yes \\
-\bottomrule
-\end{tabularx}
-\par\vspace{12pt}
-\begin{minipage}{\linewidth}
-\footnotesize
-Each retrained domain-level LOGO-CV contrast uses 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains) and 30 model-fitting seeds (42--71), with all pipelines refit within their training folds. EI is averaged over repetitions; CI is computed from seed-averaged out-of-sample predictions within each domain. EI and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\eqref{eq:ei} and~\eqref{eq:ci}). Shifts are medians of paired differences (alternative formulation $-$ log-additive decomposition); negative values favor the decomposition. Rank-biserial $r$ uses nonzero, unshifted differences with average ranks for ties, independently of the tested margin. One-Sided Wilcoxon Signed-Rank Tests assess $H_0:\theta\geq\delta$ versus $H_1:\theta<\delta$, assuming a symmetric paired-difference distribution with location $\theta$. Margins $\delta_{\mathrm{EI}} = 0.08$ and $\delta_{\mathrm{CI}} = 0.14$ are IQRs across the 45 log-additive reference cells, floored to 2 decimals. Raw differences with magnitude $<10^{-10}$ were zeroed before subtracting $\delta$. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zeros after shifting. $p$ is unadjusted; $p_{\mathrm H}$ is Holm-adjusted separately within the 2 simple and 2 complex alternatives for EI and CI. NI. requires $p_{\mathrm H}<0.05$ and a median shift below the margin. This supports non-inferiority within the stated margin, not superiority over the alternatives. Shared estimators, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:si-stat-conventions}). The residual attribution panel uses the same 45 cells, with structural-stage slack estimated out-of-sample by inner LOGO-CV and predicted from $x'$ or $z'$ by each estimator's process stage (\nameref{sec:stress}). $\Delta\mathrm{MAE}$ is MAE using graph invariants minus MAE using process signatures, where positive values favor process signatures, and MAE is the mean absolute difference between observed and reconstructed log-maxima within each domain. Its One-Sided Wilcoxon Signed-Rank Test assesses $H_0:\theta\leq0$ versus $H_1:\theta>0$ without a margin. With 1 comparison, $p_{\mathrm H}$ equals $p$. Sp. requires $p_{\mathrm H}<0.05$ and a positive median shift, supporting lower error using process signatures.
-\end{minipage}
-\end{table}
 
 \clearpage
 \begin{table}[H]
@@ -893,8 +698,8 @@ Each retrained domain-level LOGO-CV contrast uses 45 paired estimator-by-domain 
 \toprule
 \textbf{Category} & \textbf{Invariant} & \textbf{Definition} & \textbf{Expression} & \textbf{Complexity} \\
 \midrule
-Simple & 1. Number of Nodes & Number of nodes\newline & $n = |V|$ & $O(1)$ \\
- & 2. Number of Edges & Number of edges\newline & $m = |E|$ & $O(1)$ \\
+Simple & 1. Number of Nodes & Number of nodes & $n = \lvert V \rvert$ & $O(1)$ \\
+ & 2. Number of Edges & Number of edges & $m = \lvert E \rvert$ & $O(1)$ \\
  & 3. Articulation Points & Vertices whose removal splits $G$ & $\lvert \{ v : \omega(G - v) > \omega(G) \} \rvert$ & $O(n+m)$ \\
  & 4. Bridges & Edges whose removal splits $G$ & $\lvert \{ uv : \omega(G - uv) > \omega(G) \} \rvert$ & $O(n+m)$ \\
 \addlinespace
@@ -923,7 +728,7 @@ Spectral & 17. Normalized Laplacian 2nd Moment & Diffusion intensity & $\mathrm{
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Admission required global graph descriptors defined solely by topology, independent of embeddings, weights, external parameters, and arbitrary thresholds, exactly and deterministically computable at corpus scale, and non-trivially variable across systems. All returned values were finite. \dag~Diameter and radius use the largest connected component; degeneracy and $k$-core size use the full graph. Spectral moments use exact trace identities without eigendecomposition; the 4 complete bipartite substrates use closed-form invariants. Here $n = |V|$, $m = |E|$, $d_v$ is vertex degree, $\bar{d}$ its mean, $\mu_j = n^{-1} \sum_v (d_v - \bar{d})^j$, $g_1 = \mu_3 / \mu_2^{3/2}$, and $g_2 = \mu_4 / \mu_2^{2} - 3$. $\omega$ counts connected components, $\operatorname{ecc}(v)$ is eccentricity in hops, $k_s(v)$ is core number, $p_k$ is the fraction of nodes of degree $k$, $q_{kl}$ is the fraction of edges with unordered endpoint degrees $\{k, l\}$, and $N_{\triangle}$ and $N_{\wedge}$ count triangles and connected triples. $A$ is the adjacency matrix, $\hat{A} = D^{-1/2} A D^{-1/2}$ over non-isolated nodes, $\mathcal{L} = I - \hat{A}$, and $P = D^{-1} A$. Isolated nodes count toward $n$ but contribute 0 to $\mathrm{tr}(\mathcal{L}^k)$. Logarithms are natural; assortativity counts both edge orientations. Undefined assortativity and clustering are 0. Degree skewness and kurtosis are 0 for equal degrees or $n < 3$ and $n < 4$, respectively. References: (\ref{src:S33}--\ref{src:S43}).
+Admission required global graph descriptors defined solely by topology, independent of embeddings, weights, external parameters, and arbitrary thresholds, exactly and deterministically computable at corpus scale, and non-trivially variable across systems. All returned values were finite. \dag~Diameter and radius use the largest connected component; degeneracy and $k$-core size use the full graph. Spectral moments use exact trace identities without eigendecomposition; the 4 complete bipartite substrates use closed-form invariants. Here $n = \lvert V \rvert$, $m = \lvert E \rvert$, $d_v$ is vertex degree, $\bar{d}$ its mean, $\mu_j = n^{-1} \sum_v (d_v - \bar{d})^j$, $g_1 = \mu_3 / \mu_2^{3/2}$, and $g_2 = \mu_4 / \mu_2^{2} - 3$. $\omega$ counts connected components, $\operatorname{ecc}(v)$ is eccentricity in hops, $k_s(v)$ is core number, $p_k$ is the fraction of nodes of degree $k$, $q_{kl}$ is the fraction of edges with unordered endpoint degrees $\{k, l\}$, and $N_{\triangle}$ and $N_{\wedge}$ count triangles and connected triples. $A$ is the adjacency matrix, $\hat{A} = D^{-1/2} A D^{-1/2}$ over non-isolated nodes, $\mathcal{L} = I - \hat{A}$, and $P = D^{-1} A$. Isolated nodes count toward $n$ but contribute 0 to $\mathrm{tr}(\mathcal{L}^k)$. Logarithms are natural; assortativity counts both edge orientations. Undefined assortativity and clustering are 0. Degree skewness and kurtosis are 0 for equal degrees or $n < 3$ and $n < 4$, respectively. References: (\ref{src:S33}--\ref{src:S43}).
 \end{minipage}
 \end{table}
 
@@ -954,7 +759,122 @@ Asymmetry & 7. Count Skewness & Distributional asymmetry & $\frac{1}{L} \sum_{i=
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Admission required global series descriptors defined solely by the rate series, without external parameters or arbitrary thresholds, exactly and deterministically computable, and non-trivially variable across systems. All returned values were finite. For the chronologically ordered rate series $r_1, \ldots, r_L$ (Eq.~\eqref{eq:series}), $L = \lvert T \rvert$, $\bar{r}$ is the mean, $\tilde{r}_i = r_i - \bar{r}$, and $s$ is the sample standard deviation with denominator $L - 1$. Interval inclusion follows corpus definitions (Table~\ref{tab:si-corpus}); lag-1 dependence and trend index consecutive included observations, not calendar gaps. The Hurst exponent is a full-series, single-window rescaled-range estimate clipped to $[0, 1]$, with $R = \max_i Y_i - \min_i Y_i$ and cumulative sums $Y_i = \sum_{j \le i} \tilde{r}_j$. Trend is Pearson correlation with position $i$. CV, Fano factor, and normalized successive difference use denominator $\bar{r} + 10^{-10}$ and are 0 when $\bar{r} \le 0$. Lag-1 autocorrelation and trend are 0 for denominators $\le 10^{-10}$. Skewness is 0 when $L < 3$ or $s \le 10^{-10}$; Hurst is 0.5 when $L < 8$ or $R$ or $s$ is $\le 10^{-10}$. References: (\ref{src:S44}--\ref{src:S52}).
+Admission required global series descriptors defined solely by the rate series, without external parameters or arbitrary thresholds, exactly and deterministically computable, and non-trivially variable across systems. All returned values were finite. For the chronologically ordered rate series $r_1, \ldots, r_L$ (Eq.~\ref{eq:series}), $L = \lvert T \rvert$, $\bar{r}$ is the mean, $\tilde{r}_i = r_i - \bar{r}$, and $s$ is the sample standard deviation with denominator $L - 1$. Interval inclusion follows corpus definitions (Table~\ref{tab:si-corpus}); lag-1 dependence and trend index consecutive included observations, not calendar gaps. The Hurst exponent is a full-series, single-window rescaled-range estimate clipped to $[0, 1]$, with $R = \max_i Y_i - \min_i Y_i$ and cumulative sums $Y_i = \sum_{j \le i} \tilde{r}_j$. Trend is Pearson correlation with position $i$. Coefficient of variation, Fano factor, and normalized successive difference use denominator $\bar{r} + 10^{-10}$ and are 0 when $\bar{r} \le 0$. Lag-1 autocorrelation and trend are 0 for denominators $\le 10^{-10}$. Skewness is 0 when $L < 3$ or $s \le 10^{-10}$; Hurst is 0.5 when $L < 8$ or $R$ or $s$ is $\le 10^{-10}$. References: (\ref{src:S44}--\ref{src:S52}).
+\end{minipage}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+\centering
+\footnotesize
+\captionsetup{position=top,skip=12pt}
+\caption{Domain transfer and baseline frontier performance.}
+\label{tab:si-transfer}
+\begin{tabularx}{\linewidth}{@{}lXrrrr@{}}
+\toprule
+Evaluation & Method & Median EI [Q1--Q3] & VR & MV & MS \\
+\midrule
+Transfer & Domain (LOGO-CV) & 0.75 [0.74--0.76] & 0.04 & 0.08 & 6.89 \\
+ & Discipline (LOGO-CV) & 0.73 [0.72--0.77] & 0.00 & 0.00 & 6.15 \\
+\addlinespace
+Baseline & Random ($5$-Fold-CV) & 0.77 [0.76--0.78] & 0.02 & 0.06 & 6.85 \\
+ & Random ($10$-Fold-CV) & 0.75 [0.75--0.78] & 0.01 & 0.03 & 6.88 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{12pt}
+\begin{minipage}{\linewidth}
+\footnotesize
+Entries are medians of estimator-level means over folds or groups and 30 repeats (seeds 42--71), with quartiles across 9 estimators in brackets. Groups, folds, repeats, and estimators are equally weighted. LOGO-CV folds are fixed across repeats; random folds are reshuffled. EI denotes the Efficiency Index (\nameref{sec:performance-metrics},~Eq.~\ref{eq:ei}), VR the violation rate, MV the mean exceedance among within-fold violators (0 if none), and MS the mean non-negative slack across evaluated systems. MV and MS use natural-log target units. Descriptive summaries only.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\captionsetup{position=top,skip=12pt}
+\caption{Equivalence of resampling regimes to domain-level LOGO-CV.}
+\label{tab:si-transfer-equivalence}
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+\multicolumn{7}{c}{\textbf{Domain Transfer Equivalence}} \\
+\cmidrule(lr){1-7}
+Evaluation & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
+\midrule
+Discipline (LOGO-CV) & 0.00 & $-$0.10 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($5$-Fold-CV) & 0.00 & 0.38 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($10$-Fold-CV) & 0.00 & 0.23 & $<0.001$ & $<0.001$ & *** & Yes \\
+\midrule
+\multicolumn{7}{c}{\textbf{Estimation-Observation Consensus Equivalence}} \\
+\cmidrule(lr){1-7}
+Evaluation & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
+\midrule
+Discipline (LOGO-CV) & 0.00 & $-$0.11 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($5$-Fold-CV) & $-$0.01 & $-$0.32 & $<0.001$ & $<0.001$ & *** & Yes \\
+Random ($10$-Fold-CV) & $-$0.01 & $-$0.38 & $<0.001$ & $<0.001$ & *** & Yes \\
+\bottomrule
+\end{tabularx}
+\par\vspace{12pt}
+\begin{minipage}{\linewidth}
+\footnotesize
+Each contrast uses 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains). Out-of-sample predictions were averaged over 30 seeds (42--71) before computing EI and CI within the same 5 broad domains for every regime. EI and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\ref{eq:ei} and~\ref{eq:ci}). Shifts are medians of paired differences (test comparison $-$ domain-level LOGO-CV), not differences of marginal medians. Rank-biserial $r$ uses nonzero, unshifted differences with average ranks for ties; positive values favor the comparison regime. TOST uses paired One-Sided Wilcoxon Signed-Rank Tests on $\Delta+\delta$ and $\Delta-\delta$, assuming a symmetric paired-difference distribution with location $\theta$. The nulls are $\theta\leq-\delta$ and $\theta\geq\delta$; unadjusted $p$ is the larger of the 2 one-sided values. Margins $\delta_{\mathrm{EI}} = 0.03$ and $\delta_{\mathrm{CI}} = 0.12$ are IQRs across the 9 reference estimator-level means after equal averaging across domains, rounded up to 2 decimals. Raw differences with magnitude $<10^{-10}$ were zeroed before shifting. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zeros after shifting. $p_{\mathrm H}$ is Holm-adjusted across the 3 regime comparisons separately for EI and CI. Sig.: * $p_{\mathrm H}<0.05$, ** $<0.01$, *** $<0.001$. Eq. requires rejection of both nulls at $p_{\mathrm H}<0.05$. Shared estimators, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:si-stat-conventions}).
+\end{minipage}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+\centering
+\footnotesize
+\captionsetup{position=top,skip=12pt}
+\caption{Perturbation effects under the highest tested intensity.}
+\label{tab:si-perturb}
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+\multicolumn{8}{c}{\textbf{Domain Transfer}} \\
+\cmidrule(lr){1-8}
+Perturbation & Method & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
+\midrule
+Network & Densify & 0.00 & $-$0.39 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Rewire & 0.00 & $-$0.23 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Sample & 0.00 & $-$0.36 & $<0.001$ & $<0.001$ & *** & Yes \\
+\addlinespace
+Invariants & Jitter & 0.00 & $-$0.52 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Noise & 0.00 & $-$0.58 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Subset & 0.00 & 0.04 & $<0.001$ & $<0.001$ & *** & Yes \\
+\addlinespace
+Process & Bootstrapping & 0.01 & 0.32 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Scaling & $-$0.01 & $-$0.44 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Smoothing & $-$0.02 & $-$0.72 & $<0.001$ & $<0.001$ & *** & Yes \\
+\addlinespace
+Signatures & Jitter & 0.00 & $-$0.27 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Noise & 0.00 & $-$0.34 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Subset & $-$0.01 & $-$0.58 & $<0.001$ & $<0.001$ & *** & Yes \\
+\midrule
+\multicolumn{8}{c}{\textbf{Estimation-Observation Consensus}} \\
+\cmidrule(lr){1-8}
+Perturbation & Method & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{TOST\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Eq. \\
+\midrule
+Network & Densify & 0.00 & $-$0.51 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Rewire & 0.00 & $-$0.48 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Sample & 0.00 & $-$0.63 & $<0.001$ & $<0.001$ & *** & Yes \\
+\addlinespace
+Invariants & Jitter & 0.00 & $-$0.50 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Noise & 0.00 & $-$0.47 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Subset & 0.00 & $-$0.47 & $<0.001$ & $<0.001$ & *** & Yes \\
+\addlinespace
+Process & Bootstrapping & $-$0.11 & $-$0.83 & 0.096 & 0.096 &  & No \\
+ & Scaling & $-$0.01 & $-$0.23 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Smoothing & $-$0.07 & $-$0.74 & 0.010 & 0.020 & * & Yes \\
+\addlinespace
+Signatures & Jitter & $-$0.01 & $-$0.37 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Noise & $-$0.02 & $-$0.76 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Subset & $-$0.05 & $-$0.83 & $<0.001$ & $<0.001$ & *** & Yes \\
+\bottomrule
+\end{tabularx}
+\par\vspace{12pt}
+\begin{minipage}{\linewidth}
+\footnotesize
+Frozen domain-level LOGO-CV retains original-data training fits and uses 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains), summarized over 30 seeds (42--71). EI is averaged over repetitions in both conditions. CI is computed from seed-averaged predictions for the original and deterministic conditions, but averaged over paired seed--realization metrics for stochastic perturbations. Aggregation order can therefore contribute to stochastic CI shifts. EI and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\ref{eq:ei} and~\ref{eq:ci}). Shifts are medians of paired differences (perturbed $-$ original). Rank-biserial $r$ uses nonzero, unshifted differences with average ranks for ties; positive values favor perturbation. Only each method's most severe tested setting is included (Table~\ref{tab:si-protocol}); Sample denotes node removal. Original maximum targets are retained. TOST uses paired One-Sided Wilcoxon Signed-Rank Tests on $\Delta+\delta$ and $\Delta-\delta$, assuming a symmetric paired-difference distribution with location $\theta$. The nulls are $\theta\leq-\delta$ and $\theta\geq\delta$; unadjusted $p$ is the larger of the 2 one-sided values. Margins $\delta_{\mathrm{EI}} = 0.09$ and $\delta_{\mathrm{CI}} = 0.13$ are IQRs across the 45 original-condition cells, rounded up to 2 decimals. Raw differences with magnitude $<10^{-10}$ were zeroed before shifting. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zeros after shifting. $p_{\mathrm H}$ is Holm-adjusted across the 12 methods separately for EI and CI. Sig.: * $p_{\mathrm H}<0.05$, ** $<0.01$, *** $<0.001$. Eq. requires rejection of both nulls at $p_{\mathrm H}<0.05$. Shared estimators, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:si-stat-conventions}).
 \end{minipage}
 \end{table}
 
@@ -965,26 +885,26 @@ Admission required global series descriptors defined solely by the rate series, 
 \captionsetup{position=top,skip=12pt}
 \caption{Stress-test protocols and inference.}
 \label{tab:si-protocol}
-\begin{tabularx}{\linewidth}{@{}llXl@{}}
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}Xl@{}}
 \toprule
 \textbf{Category} & \textbf{Method} & \textbf{Description} & \textbf{Frontier} \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Perturbation} (TOST equivalence at maximum intensity, $\delta_{\mathrm{EI}} = 0.08$, $\delta_{\mathrm{CI}} = 0.14$)} \\
+\multicolumn{4}{@{}l}{\textbf{Perturbation} (TOST equivalence at maximum intensity, $\delta_{\mathrm{EI}} = 0.09$, $\delta_{\mathrm{CI}} = 0.13$)} \\
 \midrule
 Network & Densify & Uniform edge addition, fraction 0.05--0.35 (max 0.35) & Frozen \\
  & Rewire & Degree-preserving edge swaps, fraction 0.05--0.35 (max 0.35) & Frozen \\
  & Sample & Uniform node removal, fraction 0.05--0.35 (max 0.35) & Frozen \\
 \addlinespace
-Invariants & Jitter & Multiplicative jitter, 0.05--0.35 (max 0.35) & Frozen \\
- & Noise & Additive Gaussian noise, corpus-wide, 0.05--0.35 (max 0.35) & Frozen \\
+Invariants & Jitter & Multiplicative jitter, relative SD 0.05--0.35 (max 0.35) & Frozen \\
+ & Noise & Additive Gaussian noise, relative SD 0.05--0.35 (max 0.35) & Frozen \\
  & Subset & Random coordinate subset, retention 0.95--0.65 (max 0.65) & Frozen \\
 \addlinespace
-Process & Bootstrapping & Bootstrap to destroy temporal order 0.05--0.35 (max 0.05) & Frozen \\
+Process & Bootstrapping & Bootstrap to destroy temporal order, fraction 0.05--0.35 (max~0.05) & Frozen \\
  & Scaling & Power-law scaling, exponent 0.25--1.75 (max 0.25) & Frozen \\
  & Smoothing & Rolling-mean smoothing, window 3--15 intervals (max 15) & Frozen \\
 \addlinespace
-Signatures & Jitter & Multiplicative jitter, 0.05--0.35 (max 0.35) & Frozen \\
- & Noise & Additive Gaussian noise, corpus-wide, 0.05--0.35 (max 0.35) & Frozen \\
+Signatures & Jitter & Multiplicative jitter, relative SD 0.05--0.35 (max 0.35) & Frozen \\
+ & Noise & Additive Gaussian noise, relative SD 0.05--0.35 (max 0.35) & Frozen \\
  & Subset & Random coordinate subset, retention 0.95--0.65 (max 0.65) & Frozen \\
 \midrule
 \multicolumn{4}{@{}l}{\textbf{Falsification} (one-sided inferiority to the original condition, Holm-adjusted)} \\
@@ -993,7 +913,7 @@ Negative & Target Permutation & Cross-domain derangement of $y^{*}$ with $x$ and
  & Random Generation & Each feature redrawn uniformly within its observed corpus range & Frozen + Retrain \\
  & Vector Generation & Feature bootstrap plus Gaussian noise at pooled dispersion & Frozen + Retrain \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Ablation} (one-sided non-inferiority of the log-additive decomposition, $\delta_{\mathrm{EI}} = 0.08$, $\delta_{\mathrm{CI}} = 0.14$)} \\
+\multicolumn{4}{@{}l}{\textbf{Ablation} (one-sided non-inferiority of the log-additive decomposition, $\delta_{\mathrm{EI}} = 0.09$, $\delta_{\mathrm{CI}} = 0.13$)} \\
 \midrule
 Simple & Invariants Only & Frontier fitted on $x'$ alone & Retrain \\
  & Signatures Only & Frontier fitted on $z'$ alone & Retrain \\
@@ -1003,21 +923,116 @@ Complex & Joint Features & $x'$ and $z'$ concatenated into a single-stage fit & 
 \midrule
 \multicolumn{4}{@{}l}{\textbf{Residual Attribution} (one-sided superiority of process signatures, unadjusted)} \\
 \midrule
-Residual & Signatures vs.\ Invariants & Out-of-sample structural slack predicted from $z'$ or $x'$ & Retrain \\
+Residual & Signatures vs.\ Invariants & Out-of-sample structural residual predicted from $z'$ or $x'$ & Retrain \\
 \bottomrule
 \end{tabularx}
 \par\vspace{12pt}
 \begin{minipage}{\linewidth}
 \footnotesize
-Stress tests use 30 model-fitting seeds (42--71), paired one-to-one with 30 independent stochastic perturbation realizations or applied to a single deterministic realization. Grids contain 7 equally spaced values between the listed endpoints; scaling includes the identity $\gamma = 1$. Feature interventions act on raw coordinates before fold-wise standardization. Additive-noise standard deviation is $\epsilon\sigma_j$, where $\sigma_j$ is the sample standard deviation of coordinate $j$ across all 25 original systems. Subsetting retains $\lfloor (1 - \epsilon)\dim(v) \rfloor$ coordinates, with $\dim(x) = 21$ and $\dim(z) = 7$; noise, jitter draws, and subsets are shared across systems within a realization. Network and process interventions recompute the affected feature vector while retaining original maximum targets. Complete bipartite node removal uses exact closed-form invariants; rewiring and densification use deterministic approximations (\hyperref[sec:si-note-bipartite]{Note~S1}), with rewiring interpolated toward configuration-model estimates (\ref{src:S53}). Rewiring and densification leave the complete graphs gwosc, seismic, and windmill unchanged. Falsified corpora are generated once with seed 42 as corpus-level negative controls. ``Max'' denotes the most severe setting, not necessarily the largest parameter: severity is intensity $\epsilon$ for network, noise, jitter, and subset methods (retention $1 - \epsilon$), window $w$ for smoothing, $1 - \epsilon$ for bootstrapping, and $\lvert \ln \gamma \rvert$ for scaling exponent $\gamma$. Inference uses the 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains); metric aggregation, margins, and Holm-adjustment families are specified across test summaries (Tables~\ref{tab:si-perturb}--\ref{tab:si-ablation}).
+Stress tests use 30 model-fitting seeds (42--71), paired one-to-one with 30 independent stochastic perturbation realizations or applied to a single deterministic realization. Grids contain 7 equally spaced values between the listed endpoints; scaling includes the identity $\gamma = 1$. Feature interventions act on raw coordinates before fold-wise standardization. Additive-noise standard deviation (SD) is $\epsilon\sigma_j$, where $\sigma_j$ is the sample standard deviation of coordinate $j$ across all 25 original systems. Subsetting retains $\lfloor (1 - \epsilon)\dim(v) \rfloor$ coordinates, with $\dim(x) = 21$ and $\dim(z) = 7$; noise, jitter draws, and subsets are shared across systems within a realization. Network and process interventions recompute the affected feature vector while retaining original maximum targets. Complete bipartite node removal uses exact closed-form invariants; rewiring and densification use deterministic approximations (\hyperref[sec:si-note-bipartite]{Note~S2}), with rewiring interpolated toward configuration-model estimates (\ref{src:S53}). Rewiring and densification leave the complete graphs \textbf{\textit{gwosc}}, \textbf{\textit{seismic}}, and \textbf{\textit{windmill}} unchanged. Falsified corpora were generated once with seed 42 as corpus-level negative controls. ``Max'' denotes the most severe setting, not necessarily the largest parameter: severity is intensity $\epsilon$ for network, noise, jitter, and subset methods (retention $1 - \epsilon$), window $w$ for smoothing, $1 - \epsilon$ for bootstrapping, and $\lvert \ln \gamma \rvert$ for scaling exponent $\gamma$. Inference uses the 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains); metric aggregation, margins, and Holm-adjustment families are specified across test summaries (Tables~\ref{tab:si-perturb}, \ref{tab:si-falsify}, and \ref{tab:si-ablation}).
 \end{minipage}
 \end{table}
 
 \clearpage
-\subsection*{Note S1: Complete Bipartite Perturbations}
+\begin{table}[H]
+\centering
+\footnotesize
+\captionsetup{position=top,skip=12pt}
+\caption{Falsification effects under frozen and retrained frontiers.}
+\label{tab:si-falsify}
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+\multicolumn{8}{c}{\textbf{Domain Transfer}} \\
+\cmidrule(lr){1-8}
+Falsification & Method & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Diff. \\
+\midrule
+Frozen & Target Permutation & $-$0.02 & $-$0.38 & 0.013 & 0.013 & * & Yes \\
+ & Random Generation & $-$0.04 & $-$0.91 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Vector Generation & $-$0.03 & $-$0.74 & $<0.001$ & $<0.001$ & *** & Yes \\
+\addlinespace
+Retrain & Target Permutation & $-$0.09 & $-$0.53 & $<0.001$ & 0.002 & ** & Yes \\
+ & Random Generation & $-$0.02 & $-$0.60 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Vector Generation & $-$0.03 & $-$0.57 & $<0.001$ & $<0.001$ & *** & Yes \\
+\midrule
+\multicolumn{8}{c}{\textbf{Estimation-Observation Consensus}} \\
+\cmidrule(lr){1-8}
+Falsification & Method & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Diff. \\
+\midrule
+Frozen & Target Permutation & $-$0.29 & $-$0.97 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Random Generation & $-$0.28 & $-$0.89 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Vector Generation & $-$0.21 & $-$0.89 & $<0.001$ & $<0.001$ & *** & Yes \\
+\addlinespace
+Retrain & Target Permutation & $-$0.24 & $-$0.99 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Random Generation & $-$0.19 & $-$0.94 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Vector Generation & $-$0.31 & $-$0.98 & $<0.001$ & $<0.001$ & *** & Yes \\
+\bottomrule
+\end{tabularx}
+\par\vspace{12pt}
+\begin{minipage}{\linewidth}
+\footnotesize
+Each domain-level LOGO-CV contrast uses 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains). Predictions are averaged over 30 model-fitting seeds (42--71) before computing EI and CI within each domain. EI and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\ref{eq:ei} and~\ref{eq:ci}). Falsified corpora were generated once with seed 42; model-fitting repeats are not independent negative-control corpora. Frozen frontiers retain original-data training fits, while retrained frontiers refit standardizers and estimators on the falsified training folds. Shifts are medians of paired differences (falsified $-$ original), with negative values favoring the original condition. Rank-biserial $r$ uses nonzero, unshifted differences with average ranks for ties. One-Sided Wilcoxon Signed-Rank Tests assess $H_0:\theta\geq0$ versus $H_1:\theta<0$, assuming a symmetric paired-difference distribution with location $\theta$. Raw differences with magnitude $<10^{-10}$ were zeroed. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zero differences. $p$ is unadjusted; $p_{\mathrm H}$ is Holm-adjusted across the 6 method-by-frontier comparisons separately for EI and CI. Sig.: * $p_{\mathrm H}<0.05$, ** $<0.01$, *** $<0.001$. Diff. requires $p_{\mathrm H}<0.05$ and a negative median shift, supporting inferiority to the original condition. Shared estimators, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:si-stat-conventions}).
+\end{minipage}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+\centering
+\footnotesize
+\captionsetup{position=top,skip=12pt}
+\caption{Non-inferiority of the log-additive decomposition to alternative formulations and residual attribution.}
+\label{tab:si-ablation}
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+\multicolumn{8}{c}{\textbf{Domain Transfer}} \\
+\cmidrule(lr){1-8}
+Ablation & Method & \shortstack{Median\\$\Delta\mathrm{EI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & NI. \\
+\midrule
+Simple & Invariants Only & $-$0.01 & $-$0.75 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Signatures Only & $-$0.01 & $-$0.19 & $<0.001$ & $<0.001$ & *** & Yes \\
+\addlinespace
+Complex & Joint Features & $-$0.02 & $-$0.53 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Interaction Terms & $-$0.01 & $-$0.41 & $<0.001$ & $<0.001$ & *** & Yes \\
+\midrule
+\multicolumn{8}{c}{\textbf{Estimation-Observation Consensus}} \\
+\cmidrule(lr){1-8}
+Ablation & Method & \shortstack{Median\\$\Delta\mathrm{CI}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & NI. \\
+\midrule
+Simple & Invariants Only & $-$0.20 & $-$0.88 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Signatures Only & $-$0.10 & $-$0.56 & $<0.001$ & $<0.001$ & *** & Yes \\
+\addlinespace
+Complex & Joint Features & $-$0.29 & $-$0.68 & $<0.001$ & $<0.001$ & *** & Yes \\
+ & Interaction Terms & $-$0.09 & $-$0.64 & $<0.001$ & $<0.001$ & *** & Yes \\
+\midrule
+\multicolumn{8}{c}{\textbf{Residual Attribution}} \\
+\cmidrule(lr){1-8}
+Comparison & Method & \shortstack{Median\\$\Delta\mathrm{MAE}$} & \shortstack{Rank-biserial\\$r$} & \shortstack{One-sided\\$p$} & \shortstack{Holm-adj.\\$p$} & Sig. & Sp. \\
+\midrule
+Residual & Signatures vs.\ Invariants & 0.56 & 0.34 & 0.023 & 0.023 & * & Yes \\
+\bottomrule
+\end{tabularx}
+\par\vspace{12pt}
+\begin{minipage}{\linewidth}
+\footnotesize
+Each retrained domain-level LOGO-CV contrast uses 45 paired estimator-by-domain cells (9 estimators $\times$ 5 domains) and 30 model-fitting seeds (42--71), with all pipelines refit within their training folds. EI is averaged over repetitions; CI is computed from seed-averaged out-of-sample predictions within each domain. EI and CI are defined in the methodology (\nameref{sec:performance-metrics},~Eqs.~\ref{eq:ei} and~\ref{eq:ci}). Shifts are medians of paired differences (alternative formulation $-$ log-additive decomposition); negative values favor the decomposition. Rank-biserial $r$ uses nonzero, unshifted differences with average ranks for ties, independently of the tested margin. One-Sided Wilcoxon Signed-Rank Tests assess $H_0:\theta\geq\delta$ versus $H_1:\theta<\delta$, assuming a symmetric paired-difference distribution with location $\theta$. Margins $\delta_{\mathrm{EI}} = 0.09$ and $\delta_{\mathrm{CI}} = 0.13$ are IQRs across the 45 log-additive reference cells, rounded up to 2 decimals. Raw differences with magnitude $<10^{-10}$ were zeroed before subtracting $\delta$. Tests used \texttt{SciPy 1.16.3}, \texttt{zero\_method='wilcox'}, \texttt{method='auto'}, and \texttt{correction=False}, discarding zeros after shifting. $p$ is unadjusted; $p_{\mathrm H}$ is Holm-adjusted separately within the 2 simple and 2 complex alternatives for EI and CI. Sig.: * $p_{\mathrm H}<0.05$, ** $<0.01$, *** $<0.001$. NI. requires $p_{\mathrm H}<0.05$ and a median shift below the margin. This supports non-inferiority within the stated margin, not superiority over the alternatives. Shared estimators, training systems, and domains make inference conditional on this dependent panel (\nameref{sec:si-stat-conventions}). The residual attribution panel uses the same 45 cells, with structural-stage residual estimated out-of-sample by inner LOGO-CV and predicted from $x'$ or $z'$ by each estimator's process stage (\nameref{sec:stress}). $\Delta\mathrm{MAE}$ is MAE using graph invariants minus MAE using process signatures, where positive values favor process signatures, and MAE is the mean absolute difference between observed and reconstructed log-maxima within each domain. Its One-Sided Wilcoxon Signed-Rank Test assesses $H_0:\theta\leq0$ versus $H_1:\theta>0$ without a margin. With 1 comparison, $p_{\mathrm H}$ equals $p$. Sp. requires $p_{\mathrm H}<0.05$ and a positive median shift, supporting lower error using process signatures.
+\end{minipage}
+\end{table}
+\clearpage
+
+%% notes
+\subsection*{Note S1: Corpus Processing Conventions}
+\phantomsection
+\label{sec:si-note-processing}
+The \textbf{\textit{federal}} series excluded awards with non-positive amounts or start dates outside 2011-01-01 to 2024-12-31. Zero speeds were treated as missing in the \textbf{\textit{metrla}} series (8.1\% of readings) and as readings in the \textbf{\textit{pemsbay}} series (0.003\% of readings). The \textbf{\textit{montevideo}} series excluded the first 4 hours lost to loader lag as well as the final 20 hours of the 744-hour source that did not complete a day. The \textbf{\textit{auger}} series excluded 80 records that repeated an event identifier and GPS timestamp within or across the source summary tables.
+
+GPS timestamps in the \textbf{\textit{auger}} and \textbf{\textit{gwosc}} series were converted to UTC without leap-second correction. Applying it would have moved 19 \textbf{\textit{auger}} events and no \textbf{\textit{gwosc}} events to another day. The \textbf{\textit{crop}} network retained 12 nodes and 30 edges from studies whose visits were missing dates. Identical matches of country names to lending metadata left 23 regional aggregates and spelling variants isolated in the \textbf{\textit{world}} network.
+
+\clearpage
+\subsection*{Note S2: Complete Bipartite Perturbations}
 \phantomsection
 \label{sec:si-note-bipartite}
-The 4 complete bipartite substrates (college, email, mooc, overflow) were represented by their fold sizes $m$ and $n$, with $N = m + n$ nodes and $\lvert E \rvert = mn$ edges, because their explicit graphs reach up to 7,200,000,000 edges. Node removal at intensity $\epsilon$ deleted $\lfloor \epsilon N \rfloor$ nodes drawn uniformly without replacement, counted the removed nodes in each fold, and evaluated the closed forms (Table~\ref{tab:si-features}) for the remaining complete bipartite graph. This computation is exact and used 30 realizations. Rewiring and densification used a deterministic degree-class approximation with 1 realization.
+The 4 complete bipartite substrates (\textbf{\textit{college}}, \textbf{\textit{email}}, \textbf{\textit{mooc}}, \textbf{\textit{overflow}}) were represented by their fold sizes $m$ and $n$, with $N = m + n$ nodes and $\lvert E \rvert = mn$ edges, because their explicit graphs reach up to 7,220,486,175 edges. Node removal at intensity $\epsilon$ deleted $\lfloor \epsilon N \rfloor$ nodes drawn uniformly without replacement, counted the removed nodes in each fold, and evaluated the closed forms (Table~\ref{tab:si-features}) for the remaining complete bipartite graph. This computation is exact and used 30 realizations. Rewiring and densification used a deterministic degree-class approximation with 1 realization.
 
 For degree classes $c$ with degree $d_c$ and $N_c$ nodes, and an edge count $\lvert \widetilde{E} \rvert$, let
 \begin{equation*}
@@ -1031,14 +1046,6 @@ The approximation $\Phi$ assigned the following values and set articulation poin
 \item Spectral moments: $\mathrm{tr}(\mathcal{L}^2)/N = 1 + 2\lvert \widetilde{E} \rvert N / \max(S_1, 1)^2$, $\mathrm{tr}(\mathcal{L}^3)/N = 1 + (S_2 - S_1)^3 / \max(N S_1^3, 1)$, $\mathrm{tr}(P^3)/N = 6 (S_2 - S_1)^2\, \overline{d^{-1}} / [\max(6 S_1, 1) \max(S_1, 1)]$, $\mathrm{tr}(P^4)/N = N^{-1} \sum_c N_c [d_c S_2 / \max(S_1^2, 1) + \max(\kappa, 0) / \max(d_c, 1)]$, and $\mathrm{tr}(A^4)/N = [S_2 + S_2^2 / \max(2 S_1, 1)] / N$.
 \end{itemize}
 Rewiring at intensity $\epsilon$ evaluated $\Phi$ on the classes of $K_{m,n}$, with degrees $(n, m)$, class sizes $(m, n)$, and $\lvert \widetilde{E} \rvert = \lvert E \rvert$, and interpolated each invariant as $x_j + [1 - (1 - \epsilon)^2](\Phi_j - x_j)$, where $x_j$ is the exact $K_{m,n}$ value. Densification added $a = \min(\lfloor \epsilon \lvert E \rvert \rfloor, C)$ edges among the $C = \binom{m}{2} + \binom{n}{2}$ within-fold vertex pairs, so that each pair was added with probability $q = a / C$. It evaluated $\Phi$ with degrees $(n + q(m - 1), m + q(n - 1))$, class sizes $(m, n)$, and $\lvert \widetilde{E} \rvert = \lvert E \rvert + a$. It then multiplied the $K_{m,n}$ articulation points, bridges, and assortativity by $1 - q$ and set clustering to $\min\{c_0 + (1 - c_0) q, 1\}$, where $c_0$ is the $K_{m,n}$ clustering. All other substrates were perturbed as explicit graphs.
-
-\clearpage
-\subsection*{Note S2: Corpus Processing Conventions}
-\phantomsection
-\label{sec:si-note-processing}
-The \textbf{federal} series excludes awards with non-positive amounts or start dates outside 2011-01-01 to 2024-12-31. Zero speeds are treated as missing in \textbf{metrla} (8.1\% of readings) and as readings in \textbf{pemsbay} (0.003\%). \textbf{Montevideo} drops the first 4 hours removed by the loader lag and the final 20 hours of the 744-hour source that do not complete a day.
-
-GPS timestamps in \textbf{gwosc} and \textbf{auger} were converted to UTC without leap-second correction; correction would move 19 \textbf{auger} events and no \textbf{gwosc} events to another day. The \textbf{crop} network retains 12 nodes and 30 edges from studies whose visits lack dates. Exact-name matching of \textbf{world} countries to lending metadata leaves 23 regional aggregates and spelling variants isolated.
 
 \clearpage
 \subsection*{SI References}

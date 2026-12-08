@@ -35,6 +35,11 @@ def _execute_mocked_cell(source: str, namespace: dict) -> None:
     exec(compile(tree, "<mocked notebook cell>", "exec"), namespace)
 
 
+def _path_shim(root: Path) -> SimpleNamespace:
+    ## notebooks report cache paths relative to the working directory
+    return SimpleNamespace(cwd = lambda: root)
+
+
 class NotebookCacheTests(unittest.TestCase):
     def test_notebooks_recompute_and_persist(self) -> None:
         root = Path(__file__).resolve().parents[1]
@@ -53,7 +58,8 @@ class NotebookCacheTests(unittest.TestCase):
             for mode in ("missing", "mismatch", "legacy_rho", "raw_rho", "forced"):
                 with self.subTest(notebook = name, mode = mode), tempfile.TemporaryDirectory() as directory:
                     namespace = {
-                        "root": Path(directory), "data": [1], "data_proc": [1],
+                        "root": Path(directory).resolve(), "Path": _path_shim(root = Path(directory).resolve()),
+                        "data": [1], "data_proc": [1],
                         "data_pert": {}, "data_fals": {},
                         "models": {"model": SimpleNamespace(estimator_c = None, estimator_r = None)},
                         "N_REPEATS": 30, "RANDOM_STATE": 42,
@@ -127,7 +133,8 @@ class NotebookCacheTests(unittest.TestCase):
                 initialization = "".join(cells[5]["source"])
                 cache_setup = _cache_setup_code(source = initialization)
                 namespace = {
-                    "root": Path(directory), "data": [1], "data_proc": [1],
+                    "root": Path(directory).resolve(), "Path": _path_shim(root = Path(directory).resolve()),
+                    "data": [1], "data_proc": [1],
                     "models": {"model": None}, "N_REPEATS": 30, "RANDOM_STATE": 42,
                     "TARGET": "target", "FEAT_X": ["x"], "FEAT_Z": ["z"],
                     "FORCE_RECOMPUTE": False,
@@ -169,7 +176,8 @@ class NotebookCacheTests(unittest.TestCase):
                     if cell["cell_type"] == "code" and "cache_path.write_bytes" in "".join(cell["source"])
                 )
                 namespace = {
-                    "root": Path(directory), "data": [1], "data_proc": [1],
+                    "root": Path(directory).resolve(), "Path": _path_shim(root = Path(directory).resolve()),
+                    "data": [1], "data_proc": [1],
                     "data_pert": {}, "data_fals": {}, "models": {},
                     "N_REPEATS": 30, "RANDOM_STATE": 42,
                     "TARGET": "target", "FEAT_X": ["x"], "FEAT_Z": ["z"],

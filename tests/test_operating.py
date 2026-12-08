@@ -26,6 +26,7 @@ from src.evaluators.operating import (
     compile_utilization_metrics,
     compile_utilization_domain_cells,
     format_utilization_table,
+    remap_utilization_split,
     load_utilization_windows,
     plot_utilization_frontier,
     stat_utilization_comparisons,
@@ -323,6 +324,45 @@ class UtilizationTests(unittest.TestCase):
         for invalid in (folds[:1], folds + folds[:1]):
             with self.assertRaises(expected_exception = ValueError):
                 compile_utilization_frontier(folds = invalid, n_obs = 2)
+
+    def test_remap_split_reassigns_within_the_split(self) -> None:
+        train = np.array(object = [1.0, 2.0, 3.0, 4.0, 5.0])
+        test = np.array(object = [10.0, 20.0])
+        pool = np.concatenate([train, test])
+        for seed in range(50):
+            remapped_train, remapped_test = remap_utilization_split(
+                train_values = train,
+                test_values = test,
+                rng = np.random.default_rng(seed = seed),
+            )
+
+            ## training systems exchange estimates among themselves only
+            np.testing.assert_array_equal(actual = np.sort(remapped_train), desired = train)
+            self.assertFalse(expr = np.any(remapped_train == train))
+
+            ## withheld systems draw another system's estimate from the same split
+            self.assertTrue(expr = np.isin(element = remapped_test, test_elements = pool).all())
+            self.assertFalse(expr = np.any(remapped_test == test))
+
+        ## a fixed seed reproduces the same reassignment
+        first = remap_utilization_split(train_values = train, test_values = test, rng = np.random.default_rng(seed = 7))
+        second = remap_utilization_split(train_values = train, test_values = test, rng = np.random.default_rng(seed = 7))
+        for a, b in zip(first, second):
+            np.testing.assert_array_equal(actual = a, desired = b)
+
+        ## a single withheld system can still receive another system's estimate
+        _, single = remap_utilization_split(
+            train_values = train,
+            test_values = np.array(object = [10.0]),
+            rng = np.random.default_rng(seed = 0),
+        )
+        self.assertIn(member = float(single[0]), container = set(train.tolist()))
+        with self.assertRaises(expected_exception = ValueError):
+            remap_utilization_split(
+                train_values = np.array(object = [1.0]),
+                test_values = test,
+                rng = np.random.default_rng(seed = 0),
+            )
 
     def test_rate_metrics_use_log1p_and_original_rate_ratios(self) -> None:
         observed = np.log1p(np.array(object = [1.0, 4.0, 10.0]))
