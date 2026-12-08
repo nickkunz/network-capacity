@@ -3809,8 +3809,10 @@ def plot_utilization_calibration(
                     )
                 )
                 ecdf_y = np.arange(1, len(mult_err) + 1) / len(mult_err)
-                x_step = np.r_[1.0, mult_err, 128.0]
-                y_step = np.r_[0.0, ecdf_y, 1.0]
+                in_view = mult_err <= 32.0
+                y_last = ecdf_y[in_view][-1] if in_view.any() else 0.0
+                x_step = np.r_[1.0, mult_err[in_view], 32.0]
+                y_step = np.r_[0.0, ecdf_y[in_view], y_last]
                 ax.step(
                     x_step,
                     y_step,
@@ -3820,6 +3822,7 @@ def plot_utilization_calibration(
                     lw = lw_k,
                     label = lbl_k,
                     zorder = 3,
+                    clip_on = False,
                 )
                 if mode_k == LBL_CR:
                     mult_err_cr = mult_err
